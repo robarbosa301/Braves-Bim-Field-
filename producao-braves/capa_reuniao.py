@@ -33,7 +33,7 @@ img.alpha_composite(gl,((W-lw)//2,250)); img.alpha_composite(logo,((W-lw)//2,250
 d=ImageDraw.Draw(img,"RGBA")
 def ctext(t,y,size,col,sw=7):
     f=F(size); w_,h_=tw(d,t,f,sw); d.text(((W-w_)//2+6,y+8),t,font=f,fill=(0,0,0,200),stroke_width=sw,stroke_fill=(0,0,0,200)); d.text(((W-w_)//2,y),t,font=f,fill=col+(255,),stroke_width=sw,stroke_fill=(0,0,0,255))
-ctext("PROJETO FEITO COM O CLIENTE",572,86,WHITE); ctext("ESCUTA, PRÉVIA E AJUSTES",678,64,CYAN)
+ctext("PROJETO NÃO NASCE PRONTO",572,80,WHITE); ctext("NASCE DE UMA CONVERSA",678,64,CYAN)
 # cartões das etapas
 def card(kind,label):
     k=2; w=h=180; im=canvas(w*k,h*k); dd=ImageDraw.Draw(im,"RGBA")

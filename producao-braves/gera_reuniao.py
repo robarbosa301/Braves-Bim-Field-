@@ -138,17 +138,31 @@ TRANS[round(T_END + 0.1, 2)] = ("lens", 0.7)
 for t_, (kd, d_) in TRANS.items(): sfx(t_, "w", -17)
 sfx(0.05, "w", -16); sfx(0.15, "w", -19); sfx(1.62, "i", -14); sfx(T_CMT + 0.65, "d", -17); sfx(T_OUT + 0.1, "i", -11); sfx(T_OUT + 0.8, "d", -15)
 
+def _mont9(sz):
+    f = ImageFont.truetype(BASE + "fontes/Montserrat.ttf", sz)
+    try: f.set_variation_by_axes([900])
+    except Exception: pass
+    return f
+def make_title():
+    k = 2; im = Image.new("RGBA", (1080 * k, 260 * k), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    t1 = "PROJETO NÃO NASCE PRONTO"; fs = 70
+    while _mont9(fs * k).getlength(t1) > 900 * k: fs -= 2
+    d.rounded_rectangle((70 * k, 20 * k, 1010 * k, 150 * k), 30 * k, fill=(24, 8, 40, 255))
+    d.rounded_rectangle((70 * k, 4 * k, 1010 * k, 134 * k), 30 * k, fill=(255, 214, 40, 255))
+    f = _mont9(fs * k); w = d.textlength(t1, font=f); d.text(((1080 * k - w) / 2, (69 * k) - f.size / 2 * 0.62 - 6 * k), t1, font=f, fill=(24, 8, 40, 255))
+    d.rounded_rectangle((200 * k, 154 * k, 880 * k, 239 * k), 24 * k, fill=(255, 64, 140, 255), outline=(24, 8, 40, 255), width=4 * k)
+    t2 = "NASCE DE UMA CONVERSA"; f2 = _mont9(46 * k); w2 = d.textlength(t2, font=f2); d.text(((1080 * k - w2) / 2, 166 * k), t2, font=f2, fill=(255, 255, 255, 255))
+    return np.array(im.resize((1080, 260), Image.LANCZOS))
+TITLE_IMG = make_title()
+
 def overlays(out, t):
     if 0.15 <= t < 1.75:
         e = back((t - 0.15) / 0.4); ex = ease((t - 1.45) / 0.28) if t > 1.45 else 0.0
         blend(out, PLATE_ID, int(lerp(-1000, 117, min(1.2, e))) - int(ex * 1100), 262, min(1, (t - 0.15) / 0.1))
     if 1.6 <= t < HOOK_END + 0.35:
         exit_p = ease((t - HOOK_END) / 0.3) if t > HOOK_END else 0.0; fa = 1 - exit_p
-        for (txt, bgc, y, t0_, frm, rot) in (("PROJETO FEITO COM O CLIENTE", WHITE, 290, 1.6, -W, 2.0), ("VEJA COMO FUNCIONA", CYAN, 390, 1.78, W, -2.0)):
-            p = (t - t0_) / 0.35
-            if p < 0: continue
-            e = back(p); dx = int(frm * (1 - min(1.0, e))) if p < 1.3 else 0
-            im = hook_bar(txt, bgc, DARK, rot=rot); blend(out, im, (W - im.shape[1]) // 2 + dx, y - int(exit_p * 60), fa)
+        p = back((t - 1.6) / 0.45); sc = max(0.3, min(1.05, 0.55 + 0.45 * p))
+        im2 = cv2.resize(TITLE_IMG, (int(1080 * sc), int(260 * sc))); blend(out, im2, (W - im2.shape[1]) // 2, 262 + int((260 - im2.shape[0]) / 2) - int(exit_p * 70), fa * min(1, (t - 1.6) / 0.2))
     row_cards(out, E_step, 3, t, y=262)
     top_chip_anim(out, t, *E_chip); top_chip_anim(out, t, *E_chip2)
     for (t0_, d_, txt_, col_) in E_imp: impact(out, t, t0_, d_, txt_, col_, y=300)
