@@ -21,9 +21,10 @@ Persistent
 
 ; ---------- CONFIGURE AQUI ----------
 pasta   := "D:\ROG\PROJETOS\Residencial Eddy\PDF_EST_1PAV"   ; pasta de destino
-prefixo := "Prancha_"                      ; início do nome do arquivo
-contador := 1                              ; primeiro número
-digitos := 2                               ; 2 -> 01, 02, 03...
+prefixo := "1PAV_V"                      ; início do nome do arquivo
+contador := 8                              ; primeiro número (V8)
+ultimo := 13                               ; para sozinho depois deste número (0 = sem limite)
+digitos := 1                               ; 1 -> V8, V9...; 2 -> 01, 02...
 ; ------------------------------------
 
 ; Opcional: arquivo "nomes.txt" ao lado do script, um nome por linha, na ordem
@@ -47,7 +48,7 @@ SetTimer VerificaDialogo, 300
 TrayTip "Automação ligada", "Prefixo: " prefixo "  |  Pasta: " pasta, 2
 
 VerificaDialogo() {
-    global ativo, pasta, prefixo, contador, digitos, nomes
+    global ativo, pasta, prefixo, contador, digitos, nomes, ultimo
     if !ativo
         return
     ; título em português ou inglês
@@ -87,6 +88,10 @@ VerificaDialogo() {
     ; espera o diálogo fechar e avança o contador
     WinWaitClose hwnd,, 5
     contador += 1
+    if ultimo > 0 && contador > ultimo {
+        ativo := false
+        TrayTip "Concluído", "Chegou em " ultimo ". Automação desligada (F8 religa).", 2
+    }
     SetTimer VerificaDialogo, 300
 }
 
