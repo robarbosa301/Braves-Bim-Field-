@@ -16,3 +16,9 @@ Atalhos: F8 liga/desliga, F9 prefixo, F10 pasta, F11 zera contador.
 Coloque um `nomes.txt` na mesma pasta do `.ahk`, um nome por linha, na ordem
 em que vai imprimir. O exemplo incluído tem os nomes da lista do Eberick.
 Acabando a lista, o script volta para prefixo + número.
+
+## Fluxo no AltoQi Builder (Eberick)
+Prancha aberta -> botão imprimir do painel PRANCHAS -> janela "Impressão"
+(Microsoft Print to PDF) -> OK -> janela de salvar. Com `autoOk := true` o script
+confirma o OK e preenche a janela de salvar. Se o OK não for o botão padrão da
+janela, coloque `autoOk := false` e clique você mesmo no OK.

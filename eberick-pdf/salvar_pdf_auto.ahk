@@ -39,6 +39,9 @@ if FileExist(A_ScriptDir "\nomes.txt") {
     }
 }
 
+autoOk := true   ; true = também confirma a janela "Impressão" do Builder (botão OK)
+
+SetTitleMatchMode 3   ; título exato (a janela "Impressão" não pode confundir com a de salvar)
 ativo := true
 DirCreate pasta
 
@@ -48,9 +51,24 @@ SetTimer VerificaDialogo, 300
 TrayTip "Automação ligada", "Prefixo: " prefixo "  |  Pasta: " pasta, 2
 
 VerificaDialogo() {
-    global ativo, pasta, prefixo, contador, digitos, nomes, ultimo
+    global ativo, pasta, prefixo, contador, digitos, nomes, ultimo, autoOk
     if !ativo
         return
+
+    ; 1) janela "Impressão" do AltoQi Builder: confirma com OK (Enter)
+    if autoOk {
+        h := WinExist("Impressão")
+        if h {
+            WinActivate h
+            if WinWaitActive(h,, 2) {
+                Send "{Enter}"
+                Sleep 600
+            }
+            return
+        }
+    }
+
+    ; 2) janela "Salvar Saída de Impressão como" do Windows
     ; título em português ou inglês
     hwnd := WinExist("Salvar Saída de Impressão como ahk_class #32770")
     if !hwnd
