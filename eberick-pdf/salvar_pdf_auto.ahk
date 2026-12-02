@@ -20,7 +20,7 @@
 Persistent
 
 ; ---------- CONFIGURE AQUI ----------
-pasta   := A_MyDocuments "\PDFs Eberick"   ; pasta de destino
+pasta   := "D:\ROG\PROJETOS\Residencial Eddy\PDF_EST_1PAV"   ; pasta de destino
 prefixo := "Prancha_"                      ; início do nome do arquivo
 contador := 1                              ; primeiro número
 digitos := 2                               ; 2 -> 01, 02, 03...
