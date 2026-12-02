@@ -1,0 +1,104 @@
+; ============================================================
+;  Salvar PDFs do Eberick automaticamente (Microsoft Print to PDF)
+;  Requer AutoHotkey v2  ->  https://www.autohotkey.com
+;
+;  Como usar:
+;   1. Execute este arquivo (duplo clique).
+;   2. No Eberick, mande imprimir normalmente na impressora
+;      "Microsoft Print to PDF". Quando aparecer a janela
+;      "Salvar Saída de Impressão como", o script preenche
+;      pasta + nome + numeração e confirma sozinho.
+;
+;  Atalhos:
+;   F8  = liga/desliga a automação
+;   F9  = muda o prefixo do nome (ex.: Forma_, Armacao_, Laje_)
+;   F10 = muda a pasta de destino
+;   F11 = zera o contador
+; ============================================================
+#Requires AutoHotkey v2.0
+#SingleInstance Force
+Persistent
+
+; ---------- CONFIGURE AQUI ----------
+pasta   := A_MyDocuments "\PDFs Eberick"   ; pasta de destino
+prefixo := "Prancha_"                      ; início do nome do arquivo
+contador := 1                              ; primeiro número
+digitos := 2                               ; 2 -> 01, 02, 03...
+; ------------------------------------
+
+ativo := true
+DirCreate pasta
+
+TituloDialogo := "ahk_class #32770"  ; janela padrão de diálogo do Windows
+
+SetTimer VerificaDialogo, 300
+TrayTip "Automação ligada", "Prefixo: " prefixo "  |  Pasta: " pasta, 2
+
+VerificaDialogo() {
+    global ativo, pasta, prefixo, contador, digitos
+    if !ativo
+        return
+    ; título em português ou inglês
+    hwnd := WinExist("Salvar Saída de Impressão como ahk_class #32770")
+    if !hwnd
+        hwnd := WinExist("Save Print Output As ahk_class #32770")
+    if !hwnd
+        return
+
+    SetTimer VerificaDialogo, 0          ; pausa o monitor durante o preenchimento
+    nome := prefixo Format("{:0" digitos "}", contador) ".pdf"
+    caminho := pasta "\" nome
+
+    WinActivate hwnd
+    WinWaitActive hwnd,, 3
+    try {
+        ControlSetText caminho, "Edit1", hwnd
+        Sleep 150
+        ControlSend "{Enter}", "Edit1", hwnd
+    } catch {
+        ; plano B: digita direto
+        SendText caminho
+        Send "{Enter}"
+    }
+
+    ; se já existir um arquivo com o mesmo nome, confirma substituir
+    Sleep 400
+    if WinExist("Confirmar Salvar como ahk_class #32770")
+        || WinExist("Confirm Save As ahk_class #32770") {
+        Send "s"       ; "Sim" (em inglês, o Enter também funciona)
+        Send "{Enter}"
+    }
+
+    ; espera o diálogo fechar e avança o contador
+    WinWaitClose hwnd,, 5
+    contador += 1
+    SetTimer VerificaDialogo, 300
+}
+
+F8:: {
+    global ativo
+    ativo := !ativo
+    TrayTip "Automação " (ativo ? "LIGADA" : "DESLIGADA"), "", 1
+}
+
+F9:: {
+    global prefixo, contador
+    r := InputBox("Novo prefixo do nome (ex.: Forma_, Armacao_):", "Prefixo", "w300 h120", prefixo)
+    if r.Result = "OK" {
+        prefixo := r.Value
+        contador := 1
+    }
+}
+
+F10:: {
+    global pasta
+    nova := DirSelect("*" pasta, 3, "Escolha a pasta de destino dos PDFs")
+    if nova != ""
+        pasta := nova
+}
+
+F11:: {
+    global contador
+    contador := 1
+    TrayTip "Contador zerado", "", 1
+}
