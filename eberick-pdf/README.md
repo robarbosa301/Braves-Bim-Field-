@@ -7,7 +7,7 @@
 2. Edite o topo do `.ahk` (pasta, prefixo) ou use F9/F10 com ele rodando.
 3. Execute o arquivo e imprima no Eberick como de costume.
 
-Atalhos: F8 liga/desliga, F9 prefixo, F10 pasta, F11 zera contador, F12 clica em Imprimir.
+Atalhos: F8 liga/desliga, F9 prefixo, F10 pasta, F11 zera contador, F12 clica em Imprimir, F7 faz o lote inteiro (F8 interrompe).
 
 > Não testado no seu ambiente. Se o título da janela for diferente no seu Windows,
 > ajuste as duas linhas `WinExist(...)` em `VerificaDialogo`.

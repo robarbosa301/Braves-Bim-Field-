@@ -15,6 +15,7 @@
 ;   F10 = muda a pasta de destino
 ;   F11 = zera o contador
 ;   F12 = clica em Imprimir no painel PRANCHAS (prancha aberta)
+;   F7  = LOTE: faz todas as vigas sozinho (F8 interrompe)
 ; ============================================================
 #Requires AutoHotkey v2.0
 #SingleInstance Force
@@ -163,16 +164,39 @@ F11:: {
 ; maximizada). Se errar o clique, ajuste BTN_X / BTN_Y (0 a 1).
 BTN_X := 0.934
 BTN_Y := 0.188
-F12:: {
+ClicaImprimir() {
     global BTN_X, BTN_Y
     h := WinExist("AltoQi Builder")
     if !h {
         TrayTip "Builder não encontrado", "Abra o AltoQi Builder.", 2
-        return
+        return false
     }
     WinActivate h
     WinWaitActive h,, 2
     CoordMode "Mouse", "Window"
     WinGetPos ,, &w, &hh, h
     Click Round(w * BTN_X), Round(hh * BTN_Y)
+    return true
+}
+
+F12:: ClicaImprimir()
+
+; F7 = LOTE: faz sozinho todas as vigas, do contador atual até "ultimo".
+; Para interromper, aperte F8.
+F7:: {
+    global ativo, contador, ultimo
+    ativo := true
+    while ativo && (ultimo = 0 || contador <= ultimo) {
+        antes := contador
+        if !ClicaImprimir()
+            return
+        t := A_TickCount
+        while contador = antes && ativo && A_TickCount - t < 30000
+            Sleep 200
+        if contador = antes {
+            TrayTip "Lote interrompido", "Não consegui salvar a viga " antes ".", 3
+            return
+        }
+        Sleep 800
+    }
 }
