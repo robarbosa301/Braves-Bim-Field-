@@ -22,3 +22,8 @@ Prancha aberta -> botão imprimir do painel PRANCHAS -> janela "Impressão"
 (Microsoft Print to PDF) -> OK -> janela de salvar. Com `autoOk := true` o script
 confirma o OK e preenche a janela de salvar. Se o OK não for o botão padrão da
 janela, coloque `autoOk := false` e clique você mesmo no OK.
+
+## Seta para baixo
+Depois de salvar cada PDF o script aperta "seta para baixo" no Builder, conforme
+a lista `setas` no topo do `.ahk` (pula as pranchas -FOR). Antes de começar, clique
+uma vez na prancha PRO-EST-25-VIG na árvore para o foco ficar na lista.

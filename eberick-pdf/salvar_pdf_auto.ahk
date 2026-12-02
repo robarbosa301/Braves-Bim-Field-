@@ -26,6 +26,11 @@ prefixo := "1PAV_V"                      ; início do nome do arquivo
 contador := 8                              ; primeiro número (V8)
 ultimo := 13                               ; para sozinho depois deste número (0 = sem limite)
 digitos := 1                               ; 1 -> V8, V9...; 2 -> 01, 02...
+; Depois de salvar cada PDF, quantas vezes apertar SETA PARA BAIXO na árvore
+; do painel PRANCHAS para chegar na próxima viga (pulando as -FOR).
+; Ordem: V8=25-VIG, V9=26-VIG (pula 28-FOR e 30-FOR), V10=33-VIG, V11=27-VIG, V12=28-VIG, V13=29-VIG
+setas := [1, 3, 1, 1, 1, 0]
+inicio := contador
 ; ------------------------------------
 
 ; Opcional: arquivo "nomes.txt" ao lado do script, um nome por linha, na ordem
@@ -52,7 +57,7 @@ SetTimer VerificaDialogo, 300
 TrayTip "Automação ligada", "Prefixo: " prefixo "  |  Pasta: " pasta, 2
 
 VerificaDialogo() {
-    global ativo, pasta, prefixo, contador, digitos, nomes, ultimo, autoOk
+    global ativo, pasta, prefixo, contador, digitos, nomes, ultimo, autoOk, setas, inicio
     if !ativo
         return
 
@@ -106,6 +111,16 @@ VerificaDialogo() {
 
     ; espera o diálogo fechar e avança o contador
     WinWaitClose hwnd,, 5
+    ; seta para baixo na lista de pranchas até a próxima viga
+    i := contador - inicio + 1
+    if i >= 1 && i <= setas.Length && setas[i] > 0 {
+        if hb := WinExist("AltoQi Builder") {
+            WinActivate hb
+            WinWaitActive hb,, 2
+            Sleep 300
+            Send "{Down " setas[i] "}"
+        }
+    }
     contador += 1
     if ultimo > 0 && contador > ultimo {
         ativo := false
