@@ -11,3 +11,8 @@ Atalhos: F8 liga/desliga, F9 prefixo, F10 pasta, F11 zera contador.
 
 > Não testado no seu ambiente. Se o título da janela for diferente no seu Windows,
 > ajuste as duas linhas `WinExist(...)` em `VerificaDialogo`.
+
+## Usar os nomes das pranchas
+Coloque um `nomes.txt` na mesma pasta do `.ahk`, um nome por linha, na ordem
+em que vai imprimir. O exemplo incluído tem os nomes da lista do Eberick.
+Acabando a lista, o script volta para prefixo + número.

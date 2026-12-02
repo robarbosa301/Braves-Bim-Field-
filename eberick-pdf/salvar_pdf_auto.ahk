@@ -26,6 +26,18 @@ contador := 1                              ; primeiro número
 digitos := 2                               ; 2 -> 01, 02, 03...
 ; ------------------------------------
 
+; Opcional: arquivo "nomes.txt" ao lado do script, um nome por linha, na ordem
+; em que você vai imprimir (ex.: PRO-EST-25-VIG). Se existir, os PDFs saem com
+; esses nomes; quando a lista acabar, volta para prefixo + número.
+nomes := []
+if FileExist(A_ScriptDir "\nomes.txt") {
+    for linha in StrSplit(FileRead(A_ScriptDir "\nomes.txt", "UTF-8"), "`n", "`r") {
+        linha := Trim(linha)
+        if linha != ""
+            nomes.Push(linha)
+    }
+}
+
 ativo := true
 DirCreate pasta
 
@@ -35,7 +47,7 @@ SetTimer VerificaDialogo, 300
 TrayTip "Automação ligada", "Prefixo: " prefixo "  |  Pasta: " pasta, 2
 
 VerificaDialogo() {
-    global ativo, pasta, prefixo, contador, digitos
+    global ativo, pasta, prefixo, contador, digitos, nomes
     if !ativo
         return
     ; título em português ou inglês
@@ -46,7 +58,10 @@ VerificaDialogo() {
         return
 
     SetTimer VerificaDialogo, 0          ; pausa o monitor durante o preenchimento
-    nome := prefixo Format("{:0" digitos "}", contador) ".pdf"
+    if contador <= nomes.Length
+        nome := nomes[contador] ".pdf"
+    else
+        nome := prefixo Format("{:0" digitos "}", contador) ".pdf"
     caminho := pasta "\" nome
 
     WinActivate hwnd
