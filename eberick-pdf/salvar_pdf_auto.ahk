@@ -14,6 +14,7 @@
 ;   F9  = muda o prefixo do nome (ex.: Forma_, Armacao_, Laje_)
 ;   F10 = muda a pasta de destino
 ;   F11 = zera o contador
+;   F12 = clica em Imprimir no painel PRANCHAS (prancha aberta)
 ; ============================================================
 #Requires AutoHotkey v2.0
 #SingleInstance Force
@@ -139,4 +140,24 @@ F11:: {
     global contador
     contador := 1
     TrayTip "Contador zerado", "", 1
+}
+
+; F12 = clica no botão "Imprimir" do painel PRANCHAS da prancha aberta.
+; O resto (OK + nome + salvar) o script faz sozinho.
+; A posição do botão é relativa à janela do Builder (medida de uma tela
+; maximizada). Se errar o clique, ajuste BTN_X / BTN_Y (0 a 1).
+BTN_X := 0.934
+BTN_Y := 0.188
+F12:: {
+    global BTN_X, BTN_Y
+    h := WinExist("AltoQi Builder")
+    if !h {
+        TrayTip "Builder não encontrado", "Abra o AltoQi Builder.", 2
+        return
+    }
+    WinActivate h
+    WinWaitActive h,, 2
+    CoordMode "Mouse", "Window"
+    WinGetPos ,, &w, &hh, h
+    Click Round(w * BTN_X), Round(hh * BTN_Y)
 }
