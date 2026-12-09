@@ -135,7 +135,8 @@ cores = {"impresso": "#ffffff", "estimado": "#fff4d6", "manuscrito": "#ffe0e0"}
 for n, x0, y0, x1, y1, c in rooms:
     ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc=cores[c], ec="black", lw=2.2))
     ax.text((x0 + x1) / 2, (y0 + y1) / 2, f"{n}\n{x1 - x0:.2f} x {y1 - y0:.2f}",
-            ha="center", va="center", fontsize=7)
+            ha="center", va="center", fontsize=7, zorder=4,
+            bbox=dict(fc="white", ec="none", alpha=0.8, pad=1.2))
 ax.add_patch(Rectangle((cor_x0, 0), cor_x1 - cor_x0, adm_y1, fc="#f4f4f4", ec="gray",
                        lw=0.8, ls=":"))
 ax.text((cor_x0 + cor_x1) / 2, adm_y1 / 2, "CORREDOR\n2,50", rotation=90, ha="center",
@@ -370,7 +371,7 @@ print("3d ok")
 # ESQUADRIAS DESENHADAS (portas e janelas) + BANHEIROS
 # Posicoes = leitura preliminar da digitalizacao. Laranja/"?" = a confirmar.
 # =====================================================================
-from matplotlib.patches import Arc
+from matplotlib.patches import Arc, Polygon
 LARG = {"EM1": 0.88, "EM2": 0.86, "GM1": 1.00, "GM2": 2.00, "GM3": 2.50, "EVT1": 0.90,
         "EAV1": 0.80, "EAV2": 2.00, "EAV3": 3.74}
 PORTAS = {"EM1", "EM2", "GM1", "EVT1"}
@@ -475,23 +476,39 @@ def banheiro_prims(ox, oy, nome):
         circs.append((xl, oy + Hh - yy, 0.2))
     return lines, rects, circs
 
-def desenhar_banheiro(axm, ox, oy, nome, dxf=None, cor="#a50", lw=1.0, fs=6):
-    lines, rects, circs = banheiro_prims(ox, oy, nome)
-    for p, q in lines:
-        axm.plot([p[0], q[0]], [p[1], q[1]], color=cor, lw=lw * 1.4, zorder=7)
-        if dxf is not None: dxf.add_line(p, q, dxfattribs={"layer": "BANHEIROS"})
-    for x_, y_, w_, h_ in rects:
-        axm.add_patch(Rectangle((x_, y_), w_, h_, fill=False, ec=cor, lw=lw, zorder=7))
+import sys
+sys.path.insert(0, "revit")
+import blocos as BL
+
+def desenhar_bloco(axm, ins, dxf=None, zo=2.5):
+    """Desenha o simbolo em planta (preenchido) de uma instancia de bloco."""
+    for pts, fc in BL.simbolo(ins["bloco"]):
+        P_ = BL.xf(pts, ins["x"], ins["y"], ins["rot"])
+        axm.add_patch(Polygon(P_, closed=True, fc=fc, ec="#222", lw=0.6, zorder=zo))
         if dxf is not None:
-            dxf.add_lwpolyline([(x_, y_), (x_ + w_, y_), (x_ + w_, y_ + h_), (x_, y_ + h_)], close=True, dxfattribs={"layer": "BANHEIROS"})
-    for x_, y_, r_ in circs:
-        axm.add_patch(plt.Circle((x_, y_), r_, fill=False, ec=cor, lw=lw, zorder=7))
-        if dxf is not None: dxf.add_circle((x_, y_), r_, dxfattribs={"layer": "BANHEIROS"})
+            dxf.add_lwpolyline(P_, close=True, dxfattribs={"layer": "MOBILIARIO" if ins["bloco"] in ("carteira", "mesa_professor") else "BANHEIROS"})
+
+def desenhar_banheiro(axm, ox, oy, nome, dxf=None, cor="#a50", lw=1.0, fs=6):
+    lines, _r, _c = banheiro_prims(ox, oy, nome)
+    for p, q in lines:
+        axm.plot([p[0], q[0]], [p[1], q[1]], color="#444", lw=lw * 1.2, zorder=7)
+        if dxf is not None: dxf.add_line(p, q, dxfattribs={"layer": "BANHEIROS"})
+    for ins in BL.banheiro_instancias(ox, oy, nome, CAB[nome]):
+        desenhar_bloco(axm, ins, dxf, zo=8)
 
 for nome in ("BANHEIRO 1", "BANHEIRO 2"):
     _, x0, y0, x1, y1, _c = rb[nome]
     desenhar_banheiro(ax, x0, y0, nome, dxf=msp)
     ax.text((x0 + x1) / 2, y0 + 2.2, "CER 30x30", fontsize=5.5, ha="center", color="#a50", zorder=7)
+if "MOBILIARIO" not in doc.layers:
+    doc.layers.add("MOBILIARIO", color=30)
+SALAS_MOB = [n for n in rb if n.startswith("SALA S") or n in ("SALA N1", "SALA N2", "SALA N3 (largura ?)")]
+INST_SALAS = {}
+for n in SALAS_MOB:
+    _, x0, y0, x1, y1, _c = rb[n]
+    INST_SALAS[n] = BL.sala_instancias(x0, y0, x1, y1)
+    for ins in INST_SALAS[n]:
+        desenhar_bloco(ax, ins, msp, zo=2.2)
 # biombo de 1,10 m na frente das portas (atravessa a parede divisoria)
 _b1, _b2 = rb["BANHEIRO 1"], rb["BANHEIRO 2"]
 bi = ((_b1[1] + 2.12, _b1[2] + 1.10), (_b2[1] + 1.85, _b2[2] + 1.10))

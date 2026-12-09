@@ -3,7 +3,7 @@
 
 COMO USAR (nao testado aqui - sem Revit neste ambiente; rode e me envie as mensagens de erro):
   1. Abra o Revit (2022 ou mais novo) com um projeto de template Arquitetonico, em metros.
-  2. Coloque este arquivo e projeto_escola.json na mesma pasta.
+  2. Coloque este arquivo, projeto_escola.json e blocos.json na mesma pasta.
   3. Rode no pyRevit (Run Script) ou no RevitPythonShell (IronPython).
 Tudo roda numa unica transacao: se algo falhar, nada fica pela metade (Ctrl+Z desfaz).
 Itens 'confirmado = false' no JSON (esquadrias com ?) sao criados mesmo assim: confira em campo.
@@ -138,6 +138,38 @@ try:
                 roof.set_SlopeAngle(mc, D["inclinacao_telhado"])
         except Exception as ex:
             log.append("telhado: %s" % ex)
+    # ---- blocos solidos (vasos, lavatorios, carteiras, mesas) como DirectShape ----
+    import math
+    arq = os.path.join(aqui, "blocos.json")
+    if os.path.exists(arq):
+        B = json.load(open(arq))
+        FORN = ("carteira", "mesa_professor")
+        def girar(p, ins):
+            a = math.radians(ins["rot"]); c, s_ = math.cos(a), math.sin(a)
+            return (ins["x"] + p[0] * c - p[1] * s_, ins["y"] + p[0] * s_ + p[1] * c, p[2])
+        n_ok = 0
+        for ins in B["instancias"]:
+            try:
+                cat = ElementId(BuiltInCategory.OST_Furniture if ins["bloco"] in FORN else BuiltInCategory.OST_PlumbingFixtures)
+                b = TessellatedShapeBuilder()
+                b.OpenConnectedFaceSet(False)
+                for parte in B["blocos"][ins["bloco"]]:
+                    for face in parte["faces"]:
+                        pts = List[XYZ]([P(*girar(p, ins)) for p in face])
+                        b.AddFace(TessellatedFace(pts, ElementId.InvalidElementId))
+                b.CloseConnectedFaceSet()
+                b.Target = TessellatedShapeBuilderTarget.AnyGeometry
+                b.Fallback = TessellatedShapeBuilderFallback.Mesh
+                b.Build()
+                ds = DirectShape.CreateElement(doc, cat)
+                ds.SetShape(b.GetBuildResult().GetGeometricalObjects())
+                ds.Name = ins["bloco"]
+                n_ok += 1
+            except Exception as ex:
+                log.append("bloco %s: %s" % (ins["bloco"], ex))
+        print("blocos solidos criados: %d de %d" % (n_ok, len(B["instancias"])))
+    else:
+        log.append("blocos.json nao encontrado: vasos, lavatorios e carteiras nao foram criados")
     t.Commit()
 except Exception as ex:
     t.RollBack()
