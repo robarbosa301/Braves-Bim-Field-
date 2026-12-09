@@ -72,6 +72,8 @@ lote = [(-0.4, -2.88), (-10.3, 26.0), (adm_x1 + 1.5, 21.0), (adm_x1 + 1.5, -2.88
 patio = (0.0, sul_y1, x_fim_sul, nor_y0)
 x_leste = adm_x1 + 1.5
 SL = 0.30  # inclinacao do telhado 30% (A CONFIRMAR)
+# Caixa d'agua 3000 L em torre (base nova) - PROPOSTA junto aos banheiros norte (A CONFIRMAR)
+CAIXA = dict(x0=31.6, y0=10.0, x1=33.6, y1=12.0, h_base=5.0, diam=1.8, h_cx=1.6, litros=3000)
 tetos = [(-0.4, -2.88, x_fim_sul, sul_y1 + 0.3),
          (nor_x0 - 0.3, nor_y0 - 0.3, x_fim_sul, nor_y1 + 3.0),
          (adm_x0, 0.0, x_leste, adm_y1 + 0.7)]
@@ -239,7 +241,8 @@ q_inst = [["INSTALACOES", "SITUACAO"],
           ["Hidraulica: tubulacao, registros, loucas", "A LEVANTAR EM CAMPO"],
           ["Banheiros (3): 2 norte + 1 adm.", "do desenho"],
           ["Sala creche: 3 pontos de agua", "manuscrito"],
-          ["Caixa d'agua: deslocamento da base", "LOCAL ATUAL / NOVO ?"]]
+          ["Caixa d'agua 3000 L: base nova (proposta) 2,0x2,0 m", "x 31,6-33,6 / y 10,0-12,0"],
+          ["Caixa d'agua: base atual / demolicao", "A LEVANTAR EM CAMPO"]]
 quadros = [("QUADRO 1 - PISO", q_piso), ("QUADRO 2 - PINTURA", q_pint),
            ("QUADRO 3 - TELHADO", q_telh), ("QUADRO 4 - ESQUADRIAS", q_esq),
            ("QUADRO 5 - FACHADA", q_fach), ("QUADRO 6 - ELETRICA / HIDRO / CAIXA D'AGUA", q_inst)]
@@ -477,3 +480,26 @@ bx.set_aspect("equal"); bx.set_xlim(-1.5, 9.3); bx.set_ylim(-1.6, 6.2); bx.axis(
 bx.set_title("BANHEIROS 1 e 2 - PLANTA AMPLIADA (esquematica) - cotas em metros", fontsize=12)
 fb.savefig("revit/banheiro_ampliado.png", bbox_inches="tight")
 print("esquadrias:", conta)
+
+
+# ---- caixa d'agua na planta (PNG + DXF) ----
+_c = CAIXA
+doc = ezdxf.readfile("revit/planta_baixa_escola.dxf")
+msp = doc.modelspace()
+if "CAIXA_DAGUA" not in doc.layers:
+    doc.layers.add("CAIXA_DAGUA", color=4)
+pts = [(_c["x0"], _c["y0"]), (_c["x1"], _c["y0"]), (_c["x1"], _c["y1"]), (_c["x0"], _c["y1"])]
+msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": "CAIXA_DAGUA"})
+msp.add_line(pts[0], pts[2], dxfattribs={"layer": "CAIXA_DAGUA"})
+msp.add_line(pts[1], pts[3], dxfattribs={"layer": "CAIXA_DAGUA"})
+msp.add_circle(((_c["x0"] + _c["x1"]) / 2, (_c["y0"] + _c["y1"]) / 2), _c["diam"] / 2, dxfattribs={"layer": "CAIXA_DAGUA"})
+msp.add_text("BASE CX. D'AGUA 3000L (proposta) 2,00x2,00", height=0.2, dxfattribs={"layer": "CAIXA_DAGUA"}
+             ).set_placement((_c["x0"] - 0.5, _c["y0"] - 0.45))
+doc.saveas("revit/planta_baixa_escola.dxf")
+ax.add_patch(Rectangle((_c["x0"], _c["y0"]), 2.0, 2.0, fc="#cfe8ff", ec="#06c", lw=1.8, zorder=8))
+ax.plot([_c["x0"], _c["x1"]], [_c["y0"], _c["y1"]], color="#06c", lw=1, zorder=9)
+ax.plot([_c["x0"], _c["x1"]], [_c["y1"], _c["y0"]], color="#06c", lw=1, zorder=9)
+ax.add_patch(plt.Circle(((_c["x0"] + _c["x1"]) / 2, (_c["y0"] + _c["y1"]) / 2), _c["diam"] / 2, fill=False, ec="#06c", zorder=9))
+ax.annotate("CAIXA D'AGUA 3000 L\nbase nova 2,0 x 2,0 (proposta)", xy=(_c["x1"], _c["y0"]), xytext=(24.5, 8.4),
+            fontsize=6.5, color="#06c", arrowprops=dict(arrowstyle="-", color="#06c"), zorder=10)
+ax.figure.savefig("revit/planta_baixa_escola.png", bbox_inches="tight")

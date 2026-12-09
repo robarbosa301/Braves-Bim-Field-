@@ -45,6 +45,10 @@ for t in tetos:
 ax.annotate("", xy=(G["cor_x0"] + 1.25, 6), xytext=(G["cor_x0"] + 1.25, 10),
             arrowprops=dict(arrowstyle="-"))
 ax.text(G["cor_x0"] + 1.25, 8, "corredor\n2,50\ncobertura\na definir", rotation=90, ha="center", va="center", fontsize=7)
+_c = G["CAIXA"]
+ax.add_patch(Rectangle((_c["x0"], _c["y0"]), 2.0, 2.0, fc="#cfe8ff", ec="#06c", lw=1.5, zorder=8))
+ax.add_patch(plt.Circle(((_c["x0"] + _c["x1"]) / 2, (_c["y0"] + _c["y1"]) / 2), _c["diam"] / 2, fill=False, ec="#06c", zorder=9))
+ax.text(_c["x0"] - 0.3, _c["y1"] + 0.3, "cx. d'agua 3000 L (proposta)", fontsize=7, color="#06c", ha="right")
 ax.text(-11, -4.2, "PLANTA DE COBERTURA - telhado 4 aguas (inclinacao 30% e tipo de telha a confirmar). "
         "Tracejado = paredes abaixo.", fontsize=9)
 ax.plot(*zip(*G["lote"]), "--", color="gray", lw=1)
@@ -71,9 +75,15 @@ def box(x0, y0, x1, y1, z0, z1):
     v = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
     return [[v[i] for i in f] for f in [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]]
 
+def prisma(cx, cy, r, z0, z1, n=24):
+    pts = [(cx + r * math.cos(2 * math.pi * i / n), cy + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    lados = [[(*pts[i], z0), (*pts[(i + 1) % n], z0), (*pts[(i + 1) % n], z1), (*pts[i], z1)] for i in range(n)]
+    return lados + [[(*p, z1) for p in pts]]
+
 def iso(nome, azim):
     f = plt.figure(figsize=(15, 10), dpi=100)
     a3 = f.add_subplot(111, projection="3d")
+    a3.set_proj_type("ortho")
     lo = G["lote"]
     a3.plot([p[0] for p in lo], [p[1] for p in lo], [0] * len(lo), color="#4a7", lw=1.5)
     px0, py0, px1, py1 = G["patio"]
@@ -83,13 +93,39 @@ def iso(nome, azim):
         alt = 2.6 if "CRECHE" in n else H
         a3.add_collection3d(Poly3DCollection(box(x0, y0, x1, y1, 0, alt), fc=WALL, ec="#666", lw=0.4))
         a3.add_collection3d(Poly3DCollection(box(x0, y0, x1, y1, 0, 0.8), fc="#1b4aa0", ec="#666", lw=0.3))
+    d = 0.03
+    for nome_r, itens in spec.items():
+        _, x0, y0, x1, y1, _c = rb[nome_r]
+        for lado, fr, cod, ok in itens:
+            w = LARG[cod]
+            porta = cod in PORTAS
+            s0, hh = (0.0, 2.10) if porta else SILL[cod]
+            cor = "#8a5a2b" if porta else "#7fc4ff"
+            if lado in "NS":
+                cx = x0 + fr * (x1 - x0); y = (y1 + d) if lado == "N" else (y0 - d)
+                q = [(cx - w / 2, y, s0), (cx + w / 2, y, s0), (cx + w / 2, y, s0 + hh), (cx - w / 2, y, s0 + hh)]
+            else:
+                cy = y0 + fr * (y1 - y0); x = (x1 + d) if lado == "E" else (x0 - d)
+                q = [(x, cy - w / 2, s0), (x, cy + w / 2, s0), (x, cy + w / 2, s0 + hh), (x, cy - w / 2, s0 + hh)]
+            a3.add_collection3d(Poly3DCollection([q], fc=cor, ec="#036", lw=0.4))
     for t in tetos:
-        a3.add_collection3d(Poly3DCollection(telhado_faces(t), fc=BRICK, ec="#5a2417", lw=0.7, alpha=0.95))
+        a3.add_collection3d(Poly3DCollection(telhado_faces(t), fc=BRICK, ec="#5a2417", lw=0.7, alpha=0.97))
+    # caixa d'agua em torre (proposta)
+    C = G["CAIXA"]
+    for (px, py) in [(C["x0"] + .15, C["y0"] + .15), (C["x1"] - .15, C["y0"] + .15), (C["x0"] + .15, C["y1"] - .15), (C["x1"] - .15, C["y1"] - .15)]:
+        a3.add_collection3d(Poly3DCollection(box(px - .12, py - .12, px + .12, py + .12, 0, C["h_base"]), fc="#bbb", ec="#555", lw=0.4))
+    a3.add_collection3d(Poly3DCollection(box(C["x0"], C["y0"], C["x1"], C["y1"], C["h_base"], C["h_base"] + 0.2), fc="#999", ec="#555", lw=0.4))
+    a3.add_collection3d(Poly3DCollection(prisma((C["x0"] + C["x1"]) / 2, (C["y0"] + C["y1"]) / 2, C["diam"] / 2,
+                                                C["h_base"] + 0.2, C["h_base"] + 0.2 + C["h_cx"]), fc="#2b8fd9", ec="#145", lw=0.3))
     a3.set_xlim(-12, 46); a3.set_ylim(-5, 31); a3.set_zlim(0, 12)
-    a3.set_box_aspect((58, 36, 9)); a3.view_init(elev=30, azim=azim); a3.axis("off")
+    a3.set_box_aspect((58, 36, 12)); a3.view_init(elev=35.264, azim=azim); a3.axis("off")
     f.savefig(nome, bbox_inches="tight", dpi=100)
-iso("revit/iso_1.png", -58)
-iso("revit/iso_2.png", 125)
+    from PIL import Image, ImageChops
+    im = Image.open(nome).convert("RGB")
+    bb = ImageChops.difference(im, Image.new("RGB", im.size, "white")).getbbox()
+    if bb: im.crop(bb).save(nome)
+iso("revit/iso_1.png", -45)
+iso("revit/iso_2.png", 135)
 
 # ---------------- cortes ----------------
 def aberturas(nome, lado, coord, horizontal):
@@ -184,6 +220,12 @@ for t in (tetos[0], tetos[2]):
     x0, y0, x1, y1 = t
     d = min(x1 - x0, y1 - y0) / 2
     a.add_patch(Polygon([(x0, H), (x0 + d, H + SL * d), (x1 - d, H + SL * d), (x1, H)], fc=BRICK, ec="#5a2417", lw=1.2))
+_c = G["CAIXA"]
+for px in (_c["x0"] + .15, _c["x1"] - .15):
+    a.add_patch(Rectangle((px - .12, 0), .24, _c["h_base"], fc="#bbb", ec="#555"))
+a.add_patch(Rectangle((_c["x0"], _c["h_base"]), 2.0, 0.2, fc="#999", ec="#555"))
+a.add_patch(Rectangle(((_c["x0"] + _c["x1"]) / 2 - _c["diam"] / 2, _c["h_base"] + 0.2), _c["diam"], _c["h_cx"], fc="#2b8fd9", ec="#145"))
+a.text((_c["x0"] + _c["x1"]) / 2, _c["h_base"] + 2.1, "cx. d'agua 3000 L (proposta)", ha="center", fontsize=8, color="#145")
 a.text(17, -1.2, "FACHADA FRONTAL (sul) - FACHADA NOVA: projeto a definir; esquadrias conforme leitura da planta. Muro/gradil a levantar.",
        ha="center", fontsize=9)
 a.annotate("", (x_ini, -0.35), (x_fim, -0.35), arrowprops=dict(arrowstyle="<->"))
