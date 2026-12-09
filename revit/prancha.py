@@ -33,7 +33,7 @@ img("revit/iso_2.png", [0.715, 0.600, 0.27, 0.17], 4, "Isometrico 2")
 img("revit/corte_AA.png", [0.015, 0.435, 0.30, 0.12], 5, "Corte AA")
 img("revit/corte_BB.png", [0.33, 0.435, 0.37, 0.12], 6, "Corte BB")
 img("revit/banheiro_ampliado.png", [0.715, 0.375, 0.27, 0.19], 7, "Banheiros - planta ampliada")
-img("revit/elevacao_frontal.png", [0.015, 0.265, 0.68, 0.14], 8, "Elevacao Frontal (Sul)", "Escala 1:100 (equivalente)")
+img("revit/elevacao_frontal.png", [0.015, 0.265, 0.68, 0.14], 8, "Fachada Nova - Elevacao Frontal (Sul)", "Escala 1:100 (equivalente) | proposta no padrao dos modelos")
 
 def tabela(titulo_, rows, rect, fs=9, colw=None):
     ax = fig.add_axes(rect); ax.axis("off")

@@ -232,10 +232,17 @@ q_telh = [["TRECHO", "PROJECAO (m2)"], ["Bloco sul (beiral sul 2,88)", f"{roof_s
 q_esq = [["COD", "DESCRICAO", "LxA (m)", "PEIT.", "QTD"]]
 for k, (dsc, l, a_, p) in ESQ.items():
     q_esq.append([k, dsc, f"{l}x{a_}", str(p), str(esq_qtd.get(k, "?")) if k in esq_qtd else "A LEVANTAR"])
-q_fach = [["FACHADA NOVA (frontal sul - a confirmar)", "VALOR"],
-          ["Comprimento impresso (m)", "45.48"], ["Altura anotada (m)", "3.57"],
-          ["Area bruta (m2)", f"{45.48 * 3.57:.1f}"],
-          ["Descontar esquadrias (m2)", "A LEVANTAR"], ["Area liquida estimada (m2)", "~120 a 135"]]
+_L = 45.48
+q_fach = [["FACHADA NOVA - FRONTAL SUL (proposta)", "VALOR"],
+          ["Comprimento do muro (m)", f"{_L:.2f}"],
+          ["Base azul h=0,90 (m2)", f"{_L * 0.90:.1f}"],
+          ["Gradil branco h=1,30 (m2)", f"{_L * 1.30:.1f}"],
+          ["Pilares 0,30x0,30 a cada ~4,5 m (un)", "11"],
+          ["Portal de entrada 3,50 x 3,20 (un)", "1"],
+          ["Pilar do letreiro/brasao (un)", "1"],
+          ["Portao de pedestre + veiculos", "A DEFINIR"],
+          ["Parede da edificacao, area bruta (m2)", f"{45.48 * 3.57:.1f}"],
+          ["Descontar esquadrias (m2)", "A LEVANTAR"]]
 q_inst = [["INSTALACOES", "SITUACAO"],
           ["Eletrica: pontos, quadro, eletrodutos, fiacao", "A LEVANTAR EM CAMPO"],
           ["Hidraulica: tubulacao, registros, loucas", "A LEVANTAR EM CAMPO"],
@@ -377,8 +384,15 @@ spec["SALA N2"] = [("N", 0.25, "GM3", 1), ("N", 0.72, "GM3", 1), ("S", 0.25, "GM
 spec["SALA N3 (largura ?)"] = [("N", 0.25, "GM3", 0), ("N", 0.72, "GM3", 0), ("S", 0.25, "GM2", 0), ("S", 0.55, "GM2", 0), ("S", 0.92, "GM1", 0)]
 for n in ("SALA N4", "SALA N5"):
     spec[n] = [("N", 0.5, "EAV2", 1), ("S", 0.85, "EM2", 1)]
-for n in ("BANHEIRO 1", "BANHEIRO 2"):
-    spec[n] = [("S", 0.5, "EM2", 0), ("N", 0.5, "EAV1", 0)]
+# banheiros (leitura da planta): porta de 0,86 junto a parede divisoria; 1 janela alta por cabine
+CAB = {"BANHEIRO 1": [1.12, 1.12, 1.50], "BANHEIRO 2": [1.50, 1.12, 1.12]}
+spec["BANHEIRO 1"] = [("S", 3.25 / 3.74, "EM2", 1)]
+spec["BANHEIRO 2"] = [("S", 0.49 / 3.74, "EM2", 1)]
+for n, cw in CAB.items():
+    acc = 0.0
+    for w_ in cw:
+        spec[n].append(("N", (acc + w_ / 2) / 3.74, "EAV1", 0))
+        acc += w_
 spec["COPA (?)"] = [("N", 0.5, "EAV1", 1), ("S", 0.5, "EM2", 1)]
 spec["DEPOSITO (?)"] = [("N", 0.5, "EAV1", 1), ("S", 0.5, "EM2", 1)]
 spec["BALCAO / SALA PROF. (?)"] = [("W", 0.15, "EM2", 1), ("E", 0.5, "EAV2", 0)]
@@ -440,44 +454,92 @@ for nome, itens in spec.items():
             (tx2, ty2), align=ezdxf.enums.TextEntityAlignment.MIDDLE_CENTER)
         ax.text(tx2, ty2, tag, fontsize=5.5, ha="center", va="center", color=cor, zorder=7)
 
-# banheiros: cabines (3 por banheiro, 1,70 m de profundidade) - largura de cada cabine = a confirmar
+# ---- banheiros: cabines, vasos, lavatorios, biombo (leitura da planta digitalizada) ----
+def banheiro_prims(ox, oy, nome):
+    """Primitivas locais (x p/ leste, y p/ norte) do banheiro com canto SO em (ox, oy). 3,74 x 5,35."""
+    L, Hh, prof = 3.74, 5.35, 1.70
+    cab = CAB[nome]
+    lines, rects, circs, textos = [], [], [], []
+    yc = Hh - prof
+    lines.append(((ox, oy + yc), (ox + L, oy + yc)))
+    acc = 0.0
+    for w_ in cab:
+        if acc > 0:
+            lines.append(((ox + acc, oy + yc), (ox + acc, oy + Hh)))
+        cx = ox + acc + w_ / 2
+        rects.append((cx - 0.2, oy + Hh - 0.15 - 0.55, 0.4, 0.55))      # caixa acoplada/vaso
+        circs.append((cx, oy + Hh - 0.15 - 0.85, 0.2))
+        acc += w_
+    xl = ox + (0.30 if nome == "BANHEIRO 1" else L - 0.30)               # lavatorios na parede externa
+    for yy in (3.2, 3.9, 4.6):
+        circs.append((xl, oy + Hh - yy, 0.2))
+    return lines, rects, circs
+
+def desenhar_banheiro(axm, ox, oy, nome, dxf=None, cor="#a50", lw=1.0, fs=6):
+    lines, rects, circs = banheiro_prims(ox, oy, nome)
+    for p, q in lines:
+        axm.plot([p[0], q[0]], [p[1], q[1]], color=cor, lw=lw * 1.4, zorder=7)
+        if dxf is not None: dxf.add_line(p, q, dxfattribs={"layer": "BANHEIROS"})
+    for x_, y_, w_, h_ in rects:
+        axm.add_patch(Rectangle((x_, y_), w_, h_, fill=False, ec=cor, lw=lw, zorder=7))
+        if dxf is not None:
+            dxf.add_lwpolyline([(x_, y_), (x_ + w_, y_), (x_ + w_, y_ + h_), (x_, y_ + h_)], close=True, dxfattribs={"layer": "BANHEIROS"})
+    for x_, y_, r_ in circs:
+        axm.add_patch(plt.Circle((x_, y_), r_, fill=False, ec=cor, lw=lw, zorder=7))
+        if dxf is not None: dxf.add_circle((x_, y_), r_, dxfattribs={"layer": "BANHEIROS"})
+
 for nome in ("BANHEIRO 1", "BANHEIRO 2"):
     _, x0, y0, x1, y1, _c = rb[nome]
-    yc = y1 - 1.70
-    cab = [((x0, yc), (x1, yc))] + [((x0 + i * (x1 - x0) / 3, yc), (x0 + i * (x1 - x0) / 3, y1)) for i in (1, 2)]
-    for p, q in cab:
-        msp.add_line(p, q, dxfattribs={"layer": "BANHEIROS"})
-        ax.plot([p[0], q[0]], [p[1], q[1]], color="#a50", lw=1, ls="--")
-    ax.text((x0 + x1) / 2, yc - 0.35, "cabines 3x ?\nprof. 1,70", fontsize=5.5, ha="center", color="#a50")
-    msp.add_text("CABINES 3x(?) prof. 1,70", height=0.18, dxfattribs={"layer": "BANHEIROS"}).set_placement(
-        ((x0 + x1) / 2, yc - 0.4), align=ezdxf.enums.TextEntityAlignment.MIDDLE_CENTER)
+    desenhar_banheiro(ax, x0, y0, nome, dxf=msp)
+    ax.text((x0 + x1) / 2, y0 + 2.2, "CER 30x30", fontsize=5.5, ha="center", color="#a50", zorder=7)
+# biombo de 1,10 m na frente das portas (atravessa a parede divisoria)
+_b1, _b2 = rb["BANHEIRO 1"], rb["BANHEIRO 2"]
+bi = ((_b1[1] + 2.12, _b1[2] + 1.10), (_b2[1] + 1.85, _b2[2] + 1.10))
+msp.add_line(bi[0], bi[1], dxfattribs={"layer": "BANHEIROS"})
+ax.plot([bi[0][0], bi[1][0]], [bi[0][1], bi[1][1]], color="black", lw=2.2, zorder=7)
 ax.text(-10, -3.4, "Esquadrias: verde/azul = leitura da planta | laranja e '?' = a confirmar em campo. "
         "Cabines dos banheiros: 3 por banheiro (largura a confirmar).", fontsize=8)
 doc.saveas("revit/planta_baixa_escola.dxf")
 ax.figure.savefig("revit/planta_baixa_escola.png", bbox_inches="tight")
 
-# ---- banheiros ampliados (1:50 equivalente) com cotas ----
-fb, bx = plt.subplots(figsize=(14, 8), dpi=100)
+# ---- banheiros ampliados com cotas (leitura da planta digitalizada) ----
+fb, bx = plt.subplots(figsize=(14, 9), dpi=100)
+gap = 0.12
 for k, nome in enumerate(("BANHEIRO 1", "BANHEIRO 2")):
-    ox = k * (3.74 + 0.6)
-    bx.add_patch(Rectangle((ox, 0), 3.74, 5.35, fc="#f4f4f4", ec="black", lw=3))
-    yc = 5.35 - 1.70
-    bx.plot([ox, ox + 3.74], [yc, yc], color="#a50", lw=1.5)
-    for i in (1, 2):
-        bx.plot([ox + i * 3.74 / 3] * 2, [yc, 5.35], color="#a50", lw=1.5, ls="--")
-    bx.text(ox + 1.87, 5.35 - 0.85, "3 cabines\n(larg. a confirmar)", ha="center", va="center", fontsize=8, color="#a50")
-    bx.text(ox + 1.87, 2.2, nome + "\nCER 30x30 | forro PVC\ncotas internas impressas:\n1,62 e 1,00 (local a confirmar)",
-            ha="center", va="center", fontsize=8)
-    bx.add_patch(Rectangle((ox + 1.2, -0.06), 0.86, 0.12, fc="white", ec="#e80", lw=1.5, zorder=5))
-    bx.text(ox + 1.63, -0.35, "PORTA ? (EM2 0,86x2,10)", ha="center", fontsize=7, color="#e80")
-    bx.annotate("", (ox, -0.9), (ox + 3.74, -0.9), arrowprops=dict(arrowstyle="<->"))
-    bx.text(ox + 1.87, -0.85, "3,74", ha="center", va="bottom", fontsize=10)
+    ox = k * (3.74 + gap)
+    bx.add_patch(Rectangle((ox, 0), 3.74, 5.35, fc="#f4f4f4", ec="black", lw=3, zorder=1))
+    desenhar_banheiro(bx, ox, 0.0, nome, cor="#a50", lw=1.4)
+    # cotas das cabines
+    acc = 0.0
+    for w_ in CAB[nome]:
+        bx.annotate("", (ox + acc, 5.35 + 0.35), (ox + acc + w_, 5.35 + 0.35), arrowprops=dict(arrowstyle="<->", lw=0.8))
+        bx.text(ox + acc + w_ / 2, 5.35 + 0.42, f"{w_:.2f}", ha="center", fontsize=8)
+        acc += w_
+    # porta
+    cdoor = 3.25 if k == 0 else 0.49
+    bx.add_patch(Rectangle((ox + cdoor - 0.43, -0.07), 0.86, 0.14, fc="white", ec="#06c", lw=1.5, zorder=5))
+    bx.add_patch(Arc((ox + cdoor - 0.43, 0), 1.72, 1.72, theta1=0, theta2=90, color="#06c", lw=0.9, zorder=5))
+    bx.plot([ox + cdoor - 0.43] * 2, [0, 0.86], color="#06c", lw=1.4, zorder=5)
+    bx.text(ox + cdoor, -0.35, "EM2 0,86", ha="center", fontsize=7, color="#06c")
+    # janelas altas (1 por cabine)
+    acc = 0.0
+    for w_ in CAB[nome]:
+        bx.add_patch(Rectangle((ox + acc + w_ / 2 - 0.4, 5.35 - 0.07), 0.8, 0.14, fc="#ffd9a0", ec="#06c", lw=1, zorder=5))
+        acc += w_
+    bx.text(ox + 1.87, 1.9, nome + "\nCER 30x30 | forro PVC\npiso c/ caimento", ha="center", va="center", fontsize=8)
+    bx.annotate("", (ox, -1.0), (ox + 3.74, -1.0), arrowprops=dict(arrowstyle="<->"))
+    bx.text(ox + 1.87, -0.95, "3,74", ha="center", va="bottom", fontsize=10)
+bx.plot([2.12, 3.74 + gap + 1.85], [1.10, 1.10], color="black", lw=3, zorder=6)
+bx.text(3.8, 0.8, "biombo h=1,10 (?)", ha="center", fontsize=7)
 bx.annotate("", (-0.5, 0), (-0.5, 5.35), arrowprops=dict(arrowstyle="<->"))
 bx.text(-0.7, 2.7, "5,35", rotation=90, va="center", ha="right", fontsize=10)
+yc = 5.35 - 1.70
 bx.annotate("", (-0.25, yc), (-0.25, 5.35), arrowprops=dict(arrowstyle="<->"))
 bx.text(-0.15, 4.5, "1,70", rotation=90, va="center", ha="left", fontsize=9)
-bx.set_aspect("equal"); bx.set_xlim(-1.5, 9.3); bx.set_ylim(-1.6, 6.2); bx.axis("off")
-bx.set_title("BANHEIROS 1 e 2 - PLANTA AMPLIADA (esquematica) - cotas em metros", fontsize=12)
+bx.text(7.7, 3.0, "cotas impressas: 3,74 | 5,35 | 1,70\n(1,62 e 1,00: local a confirmar)\ncabines 1,12/1,12/1,50 = leitura\nda planta (a confirmar em campo)",
+        fontsize=7, va="center")
+bx.set_aspect("equal"); bx.set_xlim(-1.5, 10.0); bx.set_ylim(-1.6, 6.2); bx.axis("off")
+bx.set_title("BANHEIROS 1 e 2 - PLANTA AMPLIADA - cotas em metros", fontsize=12)
 fb.savefig("revit/banheiro_ampliado.png", bbox_inches="tight")
 print("esquadrias:", conta)
 
@@ -502,4 +564,22 @@ ax.plot([_c["x0"], _c["x1"]], [_c["y1"], _c["y0"]], color="#06c", lw=1, zorder=9
 ax.add_patch(plt.Circle(((_c["x0"] + _c["x1"]) / 2, (_c["y0"] + _c["y1"]) / 2), _c["diam"] / 2, fill=False, ec="#06c", zorder=9))
 ax.annotate("CAIXA D'AGUA 3000 L\nbase nova 2,0 x 2,0 (proposta)", xy=(_c["x1"], _c["y0"]), xytext=(24.5, 8.4),
             fontsize=6.5, color="#06c", arrowprops=dict(arrowstyle="-", color="#06c"), zorder=10)
+ax.figure.savefig("revit/planta_baixa_escola.png", bbox_inches="tight")
+
+
+# ---- fachada nova: muro/gradil frontal + portal (planta) ----
+doc = ezdxf.readfile("revit/planta_baixa_escola.dxf")
+msp = doc.modelspace()
+if "MURO_FACHADA" not in doc.layers:
+    doc.layers.add("MURO_FACHADA", color=5)
+_xa, _xb, _ym = -0.4, x_leste, -2.88
+msp.add_lwpolyline([(_xa, _ym), (_xb, _ym)], dxfattribs={"layer": "MURO_FACHADA", "const_width": 0.2})
+msp.add_lwpolyline([(34.05, _ym - 0.4), (37.55, _ym - 0.4), (37.55, _ym + 0.4), (34.05, _ym + 0.4)], close=True,
+                   dxfattribs={"layer": "MURO_FACHADA"})
+msp.add_text("FACHADA NOVA: muro/gradil + portal", height=0.25, dxfattribs={"layer": "MURO_FACHADA"}).set_placement((_xa, _ym - 1.0))
+doc.saveas("revit/planta_baixa_escola.dxf")
+ax.plot([_xa, _xb], [_ym, _ym], color="#1b4aa0", lw=4, zorder=4)
+ax.add_patch(Rectangle((34.05, _ym - 0.4), 3.5, 0.8, fc="#1b4aa0", ec="black", zorder=5))
+ax.text(35.8, _ym - 1.1, "portal de entrada", fontsize=6, ha="center", color="#1b4aa0")
+ax.text(5, _ym - 0.9, "MURO/GRADIL FRONTAL (fachada nova)", fontsize=6.5, color="#1b4aa0")
 ax.figure.savefig("revit/planta_baixa_escola.png", bbox_inches="tight")

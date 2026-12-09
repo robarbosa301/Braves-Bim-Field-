@@ -108,6 +108,17 @@ def iso(nome, azim):
                 cy = y0 + fr * (y1 - y0); x = (x1 + d) if lado == "E" else (x0 - d)
                 q = [(x, cy - w / 2, s0), (x, cy + w / 2, s0), (x, cy + w / 2, s0 + hh), (x, cy - w / 2, s0 + hh)]
             a3.add_collection3d(Poly3DCollection([q], fc=cor, ec="#036", lw=0.4))
+    xa, xb, ym = -0.4, G["x_leste"], -2.88
+    a3.add_collection3d(Poly3DCollection(box(xa, ym - 0.1, xb, ym + 0.1, 0, 0.9), fc="#1b4aa0", ec="#012", lw=0.3))
+    a3.add_collection3d(Poly3DCollection(box(xa, ym - 0.03, xb, ym + 0.03, 0.9, 2.2), fc="#ffffff", ec="#888", lw=0.3, alpha=0.18))
+    px_ = xa
+    while px_ <= xb:
+        a3.add_collection3d(Poly3DCollection(box(px_ - .15, ym - .15, px_ + .15, ym + .15, 0, 2.4), fc="#e8d8c0", ec="#776", lw=0.3))
+        px_ += 4.5
+    for qx in (34.05, 37.05):
+        a3.add_collection3d(Poly3DCollection(box(qx, ym - .25, qx + .5, ym + .25, 0, 3.2), fc="#1b4aa0", ec="#012", lw=0.3))
+    a3.add_collection3d(Poly3DCollection(box(34.05, ym - .25, 37.55, ym + .25, 2.7, 3.2), fc="#1b4aa0", ec="#012", lw=0.3))
+    a3.add_collection3d(Poly3DCollection(box(37.7, ym - .3, 38.6, ym + .3, 0, 3.6), fc="#e8d8c0", ec="#776", lw=0.3))
     for t in tetos:
         a3.add_collection3d(Poly3DCollection(telhado_faces(t), fc=BRICK, ec="#5a2417", lw=0.7, alpha=0.97))
     # caixa d'agua em torre (proposta)
@@ -192,44 +203,74 @@ def corte(nome, eixo, valor, titulo, rng):
 corte("revit/corte_AA.png", "x", 10.0, "CORTE AA (transversal, x = 10,0 m) - cotas em metros | pe-direito 3,20 | forro 3,00 | telhado 30% (?)", (-4, 25))
 corte("revit/corte_BB.png", "y", 4.0, "CORTE BB (longitudinal bloco sul, y = 4,0 m) - cotas em metros", (-2, 38))
 
-# ---------------- elevacao frontal (sul) ----------------
-f, a = plt.subplots(figsize=(20, 5), dpi=100)
+# ---------------- FACHADA NOVA: elevacao frontal (sul) ----------------
+AZ, BEGE = "#1b4aa0", "#e8d8c0"
+f, a = plt.subplots(figsize=(22, 6.5), dpi=100)
 x_ini, x_fim = -0.4, G["x_leste"]
-a.plot([x_ini - 2, x_fim + 2], [0, 0], color="black", lw=2)
-for t in tetos[1:2]:  # bloco norte ao fundo
-    x0, y0, x1, y1 = t
-    d = min(x1 - x0, y1 - y0) / 2
-    a.add_patch(Polygon([(x0, H), (x0 + d, H + SL * d), (x1 - d, H + SL * d), (x1, H)], fc="#d9b6a8", ec="#7a3a2a", lw=0.8))
-a.add_patch(Rectangle((0, 0), G["x_fim_sul"], H, fc=WALL, ec="black", lw=1.2))
-a.add_patch(Rectangle((G["adm_x0"], 0), G["adm_x1"] - G["adm_x0"], H, fc=WALL, ec="black", lw=1.2))
-a.add_patch(Rectangle((0, 0), G["x_fim_sul"], 0.8, fc="#1b4aa0", ec="none"))
+a.plot([x_ini - 2, x_fim + 3], [0, 0], color="black", lw=2.5)
+t = tetos[1]
+d = min(t[2] - t[0], t[3] - t[1]) / 2
+a.add_patch(Polygon([(t[0], H), (t[0] + d, H + SL * d), (t[2] - d, H + SL * d), (t[2], H)], fc="#d9b6a8", ec="#7a3a2a", lw=0.8))
+a.add_patch(Rectangle((0, 0), G["x_fim_sul"], H, fc="white", ec="black", lw=1.2))
+a.add_patch(Rectangle((G["adm_x0"], 0), G["adm_x1"] - G["adm_x0"], H, fc="white", ec="black", lw=1.2))
+a.add_patch(Rectangle((0, 0), G["x_fim_sul"], 0.8, fc=AZ, ec="none"))
+a.add_patch(Rectangle((G["adm_x0"], 0), G["adm_x1"] - G["adm_x0"], 0.8, fc=AZ, ec="none"))
 for n, x0, y0, x1, y1, c in rooms:
     if not n.startswith("SALA S"):
         continue
     for ld, fr, cod, ok in spec[n]:
-        if ld != "S":
+        if ld != "S" or cod not in SILL:
             continue
-        w = LARG[cod]; cx = x0 + fr * (x1 - x0)
-        if cod in SILL:
-            s0, hh = SILL[cod]
-            a.add_patch(Rectangle((cx - w / 2, s0), w, hh, fc="#9fd3ff", ec="#06c", lw=1))
-            a.text(cx, s0 + hh + 0.08, cod, ha="center", fontsize=7, color="#06c")
-a.add_patch(Rectangle((G["cor_x0"] + 0.1, 0), 2.3, 2.2, fc="none", ec="#444", lw=1.5, hatch="||"))
-a.text(G["cor_x0"] + 1.25, 2.4, "portao 2,50", ha="center", fontsize=7)
-for t in (tetos[0], tetos[2]):
-    x0, y0, x1, y1 = t
+        w = LARG[cod]; cx = x0 + fr * (x1 - x0); s0, hh = SILL[cod]
+        a.add_patch(Rectangle((cx - w / 2, s0), w, hh, fc="#cfe9ff", ec="#06c", lw=1))
+for t2 in (tetos[0], tetos[2]):
+    x0, y0, x1, y1 = t2
     d = min(x1 - x0, y1 - y0) / 2
     a.add_patch(Polygon([(x0, H), (x0 + d, H + SL * d), (x1 - d, H + SL * d), (x1, H)], fc=BRICK, ec="#5a2417", lw=1.2))
-_c = G["CAIXA"]
-for px in (_c["x0"] + .15, _c["x1"] - .15):
-    a.add_patch(Rectangle((px - .12, 0), .24, _c["h_base"], fc="#bbb", ec="#555"))
-a.add_patch(Rectangle((_c["x0"], _c["h_base"]), 2.0, 0.2, fc="#999", ec="#555"))
-a.add_patch(Rectangle(((_c["x0"] + _c["x1"]) / 2 - _c["diam"] / 2, _c["h_base"] + 0.2), _c["diam"], _c["h_cx"], fc="#2b8fd9", ec="#145"))
-a.text((_c["x0"] + _c["x1"]) / 2, _c["h_base"] + 2.1, "cx. d'agua 3000 L (proposta)", ha="center", fontsize=8, color="#145")
-a.text(17, -1.2, "FACHADA FRONTAL (sul) - FACHADA NOVA: projeto a definir; esquadrias conforme leitura da planta. Muro/gradil a levantar.",
-       ha="center", fontsize=9)
-a.annotate("", (x_ini, -0.35), (x_fim, -0.35), arrowprops=dict(arrowstyle="<->"))
-a.text((x_ini + x_fim) / 2, -0.3, f"{x_fim - x_ini:.2f} (modelo; impresso 45,48)", ha="center", va="bottom", fontsize=8)
-a.set_aspect("equal"); a.set_xlim(x_ini - 3, x_fim + 3); a.set_ylim(-1.6, 6.0); a.axis("off")
+# caixa d'agua (proposta)
+C = G["CAIXA"]
+for px in (C["x0"] + .15, C["x1"] - .15):
+    a.add_patch(Rectangle((px - .12, 0), .24, C["h_base"], fc="#bbb", ec="#555"))
+a.add_patch(Rectangle((C["x0"], C["h_base"]), 2.0, 0.2, fc="#999", ec="#555"))
+a.add_patch(Rectangle(((C["x0"] + C["x1"]) / 2 - C["diam"] / 2, C["h_base"] + 0.2), C["diam"], C["h_cx"], fc="#2b8fd9", ec="#145"))
+a.text((C["x0"] + C["x1"]) / 2, C["h_base"] + 2.0, "cx. d'agua 3000 L (proposta)", ha="center", fontsize=8, color="#145")
+# ---- muro frontal: base azul 0,90 + gradil branco ate 2,20 + pilares bege ----
+a.add_patch(Rectangle((x_ini, 0), x_fim - x_ini, 0.9, fc=AZ, ec="#012", lw=0.8, zorder=6))
+xx = x_ini
+while xx <= x_fim:
+    a.plot([xx, xx], [0.9, 2.2], color="#8a8a8a", lw=0.6, zorder=6)
+    xx += 0.12
+a.plot([x_ini, x_fim], [2.2, 2.2], color="#555", lw=2, zorder=6)
+a.plot([x_ini, x_fim], [0.95, 0.95], color="#555", lw=1.5, zorder=6)
+xx = x_ini
+while xx <= x_fim + 0.01:
+    a.add_patch(Rectangle((xx - .15, 0), .30, 2.4, fc=BEGE, ec="#776", lw=0.8, zorder=7))
+    xx += 4.5
+# ---- portal de entrada (azul) + portao ----
+a.add_patch(Rectangle((34.05, 0), .5, 3.2, fc=AZ, ec="#012", zorder=8))
+a.add_patch(Rectangle((37.05, 0), .5, 3.2, fc=AZ, ec="#012", zorder=8))
+a.add_patch(Rectangle((34.05, 2.7), 3.5, .5, fc=AZ, ec="#012", zorder=8))
+a.add_patch(Rectangle((34.55, 0), 2.5, 2.2, fc="#fafafa", ec="#333", lw=1.2, zorder=7))
+xx = 34.6
+while xx < 37.05:
+    a.plot([xx, xx], [0.1, 2.15], color="#444", lw=0.9, zorder=7); xx += 0.1
+a.plot([35.8, 35.8], [0, 2.2], color="#000", lw=1.6, zorder=8)
+a.text(35.8, 2.9, "ENTRADA", ha="center", va="center", fontsize=9, color="white", fontweight="bold", zorder=9)
+# pilar do letreiro com brasao
+a.add_patch(Rectangle((37.7, 0), 0.9, 3.6, fc=BEGE, ec="#776", lw=1, zorder=8))
+a.add_patch(plt.Circle((38.15, 3.05), 0.28, fc="white", ec="#06c", lw=1.2, zorder=9))
+a.text(38.15, 3.05, "brasao", ha="center", va="center", fontsize=5, color="#06c", zorder=10)
+a.text(38.15, 1.8, "E.M.E.I.F.\nPROF.a IZAURA\nDOMINGOS COSTA", ha="center", va="center", fontsize=5.5, zorder=10)
+# cotas
+a.annotate("", (x_ini, -0.45), (x_fim, -0.45), arrowprops=dict(arrowstyle="<->"))
+a.text((x_ini + x_fim) / 2, -0.4, f"{x_fim - x_ini:.2f} (modelo; impresso 45,48)", ha="center", va="bottom", fontsize=9)
+for z0, z1, tx in [(0, 0.9, "0,90 base azul"), (0.9, 2.2, "1,30 gradil")]:
+    a.annotate("", (x_ini - 1.0, z0), (x_ini - 1.0, z1), arrowprops=dict(arrowstyle="<->"))
+    a.text(x_ini - 1.2, (z0 + z1) / 2, tx, fontsize=7, ha="right", va="center")
+a.annotate("", (x_fim + 1.2, 0), (x_fim + 1.2, 3.2), arrowprops=dict(arrowstyle="<->"))
+a.text(x_fim + 1.4, 1.6, "3,20 pe-direito / portal", fontsize=7, va="center")
+a.text(17, -1.35, "FACHADA NOVA (proposta) no estilo dos modelos enviados: base azul, gradil branco, pilares bege, portal azul e pilar com letreiro/brasao. "
+       "Medidas do muro, portal e portao a confirmar.", ha="center", fontsize=9)
+a.set_aspect("equal"); a.set_xlim(x_ini - 7, x_fim + 6); a.set_ylim(-1.9, 6.4); a.axis("off")
 f.savefig("revit/elevacao_frontal.png", bbox_inches="tight")
 print("vistas ok")
