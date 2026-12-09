@@ -106,16 +106,99 @@ a.set_aspect("equal"); a.axis("off")
 a.set_title(f"SALA TIPO (S4) - planta com mobiliario ({n_carteiras} carteiras + mesa do professor)", fontsize=10)
 f.savefig("revit/sala_planta.png", bbox_inches="tight"); plt.close(f)
 
-# ---------------- biblioteca de blocos ----------------
-f = plt.figure(figsize=(18, 11), dpi=90)
-dim = {"vaso_sanitario": "0,38 x 0,59 x 0,83 m", "lavatorio_coluna": "0,50 x 0,40 x 0,92 m", "carteira": "0,60 x 0,92 x 0,75 m",
-       "mesa_professor": "1,20 x 1,10 x 0,75 m", "porta_madeira": "0,86 x 2,10 m (EM2)", "janela_correr": "2,00 x 1,00 m (GM2/EAV2)"}
-for i, nome in enumerate(BL.BLOCOS):
-    a = f.add_subplot(2, 3, i + 1)
-    a.imshow(render(colocar(nome, 0, 0, 0), azim=-50 if nome != "vaso_sanitario" else 130, elev=26, px=900)); a.axis("off")
-    a.set_title(nome.replace("_", " ").upper() + "\n" + dim[nome], fontsize=12)
-f.suptitle("BIBLIOTECA DE BLOCOS 3D (solidos) - geometria proxima da real", fontsize=15)
-f.savefig("revit/biblioteca_blocos.png", bbox_inches="tight"); plt.close(f)
+# ---------------- bibliotecas de blocos ----------------
+def biblioteca(nomes, arq, titulo, cols):
+    linhas = (len(nomes) + cols - 1) // cols
+    f = plt.figure(figsize=(6 * cols, 5.6 * linhas), dpi=90)
+    for i, nome in enumerate(nomes):
+        a = f.add_subplot(linhas, cols, i + 1)
+        a.imshow(render(colocar(nome, 0, 0, 0), azim=-50 if nome != "vaso_sanitario" else 130, elev=26, px=700)); a.axis("off")
+        r = BL.ROTULO.get(nome, (nome.replace("_", " "), ""))
+        a.set_title(r[0].upper() + "\n" + r[1] + " m" if r[1] else r[0].upper(), fontsize=11)
+    f.suptitle(titulo, fontsize=15)
+    f.savefig(arq, bbox_inches="tight"); plt.close(f)
+biblioteca(["vaso_sanitario", "lavatorio_coluna", "carteira", "mesa_professor", "porta_madeira", "janela_correr"],
+           "revit/biblioteca_blocos.png", "BIBLIOTECA DE BLOCOS 3D (solidos) - geometria proxima da real", 3)
+biblioteca(["mesa_escritorio", "cadeira_giratoria", "cadeira_visitante", "armario_alto", "arquivo_gaveteiro", "estante_livros",
+            "bancada_pia", "armario_aereo", "geladeira", "mesa_reuniao", "balcao_atendimento", "prateleira_aco"],
+           "revit/biblioteca_mobiliario.png", "BIBLIOTECA - MOBILIARIO ADMINISTRATIVO E COPA (blocos solidos)", 4)
+
+# ---------------- salas administrativas: corte 3D e planta ----------------
+from matplotlib.patches import Arc
+PORTAS_ = G["PORTAS"]; LARG_ = G["LARG"]; spec_ = G["spec"]
+def paredes_com_vaos(x0, y0, x1, y1, nome, z1):
+    out = []
+    gaps = {"S": [], "N": [], "W": [], "E": []}
+    for ld, fr, cod, ok in spec_.get(nome, []):
+        if cod in PORTAS_:
+            c = (x0 + fr * (x1 - x0)) if ld in "NS" else (y0 + fr * (y1 - y0))
+            gaps[ld].append((c - LARG_[cod] / 2, c + LARG_[cod] / 2))
+    def segs(a, b, g):
+        pts, cur = [], a
+        for g0, g1 in sorted(g):
+            if g0 > cur: pts.append((cur, g0))
+            cur = g1
+        if cur < b: pts.append((cur, b))
+        return pts
+    for lado, y in (("S", y0), ("N", y1)):
+        for a_, b_ in segs(x0 - t / 2, x1 + t / 2, gaps[lado]):
+            out += parede(a_, y - t / 2, b_, y + t / 2, 0, z1)
+    for lado, x in (("W", x0), ("E", x1)):
+        for a_, b_ in segs(y0 - t / 2, y1 + t / 2, gaps[lado]):
+            out += parede(x - t / 2, a_, x + t / 2, b_, 0, z1)
+    return out
+
+def sala_adm_corte(nome, arq, azim=-78, elev=50):
+    _, x0, y0, x1, y1, _c = rb[nome]
+    itens = [(f, "#d9d4c7") for f in BL.box(x0 - 0.12, y0 - 0.12, -0.06, x1 + 0.12, y1 + 0.12, 0)]
+    itens += paredes_com_vaos(x0, y0, x1, y1, nome, 1.2)
+    for ld, fr, cod, ok in spec_.get(nome, []):
+        if cod in PORTAS_:
+            if ld in "NS":
+                itens += colocar("porta_madeira", x0 + fr * (x1 - x0), (y1 if ld == "N" else y0) - 0.02, 0)
+            else:
+                itens += colocar("porta_madeira", (x1 if ld == "E" else x0) - 0.02, y0 + fr * (y1 - y0), 90)
+    for ins in G["INST_ADM"][nome]:
+        itens += colocar(ins["bloco"], ins["x"], ins["y"], ins["rot"], 0)
+    render(itens, azim=azim, elev=elev, px=1100).save(arq)
+
+def sala_adm_planta(nome, arq):
+    _, x0, y0, x1, y1, _c = rb[nome]
+    f, a = plt.subplots(figsize=(6, 6), dpi=100)
+    a.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc="white", ec="black", lw=3))
+    for ins in G["INST_ADM"][nome]:
+        for pts, fc in BL.simbolo(ins["bloco"]):
+            a.add_patch(Polygon(BL.xf(pts, ins["x"], ins["y"], ins["rot"]), fc=fc, ec="#222", lw=0.7))
+    for ld, fr, cod, ok in spec_.get(nome, []):
+        w = LARG_[cod]
+        if ld in "NS":
+            cx, cy = x0 + fr * (x1 - x0), (y1 if ld == "N" else y0); p0, p1 = (cx - w / 2, cy), (cx + w / 2, cy)
+        else:
+            cx, cy = (x1 if ld == "E" else x0), y0 + fr * (y1 - y0); p0, p1 = (cx, cy - w / 2), (cx, cy + w / 2)
+        if cod in PORTAS_:
+            a.plot([p0[0], p1[0]], [p0[1], p1[1]], color="white", lw=4, zorder=5)
+            hx, hy = p0
+            if ld in "NS":
+                s_ = 1 if ld == "S" else -1
+                a.plot([hx, hx], [hy, hy + s_ * w], color="#06c", lw=1.4, zorder=6)
+                a.add_patch(Arc((hx, hy), 2 * w, 2 * w, theta1=0 if s_ == 1 else 270, theta2=90 if s_ == 1 else 360, color="#06c", lw=0.9, zorder=6))
+            else:
+                s_ = 1 if ld == "W" else -1
+                a.plot([hx, hx + s_ * w], [hy, hy], color="#06c", lw=1.4, zorder=6)
+                a.add_patch(Arc((hx, hy), 2 * w, 2 * w, theta1=0 if s_ == 1 else 90, theta2=90 if s_ == 1 else 180, color="#06c", lw=0.9, zorder=6))
+            a.text((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - 0.25, cod, fontsize=7, color="#06c", ha="center")
+        else:
+            a.plot([p0[0], p1[0]], [p0[1], p1[1]], color="#4da6ff", lw=5, zorder=6)
+    a.annotate("", (x0, y0 - 0.35), (x1, y0 - 0.35), arrowprops=dict(arrowstyle="<->")); a.text((x0 + x1) / 2, y0 - 0.3, f"{x1 - x0:.2f}", ha="center", va="bottom")
+    a.annotate("", (x1 + 0.35, y0), (x1 + 0.35, y1), arrowprops=dict(arrowstyle="<->")); a.text(x1 + 0.45, (y0 + y1) / 2, f"{y1 - y0:.2f}", rotation=90, va="center")
+    a.set_aspect("equal"); a.axis("off"); a.set_title(nome.replace(" (?)", ""), fontsize=11)
+    f.savefig(arq, bbox_inches="tight"); plt.close(f)
+
+SAL_ADM = [("SECRETARIA (?)", "secretaria"), ("DIRECAO (?)", "direcao"), ("COORDENACAO (?)", "coordenacao"),
+           ("BALCAO / SALA PROF. (?)", "sala_prof"), ("COPA (?)", "copa"), ("ALMOXARIFADO (?)", "almox")]
+for nome_, slug in SAL_ADM:
+    sala_adm_corte(nome_, f"revit/adm_{slug}_3d.png")
+    sala_adm_planta(nome_, f"revit/adm_{slug}_planta.png")
 
 # ---------------- exportacao: OBJ, DXF 3D, JSON ----------------
 import ezdxf
@@ -137,6 +220,8 @@ for k in (1, 2):
     _, x0, y0, x1, y1, _c = rb[nome]
     instancias += BL.banheiro_instancias(x0, y0, nome, CAB[nome])
 for n, lst in INST_SALAS.items():
+    instancias += lst
+for n, lst in G["INST_ADM"].items():
     instancias += lst
 d3 = ezdxf.new("R2010", setup=True); d3.units = ezdxf.units.M
 m3 = d3.modelspace()

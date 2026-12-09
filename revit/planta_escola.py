@@ -486,7 +486,7 @@ def desenhar_bloco(axm, ins, dxf=None, zo=2.5):
         P_ = BL.xf(pts, ins["x"], ins["y"], ins["rot"])
         axm.add_patch(Polygon(P_, closed=True, fc=fc, ec="#222", lw=0.6, zorder=zo))
         if dxf is not None:
-            dxf.add_lwpolyline(P_, close=True, dxfattribs={"layer": "MOBILIARIO" if ins["bloco"] in ("carteira", "mesa_professor") else "BANHEIROS"})
+            dxf.add_lwpolyline(P_, close=True, dxfattribs={"layer": "BANHEIROS" if ins["bloco"] in ("vaso_sanitario", "lavatorio_coluna") else "MOBILIARIO"})
 
 def desenhar_banheiro(axm, ox, oy, nome, dxf=None, cor="#a50", lw=1.0, fs=6):
     lines, _r, _c = banheiro_prims(ox, oy, nome)
@@ -508,6 +508,14 @@ for n in SALAS_MOB:
     _, x0, y0, x1, y1, _c = rb[n]
     INST_SALAS[n] = BL.sala_instancias(x0, y0, x1, y1)
     for ins in INST_SALAS[n]:
+        desenhar_bloco(ax, ins, msp, zo=2.2)
+ADM_SALAS = ["SECRETARIA (?)", "DIRECAO (?)", "COORDENACAO (?)", "SALA ADM (?)", "BALCAO / SALA PROF. (?)",
+             "COPA (?)", "DEPOSITO (?)", "ALMOXARIFADO (?)"]
+INST_ADM = {}
+for n in ADM_SALAS:
+    _, x0, y0, x1, y1, _c = rb[n]
+    INST_ADM[n] = BL.adm_instancias(n, x0, y0, x1, y1)
+    for ins in INST_ADM[n]:
         desenhar_bloco(ax, ins, msp, zo=2.2)
 # biombo de 1,10 m na frente das portas (atravessa a parede divisoria)
 _b1, _b2 = rb["BANHEIRO 1"], rb["BANHEIRO 2"]
