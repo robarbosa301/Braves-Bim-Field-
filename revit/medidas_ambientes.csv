@@ -1,0 +1,24 @@
+ambiente;largura_eixo_m;profundidade_eixo_m;origem_cota;manuscrito_provavel;obs
+SALA S1;5.15;8.00;impresso;5,39 x 7,97;
+SALA S2;5.70;8.00;impresso;5,53 x 7,86;
+SALA S3;5.70;8.00;impresso;5,72 x 7,76;
+SALA S4;6.00;8.00;impresso;? x 7,72;
+SALA S5;6.00;8.00;impresso;5,83 x ?;
+SALA S6;6.00;8.00;estimado;5,18 x ?;confirmar em campo
+SALA N1;7.32;5.35;impresso;5,39 x 7,29;
+SALA N2;7.40;5.35;impresso;5,34 x 7,36;
+SALA N3 (largura ?);7.40;5.35;estimado;;confirmar em campo
+SALA N4;3.94;5.35;impresso;5,33 x 3,72;
+SALA N5;3.94;5.35;impresso;5,31 x 3,7;
+BANHEIRO 1;3.74;5.35;impresso;;
+BANHEIRO 2;3.74;5.35;impresso;;
+SECRETARIA (?);4.72;2.72;impresso;;confirmar em campo
+ALMOXARIFADO (?);4.72;1.62;impresso;;confirmar em campo
+SALA ADM (?);4.72;2.92;impresso;;confirmar em campo
+DIRECAO (?);4.72;2.62;impresso;;confirmar em campo
+COORDENACAO (?);4.72;3.12;impresso;;confirmar em campo
+BANHEIRO ADM;4.72;1.52;impresso;;
+BALCAO / SALA PROF. (?);4.72;3.49;impresso;;confirmar em campo
+COPA (?);2.36;1.62;impresso;;confirmar em campo
+DEPOSITO (?);2.36;1.62;impresso;;confirmar em campo
+SALA CRECHE (manuscrito);3.66;3.60;manuscrito;;confirmar em campo
