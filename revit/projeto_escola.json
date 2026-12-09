@@ -1,0 +1,1712 @@
+{
+ "unidade": "m",
+ "pe_direito": 3.2,
+ "espessura_parede": 0.12,
+ "inclinacao_telhado": 0.3,
+ "niveis": [
+  {
+   "nome": "Nivel 0 - Terreo",
+   "elev": 0.0
+  },
+  {
+   "nome": "Cobertura",
+   "elev": 3.2
+  }
+ ],
+ "paredes": [
+  {
+   "a": [
+    -2.93,
+    14.0
+   ],
+   "b": [
+    -2.93,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    -2.93,
+    14.0
+   ],
+   "b": [
+    4.39,
+    14.0
+   ]
+  },
+  {
+   "a": [
+    -2.93,
+    19.35
+   ],
+   "b": [
+    4.39,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    0.0,
+    0.0
+   ],
+   "b": [
+    0.0,
+    8.0
+   ]
+  },
+  {
+   "a": [
+    0.0,
+    0.0
+   ],
+   "b": [
+    5.15,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    0.0,
+    8.0
+   ],
+   "b": [
+    5.15,
+    8.0
+   ]
+  },
+  {
+   "a": [
+    4.39,
+    14.0
+   ],
+   "b": [
+    4.39,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    4.39,
+    14.0
+   ],
+   "b": [
+    11.79,
+    14.0
+   ]
+  },
+  {
+   "a": [
+    4.39,
+    19.35
+   ],
+   "b": [
+    11.79,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    5.15,
+    0.0
+   ],
+   "b": [
+    5.15,
+    8.0
+   ]
+  },
+  {
+   "a": [
+    5.15,
+    0.0
+   ],
+   "b": [
+    10.85,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    5.15,
+    8.0
+   ],
+   "b": [
+    10.85,
+    8.0
+   ]
+  },
+  {
+   "a": [
+    10.85,
+    0.0
+   ],
+   "b": [
+    10.85,
+    8.0
+   ]
+  },
+  {
+   "a": [
+    10.85,
+    0.0
+   ],
+   "b": [
+    16.55,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    10.85,
+    8.0
+   ],
+   "b": [
+    16.55,
+    8.0
+   ]
+  },
+  {
+   "a": [
+    11.79,
+    14.0
+   ],
+   "b": [
+    11.79,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    11.79,
+    14.0
+   ],
+   "b": [
+    19.19,
+    14.0
+   ]
+  },
+  {
+   "a": [
+    11.79,
+    19.35
+   ],
+   "b": [
+    19.19,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    16.55,
+    0.0
+   ],
+   "b": [
+    16.55,
+    8.0
+   ]
+  },
+  {
+   "a": [
+    16.55,
+    0.0
+   ],
+   "b": [
+    22.55,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    16.55,
+    8.0
+   ],
+   "b": [
+    22.55,
+    8.0
+   ]
+  },
+  {
+   "a": [
+    19.19,
+    14.0
+   ],
+   "b": [
+    19.19,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    19.19,
+    14.0
+   ],
+   "b": [
+    23.13,
+    14.0
+   ]
+  },
+  {
+   "a": [
+    19.19,
+    19.35
+   ],
+   "b": [
+    23.13,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    22.55,
+    0.0
+   ],
+   "b": [
+    22.55,
+    8.0
+   ]
+  },
+  {
+   "a": [
+    22.55,
+    0.0
+   ],
+   "b": [
+    28.55,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    22.55,
+    8.0
+   ],
+   "b": [
+    28.55,
+    8.0
+   ]
+  },
+  {
+   "a": [
+    23.13,
+    14.0
+   ],
+   "b": [
+    23.13,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    23.13,
+    14.0
+   ],
+   "b": [
+    27.07,
+    14.0
+   ]
+  },
+  {
+   "a": [
+    23.13,
+    19.35
+   ],
+   "b": [
+    27.07,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    25.0,
+    22.63
+   ],
+   "b": [
+    25.0,
+    26.23
+   ]
+  },
+  {
+   "a": [
+    25.0,
+    22.63
+   ],
+   "b": [
+    28.66,
+    22.63
+   ]
+  },
+  {
+   "a": [
+    25.0,
+    26.23
+   ],
+   "b": [
+    28.66,
+    26.23
+   ]
+  },
+  {
+   "a": [
+    27.07,
+    14.0
+   ],
+   "b": [
+    27.07,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    27.07,
+    14.0
+   ],
+   "b": [
+    30.81,
+    14.0
+   ]
+  },
+  {
+   "a": [
+    27.07,
+    19.35
+   ],
+   "b": [
+    30.81,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    28.55,
+    0.0
+   ],
+   "b": [
+    28.55,
+    8.0
+   ]
+  },
+  {
+   "a": [
+    28.55,
+    0.0
+   ],
+   "b": [
+    34.55,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    28.55,
+    8.0
+   ],
+   "b": [
+    34.55,
+    8.0
+   ]
+  },
+  {
+   "a": [
+    28.66,
+    22.63
+   ],
+   "b": [
+    28.66,
+    26.23
+   ]
+  },
+  {
+   "a": [
+    30.81,
+    14.0
+   ],
+   "b": [
+    30.81,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    30.81,
+    14.0
+   ],
+   "b": [
+    34.55,
+    14.0
+   ]
+  },
+  {
+   "a": [
+    30.81,
+    19.35
+   ],
+   "b": [
+    34.55,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    34.55,
+    0.0
+   ],
+   "b": [
+    34.55,
+    8.0
+   ]
+  },
+  {
+   "a": [
+    34.55,
+    14.0
+   ],
+   "b": [
+    34.55,
+    19.35
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    0.0
+   ],
+   "b": [
+    37.05,
+    2.72
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    0.0
+   ],
+   "b": [
+    41.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    2.72
+   ],
+   "b": [
+    37.05,
+    4.34
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    2.72
+   ],
+   "b": [
+    41.77,
+    2.72
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    4.34
+   ],
+   "b": [
+    37.05,
+    7.26
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    4.34
+   ],
+   "b": [
+    41.77,
+    4.34
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    7.26
+   ],
+   "b": [
+    37.05,
+    9.88
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    7.26
+   ],
+   "b": [
+    41.77,
+    7.26
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    9.88
+   ],
+   "b": [
+    37.05,
+    13.0
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    9.88
+   ],
+   "b": [
+    41.77,
+    9.88
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    13.0
+   ],
+   "b": [
+    37.05,
+    14.52
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    13.0
+   ],
+   "b": [
+    41.77,
+    13.0
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    14.52
+   ],
+   "b": [
+    37.05,
+    18.01
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    14.52
+   ],
+   "b": [
+    41.77,
+    14.52
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    18.01
+   ],
+   "b": [
+    37.05,
+    19.63
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    18.01
+   ],
+   "b": [
+    39.41,
+    18.01
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    18.01
+   ],
+   "b": [
+    41.77,
+    18.01
+   ]
+  },
+  {
+   "a": [
+    37.05,
+    19.63
+   ],
+   "b": [
+    39.41,
+    19.63
+   ]
+  },
+  {
+   "a": [
+    39.41,
+    18.01
+   ],
+   "b": [
+    39.41,
+    19.63
+   ]
+  },
+  {
+   "a": [
+    39.41,
+    18.01
+   ],
+   "b": [
+    41.77,
+    18.01
+   ]
+  },
+  {
+   "a": [
+    39.41,
+    19.63
+   ],
+   "b": [
+    41.77,
+    19.63
+   ]
+  },
+  {
+   "a": [
+    41.77,
+    0.0
+   ],
+   "b": [
+    41.77,
+    2.72
+   ]
+  },
+  {
+   "a": [
+    41.77,
+    2.72
+   ],
+   "b": [
+    41.77,
+    4.34
+   ]
+  },
+  {
+   "a": [
+    41.77,
+    4.34
+   ],
+   "b": [
+    41.77,
+    7.26
+   ]
+  },
+  {
+   "a": [
+    41.77,
+    7.26
+   ],
+   "b": [
+    41.77,
+    9.88
+   ]
+  },
+  {
+   "a": [
+    41.77,
+    9.88
+   ],
+   "b": [
+    41.77,
+    13.0
+   ]
+  },
+  {
+   "a": [
+    41.77,
+    13.0
+   ],
+   "b": [
+    41.77,
+    14.52
+   ]
+  },
+  {
+   "a": [
+    41.77,
+    14.52
+   ],
+   "b": [
+    41.77,
+    18.01
+   ]
+  },
+  {
+   "a": [
+    41.77,
+    18.01
+   ],
+   "b": [
+    41.77,
+    19.63
+   ]
+  }
+ ],
+ "ambientes": [
+  {
+   "nome": "SALA S1",
+   "x0": 0.0,
+   "y0": 0.0,
+   "x1": 5.15,
+   "y1": 8.0,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "SALA S2",
+   "x0": 5.15,
+   "y0": 0.0,
+   "x1": 10.850000000000001,
+   "y1": 8.0,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "SALA S3",
+   "x0": 10.850000000000001,
+   "y0": 0.0,
+   "x1": 16.55,
+   "y1": 8.0,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "SALA S4",
+   "x0": 16.55,
+   "y0": 0.0,
+   "x1": 22.55,
+   "y1": 8.0,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "SALA S5",
+   "x0": 22.55,
+   "y0": 0.0,
+   "x1": 28.55,
+   "y1": 8.0,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "SALA S6",
+   "x0": 28.55,
+   "y0": 0.0,
+   "x1": 34.55,
+   "y1": 8.0,
+   "piso": "CER 40x40",
+   "confianca": "estimado"
+  },
+  {
+   "nome": "SALA N1",
+   "x0": -2.930000000000007,
+   "y0": 14.0,
+   "x1": 4.3899999999999935,
+   "y1": 19.35,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "SALA N2",
+   "x0": 4.3899999999999935,
+   "y0": 14.0,
+   "x1": 11.789999999999994,
+   "y1": 19.35,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "SALA N3 (largura ?)",
+   "x0": 11.789999999999994,
+   "y0": 14.0,
+   "x1": 19.189999999999994,
+   "y1": 19.35,
+   "piso": "CER 40x40",
+   "confianca": "estimado"
+  },
+  {
+   "nome": "SALA N4",
+   "x0": 19.189999999999994,
+   "y0": 14.0,
+   "x1": 23.129999999999995,
+   "y1": 19.35,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "SALA N5",
+   "x0": 23.129999999999995,
+   "y0": 14.0,
+   "x1": 27.069999999999997,
+   "y1": 19.35,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "BANHEIRO 1",
+   "x0": 27.069999999999997,
+   "y0": 14.0,
+   "x1": 30.809999999999995,
+   "y1": 19.35,
+   "piso": "CER 30x30",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "BANHEIRO 2",
+   "x0": 30.809999999999995,
+   "y0": 14.0,
+   "x1": 34.55,
+   "y1": 19.35,
+   "piso": "CER 30x30",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "SECRETARIA (?)",
+   "x0": 37.05,
+   "y0": 0.0,
+   "x1": 41.769999999999996,
+   "y1": 2.72,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "ALMOXARIFADO (?)",
+   "x0": 37.05,
+   "y0": 2.72,
+   "x1": 41.769999999999996,
+   "y1": 4.340000000000001,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "SALA ADM (?)",
+   "x0": 37.05,
+   "y0": 4.34,
+   "x1": 41.769999999999996,
+   "y1": 7.26,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "DIRECAO (?)",
+   "x0": 37.05,
+   "y0": 7.26,
+   "x1": 41.769999999999996,
+   "y1": 9.879999999999999,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "COORDENACAO (?)",
+   "x0": 37.05,
+   "y0": 9.879999999999999,
+   "x1": 41.769999999999996,
+   "y1": 12.999999999999998,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "BANHEIRO ADM",
+   "x0": 37.05,
+   "y0": 13.0,
+   "x1": 41.769999999999996,
+   "y1": 14.52,
+   "piso": "CER 30x30",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "BALCAO / SALA PROF. (?)",
+   "x0": 37.05,
+   "y0": 14.52,
+   "x1": 41.769999999999996,
+   "y1": 18.01,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "COPA (?)",
+   "x0": 37.05,
+   "y0": 18.009999999999998,
+   "x1": 39.41,
+   "y1": 19.63,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  },
+  {
+   "nome": "DEPOSITO (?)",
+   "x0": 39.41,
+   "y0": 18.009999999999998,
+   "x1": 41.769999999999996,
+   "y1": 19.63,
+   "piso": "CER 40x40",
+   "confianca": "impresso"
+  }
+ ],
+ "esquadrias": [
+  {
+   "ambiente": "SALA S1",
+   "lado": "S",
+   "x": 1.288,
+   "y": 0.0,
+   "codigo": "GM2",
+   "largura": 2.0,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S1",
+   "lado": "S",
+   "x": 3.708,
+   "y": 0.0,
+   "codigo": "GM2",
+   "largura": 2.0,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S1",
+   "lado": "N",
+   "x": 1.802,
+   "y": 8.0,
+   "codigo": "GM3",
+   "largura": 2.5,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S1",
+   "lado": "N",
+   "x": 4.532,
+   "y": 8.0,
+   "codigo": "GM1",
+   "largura": 1.0,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S2",
+   "lado": "S",
+   "x": 6.575,
+   "y": 0.0,
+   "codigo": "GM2",
+   "largura": 2.0,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S2",
+   "lado": "S",
+   "x": 9.254,
+   "y": 0.0,
+   "codigo": "GM2",
+   "largura": 2.0,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S2",
+   "lado": "N",
+   "x": 7.145,
+   "y": 8.0,
+   "codigo": "GM3",
+   "largura": 2.5,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S2",
+   "lado": "N",
+   "x": 10.166,
+   "y": 8.0,
+   "codigo": "GM1",
+   "largura": 1.0,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S3",
+   "lado": "S",
+   "x": 12.275,
+   "y": 0.0,
+   "codigo": "GM2",
+   "largura": 2.0,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S3",
+   "lado": "S",
+   "x": 14.954,
+   "y": 0.0,
+   "codigo": "GM2",
+   "largura": 2.0,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S3",
+   "lado": "N",
+   "x": 12.845,
+   "y": 8.0,
+   "codigo": "GM3",
+   "largura": 2.5,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S3",
+   "lado": "N",
+   "x": 15.866,
+   "y": 8.0,
+   "codigo": "GM1",
+   "largura": 1.0,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S4",
+   "lado": "S",
+   "x": 18.05,
+   "y": 0.0,
+   "codigo": "GM2",
+   "largura": 2.0,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S4",
+   "lado": "S",
+   "x": 20.87,
+   "y": 0.0,
+   "codigo": "GM2",
+   "largura": 2.0,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S4",
+   "lado": "N",
+   "x": 18.65,
+   "y": 8.0,
+   "codigo": "GM3",
+   "largura": 2.5,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S4",
+   "lado": "N",
+   "x": 21.83,
+   "y": 8.0,
+   "codigo": "GM1",
+   "largura": 1.0,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S5",
+   "lado": "S",
+   "x": 24.05,
+   "y": 0.0,
+   "codigo": "GM2",
+   "largura": 2.0,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S5",
+   "lado": "S",
+   "x": 26.87,
+   "y": 0.0,
+   "codigo": "GM2",
+   "largura": 2.0,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S5",
+   "lado": "N",
+   "x": 24.65,
+   "y": 8.0,
+   "codigo": "GM3",
+   "largura": 2.5,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S5",
+   "lado": "N",
+   "x": 27.83,
+   "y": 8.0,
+   "codigo": "GM1",
+   "largura": 1.0,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S6",
+   "lado": "S",
+   "x": 30.05,
+   "y": 0.0,
+   "codigo": "EAV2",
+   "largura": 2.0,
+   "altura": 0.6,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S6",
+   "lado": "S",
+   "x": 32.87,
+   "y": 0.0,
+   "codigo": "EAV2",
+   "largura": 2.0,
+   "altura": 0.6,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA S6",
+   "lado": "N",
+   "x": 33.83,
+   "y": 8.0,
+   "codigo": "EVT1",
+   "largura": 0.9,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA N1",
+   "lado": "N",
+   "x": 2.56,
+   "y": 19.35,
+   "codigo": "EAV2",
+   "largura": 2.0,
+   "altura": 0.6,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA N1",
+   "lado": "S",
+   "x": 3.804,
+   "y": 14.0,
+   "codigo": "EVT1",
+   "largura": 0.9,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA N2",
+   "lado": "N",
+   "x": 6.24,
+   "y": 19.35,
+   "codigo": "GM3",
+   "largura": 2.5,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA N2",
+   "lado": "N",
+   "x": 9.718,
+   "y": 19.35,
+   "codigo": "GM3",
+   "largura": 2.5,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA N2",
+   "lado": "S",
+   "x": 6.24,
+   "y": 14.0,
+   "codigo": "GM2",
+   "largura": 2.0,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA N2",
+   "lado": "S",
+   "x": 8.46,
+   "y": 14.0,
+   "codigo": "GM2",
+   "largura": 2.0,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA N2",
+   "lado": "S",
+   "x": 11.198,
+   "y": 14.0,
+   "codigo": "GM1",
+   "largura": 1.0,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA N3 (largura ?)",
+   "lado": "N",
+   "x": 13.64,
+   "y": 19.35,
+   "codigo": "GM3",
+   "largura": 2.5,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": false
+  },
+  {
+   "ambiente": "SALA N3 (largura ?)",
+   "lado": "N",
+   "x": 17.118,
+   "y": 19.35,
+   "codigo": "GM3",
+   "largura": 2.5,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": false
+  },
+  {
+   "ambiente": "SALA N3 (largura ?)",
+   "lado": "S",
+   "x": 13.64,
+   "y": 14.0,
+   "codigo": "GM2",
+   "largura": 2.0,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": false
+  },
+  {
+   "ambiente": "SALA N3 (largura ?)",
+   "lado": "S",
+   "x": 15.86,
+   "y": 14.0,
+   "codigo": "GM2",
+   "largura": 2.0,
+   "altura": 1.0,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": false
+  },
+  {
+   "ambiente": "SALA N3 (largura ?)",
+   "lado": "S",
+   "x": 18.598,
+   "y": 14.0,
+   "codigo": "GM1",
+   "largura": 1.0,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": false
+  },
+  {
+   "ambiente": "SALA N4",
+   "lado": "N",
+   "x": 21.16,
+   "y": 19.35,
+   "codigo": "EAV2",
+   "largura": 2.0,
+   "altura": 0.6,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA N4",
+   "lado": "S",
+   "x": 22.539,
+   "y": 14.0,
+   "codigo": "EM2",
+   "largura": 0.86,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA N5",
+   "lado": "N",
+   "x": 25.1,
+   "y": 19.35,
+   "codigo": "EAV2",
+   "largura": 2.0,
+   "altura": 0.6,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA N5",
+   "lado": "S",
+   "x": 26.479,
+   "y": 14.0,
+   "codigo": "EM2",
+   "largura": 0.86,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "BANHEIRO 1",
+   "lado": "S",
+   "x": 28.94,
+   "y": 14.0,
+   "codigo": "EM2",
+   "largura": 0.86,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": false
+  },
+  {
+   "ambiente": "BANHEIRO 1",
+   "lado": "N",
+   "x": 28.94,
+   "y": 19.35,
+   "codigo": "EAV1",
+   "largura": 0.8,
+   "altura": 0.6,
+   "peitoril": 2.0,
+   "porta": false,
+   "confirmado": false
+  },
+  {
+   "ambiente": "BANHEIRO 2",
+   "lado": "S",
+   "x": 32.68,
+   "y": 14.0,
+   "codigo": "EM2",
+   "largura": 0.86,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": false
+  },
+  {
+   "ambiente": "BANHEIRO 2",
+   "lado": "N",
+   "x": 32.68,
+   "y": 19.35,
+   "codigo": "EAV1",
+   "largura": 0.8,
+   "altura": 0.6,
+   "peitoril": 2.0,
+   "porta": false,
+   "confirmado": false
+  },
+  {
+   "ambiente": "COPA (?)",
+   "lado": "N",
+   "x": 38.23,
+   "y": 19.63,
+   "codigo": "EAV1",
+   "largura": 0.8,
+   "altura": 0.6,
+   "peitoril": 2.0,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "COPA (?)",
+   "lado": "S",
+   "x": 38.23,
+   "y": 18.01,
+   "codigo": "EM2",
+   "largura": 0.86,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "DEPOSITO (?)",
+   "lado": "N",
+   "x": 40.59,
+   "y": 19.63,
+   "codigo": "EAV1",
+   "largura": 0.8,
+   "altura": 0.6,
+   "peitoril": 2.0,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "DEPOSITO (?)",
+   "lado": "S",
+   "x": 40.59,
+   "y": 18.01,
+   "codigo": "EM2",
+   "largura": 0.86,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "BALCAO / SALA PROF. (?)",
+   "lado": "W",
+   "x": 37.05,
+   "y": 15.043,
+   "codigo": "EM2",
+   "largura": 0.86,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "BALCAO / SALA PROF. (?)",
+   "lado": "E",
+   "x": 41.77,
+   "y": 16.265,
+   "codigo": "EAV2",
+   "largura": 2.0,
+   "altura": 0.6,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": false
+  },
+  {
+   "ambiente": "BANHEIRO ADM",
+   "lado": "W",
+   "x": 37.05,
+   "y": 13.76,
+   "codigo": "EM2",
+   "largura": 0.86,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": false
+  },
+  {
+   "ambiente": "BANHEIRO ADM",
+   "lado": "E",
+   "x": 41.77,
+   "y": 13.76,
+   "codigo": "EAV1",
+   "largura": 0.8,
+   "altura": 0.6,
+   "peitoril": 2.0,
+   "porta": false,
+   "confirmado": false
+  },
+  {
+   "ambiente": "COORDENACAO (?)",
+   "lado": "W",
+   "x": 37.05,
+   "y": 10.348,
+   "codigo": "EVT1",
+   "largura": 0.9,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "COORDENACAO (?)",
+   "lado": "E",
+   "x": 41.77,
+   "y": 11.44,
+   "codigo": "EAV2",
+   "largura": 2.0,
+   "altura": 0.6,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "DIRECAO (?)",
+   "lado": "W",
+   "x": 37.05,
+   "y": 7.653,
+   "codigo": "EVT1",
+   "largura": 0.9,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": false
+  },
+  {
+   "ambiente": "DIRECAO (?)",
+   "lado": "E",
+   "x": 41.77,
+   "y": 8.57,
+   "codigo": "EAV2",
+   "largura": 2.0,
+   "altura": 0.6,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": false
+  },
+  {
+   "ambiente": "SALA ADM (?)",
+   "lado": "W",
+   "x": 37.05,
+   "y": 4.778,
+   "codigo": "EVT1",
+   "largura": 0.9,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SALA ADM (?)",
+   "lado": "E",
+   "x": 41.77,
+   "y": 5.8,
+   "codigo": "EAV2",
+   "largura": 2.0,
+   "altura": 0.6,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "ALMOXARIFADO (?)",
+   "lado": "W",
+   "x": 37.05,
+   "y": 3.53,
+   "codigo": "EM2",
+   "largura": 0.86,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "ALMOXARIFADO (?)",
+   "lado": "E",
+   "x": 41.77,
+   "y": 3.53,
+   "codigo": "EAV1",
+   "largura": 0.8,
+   "altura": 0.6,
+   "peitoril": 2.0,
+   "porta": false,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SECRETARIA (?)",
+   "lado": "W",
+   "x": 37.05,
+   "y": 0.408,
+   "codigo": "EVT1",
+   "largura": 0.9,
+   "altura": 2.1,
+   "peitoril": 0.0,
+   "porta": true,
+   "confirmado": true
+  },
+  {
+   "ambiente": "SECRETARIA (?)",
+   "lado": "E",
+   "x": 41.77,
+   "y": 1.36,
+   "codigo": "EAV2",
+   "largura": 2.0,
+   "altura": 0.6,
+   "peitoril": 1.7,
+   "porta": false,
+   "confirmado": true
+  }
+ ],
+ "telhados": [
+  {
+   "x0": -0.4,
+   "y0": -2.88,
+   "x1": 34.55,
+   "y1": 8.3
+  },
+  {
+   "x0": -3.2300000000000066,
+   "y0": 13.7,
+   "x1": 34.55,
+   "y1": 22.35
+  },
+  {
+   "x0": 37.05,
+   "y0": 0.0,
+   "x1": 43.269999999999996,
+   "y1": 20.33
+  }
+ ]
+}
