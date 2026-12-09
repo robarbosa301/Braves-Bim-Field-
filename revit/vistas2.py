@@ -194,8 +194,8 @@ def sala_adm_planta(nome, arq):
     a.set_aspect("equal"); a.axis("off"); a.set_title(nome.replace(" (?)", ""), fontsize=11)
     f.savefig(arq, bbox_inches="tight"); plt.close(f)
 
-SAL_ADM = [("SECRETARIA (?)", "secretaria"), ("DIRECAO (?)", "direcao"), ("COORDENACAO (?)", "coordenacao"),
-           ("BALCAO / SALA PROF. (?)", "sala_prof"), ("COPA (?)", "copa"), ("ALMOXARIFADO (?)", "almox")]
+SAL_ADM = [("SECRETARIA", "secretaria"), ("DIRECAO", "direcao"), ("COORDENACAO", "coordenacao"),
+           ("SALA PROF.", "sala_prof"), ("COPA", "copa"), ("ALMOXARIFADO", "almox")]
 for nome_, slug in SAL_ADM:
     sala_adm_corte(nome_, f"revit/adm_{slug}_3d.png")
     sala_adm_planta(nome_, f"revit/adm_{slug}_planta.png")

@@ -12,13 +12,13 @@ SALA N4;3.94;5.35;impresso;5,33 x 3,72;
 SALA N5;3.94;5.35;impresso;5,31 x 3,7;
 BANHEIRO 1;3.74;5.35;impresso;;
 BANHEIRO 2;3.74;5.35;impresso;;
-SECRETARIA (?);4.72;2.72;impresso;;confirmar em campo
-ALMOXARIFADO (?);4.72;1.62;impresso;;confirmar em campo
-SALA ADM (?);4.72;2.92;impresso;;confirmar em campo
-DIRECAO (?);4.72;2.62;impresso;;confirmar em campo
-COORDENACAO (?);4.72;3.12;impresso;;confirmar em campo
+SECRETARIA;4.72;2.72;impresso;;
+ALMOXARIFADO;4.72;1.62;impresso;;
+DIRECAO;4.72;2.92;impresso;;
+COORDENACAO;4.72;2.62;impresso;;
+SALA PROF.;4.72;3.12;impresso;;
 BANHEIRO ADM;4.72;1.52;impresso;;
-BALCAO / SALA PROF. (?);4.72;3.49;impresso;;confirmar em campo
-COPA (?);2.36;1.62;impresso;;confirmar em campo
-DEPOSITO (?);2.36;1.62;impresso;;confirmar em campo
+COPA;4.72;3.49;impresso;;
+DEPOSITO 1 (?);2.36;1.62;impresso;;confirmar em campo
+DEPOSITO 2 (?);2.36;1.62;impresso;;confirmar em campo
 SALA CRECHE (manuscrito);3.66;3.60;manuscrito;;confirmar em campo

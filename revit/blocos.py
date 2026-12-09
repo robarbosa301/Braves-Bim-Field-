@@ -322,22 +322,17 @@ def adm_instancias(nome, x0, y0, x1, y1, t=0.06):
         add("cadeira_visitante", xe - 2.1, yc - 0.45, -90); add("cadeira_visitante", xe - 2.1, yc + 0.45, -90)
         add("estante_livros", xw + 1.0, yn, 180); add("estante_livros", xw + 2.0, yn, 180); add("armario_alto", xw + 3.1, yn, 180)
     elif key == "COORDENACAO":
-        mesa_leste(yc + 0.5)
-        add("mesa_reuniao", xw + 1.6, yc - 0.55, 0)
-        for dx in (-0.45, 0.45): add("cadeira_visitante", xw + 1.6 + dx, yc - 0.55 - 0.65, 0); add("cadeira_visitante", xw + 1.6 + dx, yc - 0.55 + 0.65, 180)
-        add("armario_alto", xw + 0.6, yn, 180); add("estante_livros", xw + 1.6, yn, 180); add("arquivo_gaveteiro", xw + 2.4, yn, 180)
-    elif key == "SALA ADM":
         mesa_leste(yc); add("armario_alto", xw + 0.6, yn, 180); add("arquivo_gaveteiro", xw + 1.5, yn, 180)
         add("arquivo_gaveteiro", xw + 2.0, yn, 180)
-    elif key == "BALCAO / SALA PROF.":
-        add("balcao_atendimento", xw, yc + 0.55, -90)
-        add("mesa_reuniao", xw + 2.4, yc + 0.3, 90)
-        for dy in (-0.55, 0.0, 0.55): add("cadeira_visitante", xw + 2.4 - 0.75, yc + 0.3 + dy, -90); add("cadeira_visitante", xw + 2.4 + 0.75, yc + 0.3 + dy, 90)
+        add("cadeira_visitante", xe - 1.9, yc - 0.45, -90); add("cadeira_visitante", xe - 1.9, yc + 0.45, -90)
+    elif key == "SALA PROF.":
+        add("mesa_reuniao", xw + 2.4, yc, 90)
+        for dy in (-0.55, 0.0, 0.55): add("cadeira_visitante", xw + 2.4 - 0.75, yc + dy, -90); add("cadeira_visitante", xw + 2.4 + 0.75, yc + dy, 90)
         add("armario_alto", xw + 1.0, yn, 180); add("armario_alto", xw + 2.0, yn, 180); add("armario_alto", xw + 3.0, yn, 180)
     elif key == "COPA":
         add("bancada_pia", xw + 0.85, yn, 180); add("armario_aereo", xw + 0.85 - 0.0, yn, 180)
         add("geladeira", xe - 0.40, yn, 180)
-    elif key == "DEPOSITO":
+    elif key.startswith("DEPOSITO"):
         add("prateleira_aco", xw + 0.55, yn, 180); add("prateleira_aco", xw + 1.55, yn, 180)
     elif key == "ALMOXARIFADO":
         for i in range(4): add("prateleira_aco", xw + 0.9 + i * 1.0, yn, 180)

@@ -25,8 +25,8 @@ def img(path, rect, n, txt, esc="", sz=14):
     if esc: bd.text(x + 0.016, y - 0.0165, esc, fontsize=8.5, va="center")
     bd.plot([x + 0.016, x + rect[2] - 0.005], [y - 0.012] * 2, "k", lw=0.6)
 
-SAL = [("secretaria", "Secretaria (?)"), ("direcao", "Direcao (?)"), ("coordenacao", "Coordenacao (?)"),
-       ("sala_prof", "Balcao / Sala dos professores (?)"), ("copa", "Copa (?)"), ("almox", "Almoxarifado (?)")]
+SAL = [("secretaria", "Secretaria"), ("direcao", "Direcao"), ("coordenacao", "Coordenacao"),
+       ("sala_prof", "Sala dos professores"), ("copa", "Copa"), ("almox", "Almoxarifado")]
 for i, (slug, nome) in enumerate(SAL):
     col, row = i % 3, i // 3
     x = 0.015 + col * 0.328

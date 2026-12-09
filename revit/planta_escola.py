@@ -48,17 +48,18 @@ for n, w, c in zip(nor_nome, nor_w, nor_conf):
 # Corredor (portao 2,50) e ala administrativa (largura 4,72)
 cor_x0, cor_x1 = x_fim_sul, x_fim_sul + 2.50
 adm_x0, adm_x1 = cor_x1, cor_x1 + 4.72
-adm = [("SECRETARIA (?)", 2.60), ("ALMOXARIFADO (?)", 1.50), ("SALA ADM (?)", 2.80),
-       ("DIRECAO (?)", 2.50), ("COORDENACAO (?)", 3.00), ("BANHEIRO ADM", 1.40),
-       ("BALCAO / SALA PROF. (?)", 3.37)]
+# nomes confirmados pelo usuario (setas sobre a planta digitalizada); de sul para norte
+adm = [("SECRETARIA", 2.60), ("ALMOXARIFADO", 1.50), ("DIRECAO", 2.80),
+       ("COORDENACAO", 2.50), ("SALA PROF.", 3.00), ("BANHEIRO ADM", 1.40),
+       ("COPA", 3.37)]
 y = 0.0
 for n, d in adm:
     rooms.append((n, adm_x0, y, adm_x1, y + d + E, "impresso"))
     y += d + E
 # duas pequenas salas no topo (copa?), 1,50 de profundidade
 meio = (adm_x0 + adm_x1) / 2
-rooms.append(("COPA (?)", adm_x0, y, meio, y + 1.50 + E, "impresso"))
-rooms.append(("DEPOSITO (?)", meio, y, adm_x1, y + 1.50 + E, "impresso"))
+rooms.append(("DEPOSITO 1 (?)", adm_x0, y, meio, y + 1.50 + E, "impresso"))
+rooms.append(("DEPOSITO 2 (?)", meio, y, adm_x1, y + 1.50 + E, "impresso"))
 adm_y1 = y + 1.50 + E  # ~19.8 (impresso: 19.83)
 
 # Anexo "Sala Creche" (posicao esquematica, so manuscrito)
@@ -72,8 +73,9 @@ lote = [(-0.4, -2.88), (-10.3, 26.0), (adm_x1 + 1.5, 21.0), (adm_x1 + 1.5, -2.88
 patio = (0.0, sul_y1, x_fim_sul, nor_y0)
 x_leste = adm_x1 + 1.5
 SL = 0.30  # inclinacao do telhado 30% (A CONFIRMAR)
-# Caixa d'agua 3000 L em torre (base nova) - PROPOSTA junto aos banheiros norte (A CONFIRMAR)
-CAIXA = dict(x0=31.6, y0=10.0, x1=33.6, y1=12.0, h_base=5.0, diam=1.8, h_cx=1.6, litros=3000)
+# Caixa d'agua EXISTENTE: posicao lida da foto aerea (reservatorio circular azul logo a leste do canto NE da ala
+# administrativa, fora do telhado). Precisao ~ +-1,5 m (A CONFIRMAR em campo). Altura da base e volume: a levantar.
+CAIXA = dict(x0=44.3, y0=19.65, x1=46.3, y1=21.65, h_base=3.0, diam=1.8, h_cx=1.6, litros=3000)
 tetos = [(-0.4, -2.88, x_fim_sul, sul_y1 + 0.3),
          (nor_x0 - 0.3, nor_y0 - 0.3, x_fim_sul, nor_y1 + 3.0),
          (adm_x0, 0.0, x_leste, adm_y1 + 0.7)]
@@ -162,7 +164,7 @@ ax.text(0, -2.2, "Total sul (5 salas impressas = 28,55 + S6 estimada)  |  frente
 ax.text(-10, -4.3, "Branco = cota impressa | Amarelo = estimado | Rosa = so manuscrito. "
         "Eixos de parede, e = 0,12 m.", fontsize=9)
 ax.set_aspect("equal")
-ax.set_xlim(-12, adm_x1 + 3)
+ax.set_xlim(-12, adm_x1 + 6.5)
 ax.set_ylim(-5, 31)
 ax.set_title("PLANTA BAIXA REDESENHADA - E.M.E.I.F. Prof.a Izaura Domingos Costa  "
              "(a partir de digitalizacao 1/200, jul/2021)")
@@ -249,8 +251,8 @@ q_inst = [["INSTALACOES", "SITUACAO"],
           ["Hidraulica: tubulacao, registros, loucas", "A LEVANTAR EM CAMPO"],
           ["Banheiros (3): 2 norte + 1 adm.", "do desenho"],
           ["Sala creche: 3 pontos de agua", "manuscrito"],
-          ["Caixa d'agua 3000 L: base nova (proposta) 2,0x2,0 m", "x 31,6-33,6 / y 10,0-12,0"],
-          ["Caixa d'agua: base atual / demolicao", "A LEVANTAR EM CAMPO"]]
+          ["Caixa d'agua EXISTENTE (foto aerea): NE da ala adm.", "x 44,3-46,3 / y 19,7-21,7"],
+          ["Caixa d'agua: altura/volume da base e nova posicao", "A LEVANTAR / DEFINIR"]]
 quadros = [("QUADRO 1 - PISO", q_piso), ("QUADRO 2 - PINTURA", q_pint),
            ("QUADRO 3 - TELHADO", q_telh), ("QUADRO 4 - ESQUADRIAS", q_esq),
            ("QUADRO 5 - FACHADA", q_fach), ("QUADRO 6 - ELETRICA / HIDRO / CAIXA D'AGUA", q_inst)]
@@ -344,7 +346,7 @@ for x0, y0, x1, y1 in tetos:
                          fc="#b5523b", ec="#6b2a1c", lw=0.6, alpha=0.55))
 # caixa d'agua: local a definir (marcador)
 ax3.text(cr_x0, cr_y0 + 1.8, 3.2, "caixa d'agua: local a definir", fontsize=8, color="navy")
-ax3.set_xlim(-12, 46); ax3.set_ylim(-5, 31); ax3.set_zlim(0, 12)
+ax3.set_xlim(-12, 50); ax3.set_ylim(-5, 31); ax3.set_zlim(0, 12)
 ax3.set_box_aspect((58, 36, 12))
 ax3.view_init(elev=32, azim=-58)
 ax3.set_title("VOLUMETRIA 3D - E.M.E.I.F. Prof.a Izaura Domingos Costa (esquematica, pe-direito 3,20 m)")
@@ -394,15 +396,15 @@ for n, cw in CAB.items():
     for w_ in cw:
         spec[n].append(("N", (acc + w_ / 2) / 3.74, "EAV1", 0))
         acc += w_
-spec["COPA (?)"] = [("N", 0.5, "EAV1", 1), ("S", 0.5, "EM2", 1)]
-spec["DEPOSITO (?)"] = [("N", 0.5, "EAV1", 1), ("S", 0.5, "EM2", 1)]
-spec["BALCAO / SALA PROF. (?)"] = [("W", 0.15, "EM2", 1), ("E", 0.5, "EAV2", 0)]
+spec["DEPOSITO 1 (?)"] = [("N", 0.5, "EAV1", 1), ("S", 0.5, "EM2", 1)]
+spec["DEPOSITO 2 (?)"] = [("N", 0.5, "EAV1", 1), ("S", 0.5, "EM2", 1)]
+spec["COPA"] = [("W", 0.15, "EM2", 1), ("E", 0.5, "EAV2", 0)]
 spec["BANHEIRO ADM"] = [("W", 0.5, "EM2", 0), ("E", 0.5, "EAV1", 0)]
-spec["COORDENACAO (?)"] = [("W", 0.15, "EVT1", 1), ("E", 0.5, "EAV2", 1)]
-spec["DIRECAO (?)"] = [("W", 0.15, "EVT1", 0), ("E", 0.5, "EAV2", 0)]
-spec["SALA ADM (?)"] = [("W", 0.15, "EVT1", 1), ("E", 0.5, "EAV2", 1)]
-spec["ALMOXARIFADO (?)"] = [("W", 0.5, "EM2", 1), ("E", 0.5, "EAV1", 1)]
-spec["SECRETARIA (?)"] = [("W", 0.15, "EVT1", 1), ("E", 0.5, "EAV2", 1)]
+spec["SALA PROF."] = [("W", 0.15, "EVT1", 1), ("E", 0.5, "EAV2", 1)]
+spec["COORDENACAO"] = [("W", 0.15, "EVT1", 0), ("E", 0.5, "EAV2", 0)]
+spec["DIRECAO"] = [("W", 0.15, "EVT1", 1), ("E", 0.5, "EAV2", 1)]
+spec["ALMOXARIFADO"] = [("W", 0.5, "EM2", 1), ("E", 0.5, "EAV1", 1)]
+spec["SECRETARIA"] = [("W", 0.15, "EVT1", 1), ("E", 0.5, "EAV2", 1)]
 
 rb = {r[0]: r for r in rooms}
 doc = ezdxf.readfile("revit/planta_baixa_escola.dxf")
@@ -509,8 +511,8 @@ for n in SALAS_MOB:
     INST_SALAS[n] = BL.sala_instancias(x0, y0, x1, y1)
     for ins in INST_SALAS[n]:
         desenhar_bloco(ax, ins, msp, zo=2.2)
-ADM_SALAS = ["SECRETARIA (?)", "DIRECAO (?)", "COORDENACAO (?)", "SALA ADM (?)", "BALCAO / SALA PROF. (?)",
-             "COPA (?)", "DEPOSITO (?)", "ALMOXARIFADO (?)"]
+ADM_SALAS = ["SECRETARIA", "DIRECAO", "COORDENACAO", "SALA PROF.", "COPA",
+             "DEPOSITO 1 (?)", "DEPOSITO 2 (?)", "ALMOXARIFADO"]
 INST_ADM = {}
 for n in ADM_SALAS:
     _, x0, y0, x1, y1, _c = rb[n]
@@ -580,14 +582,14 @@ msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": "CAIXA_DAGUA"})
 msp.add_line(pts[0], pts[2], dxfattribs={"layer": "CAIXA_DAGUA"})
 msp.add_line(pts[1], pts[3], dxfattribs={"layer": "CAIXA_DAGUA"})
 msp.add_circle(((_c["x0"] + _c["x1"]) / 2, (_c["y0"] + _c["y1"]) / 2), _c["diam"] / 2, dxfattribs={"layer": "CAIXA_DAGUA"})
-msp.add_text("BASE CX. D'AGUA 3000L (proposta) 2,00x2,00", height=0.2, dxfattribs={"layer": "CAIXA_DAGUA"}
+msp.add_text("CX. D'AGUA EXISTENTE (foto aerea) - base 2,00x2,00 a deslocar", height=0.2, dxfattribs={"layer": "CAIXA_DAGUA"}
              ).set_placement((_c["x0"] - 0.5, _c["y0"] - 0.45))
 doc.saveas("revit/planta_baixa_escola.dxf")
 ax.add_patch(Rectangle((_c["x0"], _c["y0"]), 2.0, 2.0, fc="#cfe8ff", ec="#06c", lw=1.8, zorder=8))
 ax.plot([_c["x0"], _c["x1"]], [_c["y0"], _c["y1"]], color="#06c", lw=1, zorder=9)
 ax.plot([_c["x0"], _c["x1"]], [_c["y1"], _c["y0"]], color="#06c", lw=1, zorder=9)
 ax.add_patch(plt.Circle(((_c["x0"] + _c["x1"]) / 2, (_c["y0"] + _c["y1"]) / 2), _c["diam"] / 2, fill=False, ec="#06c", zorder=9))
-ax.annotate("CAIXA D'AGUA 3000 L\nbase nova 2,0 x 2,0 (proposta)", xy=(_c["x1"], _c["y0"]), xytext=(24.5, 8.4),
+ax.annotate("CAIXA D'AGUA EXISTENTE\n(foto aerea) - base a deslocar", xy=(_c["x0"], _c["y1"]), xytext=(_c["x0"] - 2.5, _c["y1"] + 4.2),
             fontsize=6.5, color="#06c", arrowprops=dict(arrowstyle="-", color="#06c"), zorder=10)
 ax.figure.savefig("revit/planta_baixa_escola.png", bbox_inches="tight")
 
