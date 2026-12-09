@@ -68,14 +68,16 @@ rooms.append(("SALA CRECHE (manuscrito)", cr_x0, cr_y0, cr_x0 + 3.66, cr_y0 + 3.
               "manuscrito"))
 
 # Limite do terreno (aproximado)
-lote = [(-0.4, -2.88), (-10.3, 26.0), (adm_x1 + 1.5, 21.0), (adm_x1 + 1.5, -2.88),
+lote = [(-0.4, -2.88), (-10.3, 26.0), (adm_x1 + 4.0, 23.0), (adm_x1 + 4.0, -2.88),
         (-0.4, -2.88)]
 patio = (0.0, sul_y1, x_fim_sul, nor_y0)
 x_leste = adm_x1 + 1.5
 SL = 0.30  # inclinacao do telhado 30% (A CONFIRMAR)
 # Caixa d'agua EXISTENTE: posicao lida da foto aerea (reservatorio circular azul logo a leste do canto NE da ala
 # administrativa, fora do telhado). Precisao ~ +-1,5 m (A CONFIRMAR em campo). Altura da base e volume: a levantar.
-CAIXA = dict(x0=44.3, y0=19.65, x1=46.3, y1=21.65, h_base=3.0, diam=1.8, h_cx=1.6, litros=3000)
+# Foto de campo: reservatorio circular azul (fibra/polietileno) sobre laje quadrada ~2,0x2,0 apoiada em UM pilar central
+# circular de concreto (~0,40 m), no quintal entre a parede leste da ala adm. e o muro de divisa. Alturas estimadas pela foto.
+CAIXA = dict(x0=43.5, y0=19.65, x1=45.5, y1=21.65, h_base=3.4, diam=1.7, h_cx=1.05, pilar=0.40, laje=0.12, litros=None)
 tetos = [(-0.4, -2.88, x_fim_sul, sul_y1 + 0.3),
          (nor_x0 - 0.3, nor_y0 - 0.3, x_fim_sul, nor_y1 + 3.0),
          (adm_x0, 0.0, x_leste, adm_y1 + 0.7)]
@@ -251,7 +253,7 @@ q_inst = [["INSTALACOES", "SITUACAO"],
           ["Hidraulica: tubulacao, registros, loucas", "A LEVANTAR EM CAMPO"],
           ["Banheiros (3): 2 norte + 1 adm.", "do desenho"],
           ["Sala creche: 3 pontos de agua", "manuscrito"],
-          ["Caixa d'agua EXISTENTE (foto aerea): NE da ala adm.", "x 44,3-46,3 / y 19,7-21,7"],
+          ["Caixa d'agua EXISTENTE (foto): laje 2,0x2,0 s/ pilar central, NE da ala adm.", "x 43,5-45,5 / y 19,7-21,7"],
           ["Caixa d'agua: altura/volume da base e nova posicao", "A LEVANTAR / DEFINIR"]]
 quadros = [("QUADRO 1 - PISO", q_piso), ("QUADRO 2 - PINTURA", q_pint),
            ("QUADRO 3 - TELHADO", q_telh), ("QUADRO 4 - ESQUADRIAS", q_esq),
@@ -579,17 +581,15 @@ if "CAIXA_DAGUA" not in doc.layers:
     doc.layers.add("CAIXA_DAGUA", color=4)
 pts = [(_c["x0"], _c["y0"]), (_c["x1"], _c["y0"]), (_c["x1"], _c["y1"]), (_c["x0"], _c["y1"])]
 msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": "CAIXA_DAGUA"})
-msp.add_line(pts[0], pts[2], dxfattribs={"layer": "CAIXA_DAGUA"})
-msp.add_line(pts[1], pts[3], dxfattribs={"layer": "CAIXA_DAGUA"})
+msp.add_circle(((_c["x0"] + _c["x1"]) / 2, (_c["y0"] + _c["y1"]) / 2), _c["pilar"] / 2, dxfattribs={"layer": "CAIXA_DAGUA"})
 msp.add_circle(((_c["x0"] + _c["x1"]) / 2, (_c["y0"] + _c["y1"]) / 2), _c["diam"] / 2, dxfattribs={"layer": "CAIXA_DAGUA"})
-msp.add_text("CX. D'AGUA EXISTENTE (foto aerea) - base 2,00x2,00 a deslocar", height=0.2, dxfattribs={"layer": "CAIXA_DAGUA"}
+msp.add_text("CX. D'AGUA EXISTENTE - laje 2,00x2,00 sobre pilar central (foto) - base a deslocar", height=0.2, dxfattribs={"layer": "CAIXA_DAGUA"}
              ).set_placement((_c["x0"] - 0.5, _c["y0"] - 0.45))
 doc.saveas("revit/planta_baixa_escola.dxf")
 ax.add_patch(Rectangle((_c["x0"], _c["y0"]), 2.0, 2.0, fc="#cfe8ff", ec="#06c", lw=1.8, zorder=8))
-ax.plot([_c["x0"], _c["x1"]], [_c["y0"], _c["y1"]], color="#06c", lw=1, zorder=9)
-ax.plot([_c["x0"], _c["x1"]], [_c["y1"], _c["y0"]], color="#06c", lw=1, zorder=9)
+ax.add_patch(plt.Circle(((_c["x0"] + _c["x1"]) / 2, (_c["y0"] + _c["y1"]) / 2), _c["pilar"] / 2, fc="#556", ec="#06c", zorder=10))
 ax.add_patch(plt.Circle(((_c["x0"] + _c["x1"]) / 2, (_c["y0"] + _c["y1"]) / 2), _c["diam"] / 2, fill=False, ec="#06c", zorder=9))
-ax.annotate("CAIXA D'AGUA EXISTENTE\n(foto aerea) - base a deslocar", xy=(_c["x0"], _c["y1"]), xytext=(_c["x0"] - 2.5, _c["y1"] + 4.2),
+ax.annotate("CAIXA D'AGUA EXISTENTE\n(foto) - base a deslocar", xy=(_c["x0"], _c["y1"]), xytext=(_c["x0"] - 2.5, _c["y1"] + 4.2),
             fontsize=6.5, color="#06c", arrowprops=dict(arrowstyle="-", color="#06c"), zorder=10)
 ax.figure.savefig("revit/planta_baixa_escola.png", bbox_inches="tight")
 

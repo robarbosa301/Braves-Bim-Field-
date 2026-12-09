@@ -48,7 +48,8 @@ ax.text(G["cor_x0"] + 1.25, 8, "corredor\n2,50\ncobertura\na definir", rotation=
 _c = G["CAIXA"]
 ax.add_patch(Rectangle((_c["x0"], _c["y0"]), 2.0, 2.0, fc="#cfe8ff", ec="#06c", lw=1.5, zorder=8))
 ax.add_patch(plt.Circle(((_c["x0"] + _c["x1"]) / 2, (_c["y0"] + _c["y1"]) / 2), _c["diam"] / 2, fill=False, ec="#06c", zorder=9))
-ax.text(_c["x1"] + 0.3, _c["y1"] + 0.6, "cx. d'agua existente (foto aerea)", fontsize=7, color="#06c", ha="right")
+ax.add_patch(plt.Circle(((_c["x0"] + _c["x1"]) / 2, (_c["y0"] + _c["y1"]) / 2), _c["pilar"] / 2, fc="#556", ec="#06c", zorder=10))
+ax.text(_c["x1"] + 0.3, _c["y1"] + 0.6, "cx. d'agua existente (foto)", fontsize=7, color="#06c", ha="right")
 ax.text(-11, -4.2, "PLANTA DE COBERTURA - telhado 4 aguas (inclinacao 30% e tipo de telha a confirmar). "
         "Tracejado = paredes abaixo.", fontsize=9)
 ax.plot(*zip(*G["lote"]), "--", color="gray", lw=1)
@@ -123,11 +124,10 @@ def iso(nome, azim):
         a3.add_collection3d(Poly3DCollection(telhado_faces(t), fc=BRICK, ec="#5a2417", lw=0.7, alpha=0.97))
     # caixa d'agua existente (foto aerea)
     C = G["CAIXA"]
-    for (px, py) in [(C["x0"] + .15, C["y0"] + .15), (C["x1"] - .15, C["y0"] + .15), (C["x0"] + .15, C["y1"] - .15), (C["x1"] - .15, C["y1"] - .15)]:
-        a3.add_collection3d(Poly3DCollection(box(px - .12, py - .12, px + .12, py + .12, 0, C["h_base"]), fc="#bbb", ec="#555", lw=0.4))
-    a3.add_collection3d(Poly3DCollection(box(C["x0"], C["y0"], C["x1"], C["y1"], C["h_base"], C["h_base"] + 0.2), fc="#999", ec="#555", lw=0.4))
-    a3.add_collection3d(Poly3DCollection(prisma((C["x0"] + C["x1"]) / 2, (C["y0"] + C["y1"]) / 2, C["diam"] / 2,
-                                                C["h_base"] + 0.2, C["h_base"] + 0.2 + C["h_cx"]), fc="#2b8fd9", ec="#145", lw=0.3))
+    ccx, ccy = (C["x0"] + C["x1"]) / 2, (C["y0"] + C["y1"]) / 2
+    a3.add_collection3d(Poly3DCollection(prisma(ccx, ccy, C["pilar"] / 2, 0, C["h_base"]), fc="#e4e4e4", ec="#777", lw=0.3))
+    a3.add_collection3d(Poly3DCollection(box(C["x0"], C["y0"], C["x1"], C["y1"], C["h_base"], C["h_base"] + C["laje"]), fc="#9a9a9a", ec="#555", lw=0.4))
+    a3.add_collection3d(Poly3DCollection(prisma(ccx, ccy, C["diam"] / 2, C["h_base"] + C["laje"], C["h_base"] + C["laje"] + C["h_cx"]), fc="#8cc4ec", ec="#145", lw=0.3))
     a3.set_xlim(-12, 50); a3.set_ylim(-5, 31); a3.set_zlim(0, 12)
     a3.set_box_aspect((58, 36, 12)); a3.view_init(elev=35.264, azim=azim); a3.axis("off")
     f.savefig(nome, bbox_inches="tight", dpi=200)
@@ -229,11 +229,10 @@ for t2 in (tetos[0], tetos[2]):
     a.add_patch(Polygon([(x0, H), (x0 + d, H + SL * d), (x1 - d, H + SL * d), (x1, H)], fc=BRICK, ec="#5a2417", lw=1.2))
 # caixa d'agua existente (foto aerea)
 C = G["CAIXA"]
-for px in (C["x0"] + .15, C["x1"] - .15):
-    a.add_patch(Rectangle((px - .12, 0), .24, C["h_base"], fc="#bbb", ec="#555"))
-a.add_patch(Rectangle((C["x0"], C["h_base"]), 2.0, 0.2, fc="#999", ec="#555"))
-a.add_patch(Rectangle(((C["x0"] + C["x1"]) / 2 - C["diam"] / 2, C["h_base"] + 0.2), C["diam"], C["h_cx"], fc="#2b8fd9", ec="#145"))
-a.text((C["x0"] + C["x1"]) / 2, C["h_base"] + 2.0, "cx. d'agua existente (foto aerea)", ha="center", fontsize=8, color="#145")
+a.add_patch(Rectangle(((C["x0"] + C["x1"]) / 2 - C["pilar"] / 2, 0), C["pilar"], C["h_base"], fc="#e4e4e4", ec="#777"))
+a.add_patch(Rectangle((C["x0"], C["h_base"]), 2.0, C["laje"], fc="#9a9a9a", ec="#555"))
+a.add_patch(Rectangle(((C["x0"] + C["x1"]) / 2 - C["diam"] / 2, C["h_base"] + C["laje"]), C["diam"], C["h_cx"], fc="#8cc4ec", ec="#145"))
+a.text((C["x0"] + C["x1"]) / 2, C["h_base"] + 1.6, "cx. d'agua existente (foto)", ha="center", fontsize=8, color="#145")
 # ---- muro frontal: base azul 0,90 + gradil branco ate 2,20 + pilares bege ----
 a.add_patch(Rectangle((x_ini, 0), x_fim - x_ini, 0.9, fc=AZ, ec="#012", lw=0.8, zorder=6))
 xx = x_ini
@@ -267,8 +266,8 @@ a.text((x_ini + x_fim) / 2, -0.4, f"{x_fim - x_ini:.2f} (modelo; impresso 45,48)
 for z0, z1, tx in [(0, 0.9, "0,90 base azul"), (0.9, 2.2, "1,30 gradil")]:
     a.annotate("", (x_ini - 1.0, z0), (x_ini - 1.0, z1), arrowprops=dict(arrowstyle="<->"))
     a.text(x_ini - 1.2, (z0 + z1) / 2, tx, fontsize=7, ha="right", va="center")
-a.annotate("", (x_fim + 1.2, 0), (x_fim + 1.2, 3.2), arrowprops=dict(arrowstyle="<->"))
-a.text(x_fim + 1.4, 1.6, "3,20 pe-direito / portal", fontsize=7, va="center")
+a.annotate("", (x_fim + 0.75, 0), (x_fim + 0.75, 3.2), arrowprops=dict(arrowstyle="<->"))
+a.text(x_fim + 0.55, 1.6, "3,20 pe-direito / portal", fontsize=7, va="center", ha="center", rotation=90)
 a.text(17, -1.35, "FACHADA NOVA (proposta) no estilo dos modelos enviados: base azul, gradil branco, pilares bege, portal azul e pilar com letreiro/brasao. "
        "Medidas do muro, portal e portao a confirmar.", ha="center", fontsize=9)
 a.set_aspect("equal"); a.set_xlim(x_ini - 7, x_fim + 6); a.set_ylim(-1.9, 6.4); a.axis("off")
