@@ -130,7 +130,7 @@ def iso(nome, azim):
                                                 C["h_base"] + 0.2, C["h_base"] + 0.2 + C["h_cx"]), fc="#2b8fd9", ec="#145", lw=0.3))
     a3.set_xlim(-12, 46); a3.set_ylim(-5, 31); a3.set_zlim(0, 12)
     a3.set_box_aspect((58, 36, 12)); a3.view_init(elev=35.264, azim=azim); a3.axis("off")
-    f.savefig(nome, bbox_inches="tight", dpi=100)
+    f.savefig(nome, bbox_inches="tight", dpi=200)
     from PIL import Image, ImageChops
     im = Image.open(nome).convert("RGB")
     bb = ImageChops.difference(im, Image.new("RGB", im.size, "white")).getbbox()
