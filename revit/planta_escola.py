@@ -139,8 +139,9 @@ ax.text((patio[0] + patio[2]) / 2, (patio[1] + patio[3]) / 2,
 cores = {"impresso": "#ffffff", "estimado": "#fff4d6", "manuscrito": "#ffe0e0", "foto": "#e6cfb8"}
 for n, x0, y0, x1, y1, c in rooms:
     ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc=cores[c], ec="black", lw=2.2))
-    ax.text((x0 + x1) / 2, (y0 + y1) / 2, f"{n}\n{x1 - x0:.2f} x {y1 - y0:.2f}",
-            ha="center", va="center", fontsize=7, zorder=4,
+    _nome = n.replace(" ", "\n", 1) if (x1 - x0) < 3.0 else n
+    ax.text((x0 + x1) / 2, (y0 + y1) / 2, f"{_nome}\n{x1 - x0:.2f} x {y1 - y0:.2f}",
+            ha="center", va="center", fontsize=6 if (x1 - x0) < 3.0 else 7, zorder=4,
             bbox=dict(fc="white", ec="none", alpha=0.8, pad=1.2))
 ax.add_patch(Rectangle((cor_x0, 0), cor_x1 - cor_x0, adm_y1, fc="#f4f4f4", ec="gray",
                        lw=0.8, ls=":"))

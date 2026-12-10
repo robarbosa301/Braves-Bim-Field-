@@ -34,15 +34,15 @@ PRANCHAS = [
 ]
 
 PENDENCIAS = [
-    "Inclinacao e tipo de telha (suposto: i = 30%, 4 aguas) - define area real de telhado e madeiramento.",
-    "Medidas das cabines dos banheiros (lidas: 1,12 / 1,12 / 1,50 m) e esquadrias dos banheiros e da direcao.",
-    "Largura das salas N3 (7,40 m) e S6 (6,00 m) e vao do patio (6,00 m): estimados; cotas cortadas pela dobra da digitalizacao.",
-    "Ala administrativa: nomes confirmados pelo usuario (copa, sala dos professores, coordenacao, direcao, almoxarifado, secretaria); as 2 salas pequenas do topo (depositos) sem nome definido.",
-    "Caixa d'agua existente (foto de campo e foto aerea): reservatorio circular sobre laje ~2,0x2,0 com 1 pilar central, na extremidade norte da ala adm., junto ao canto NE (marcacao do usuario); alturas estimadas, volume e NOVA posicao a definir.",
-    "Fachada nova: medidas do muro, portal, portao e letreiro propostas a partir dos modelos; texto do letreiro e brasao a definir.",
-    "Eletrica e hidraulica: sem projeto/levantamento - quantitativos 'A LEVANTAR' em visita tecnica.",
-    "Layout do mobiliario ilustrativo; fossa (3,66 x 3,60 m, posicao lida da foto aerea, +-3 m) e limite do terreno com posicao esquematica; sala creche: local a informar.",
-    "Responsaveis tecnicos (arquiteto, engenheiro, desenhista) em branco nos carimbos - preencher.",
+    "Telhado: inclinacao (i = 30%) e tipo de telha adotados como premissa; confirmar na vistoria para fechar area real e madeiramento.",
+    "Banheiros: larguras das cabines (1,12 / 1,12 / 1,50 m) e esquadrias dos banheiros e da coordenacao a conferir em obra.",
+    "Salas N3 (7,40 m) e S6 (6,00 m) e vao do patio (6,00 m): cotas estimadas, pois estao ilegiveis na planta digitalizada.",
+    "Ala administrativa: copa, sala dos professores, coordenacao, direcao, almoxarifado e secretaria conforme indicado em campo; as 2 salas do topo (depositos) a nomear.",
+    "Caixa d'agua existente: reservatorio circular sobre laje ~2,0x2,0 m com pilar central, ao norte da ala administrativa. Posicao e alturas lidas de fotos; deslocamento da base conforme novo local a definir.",
+    "Fossa (3,66 x 3,60 m): posicao lida de foto aerea (+-3 m); confirmar em campo, assim como o limite do terreno.",
+    "Fachada nova: muro, portal, portao e letreiro propostos no padrao dos modelos; texto do letreiro e brasao a definir.",
+    "Eletrica e hidraulica: quantitativos marcados 'A LEVANTAR' dependem de vistoria tecnica.",
+    "Layout do mobiliario ilustrativo (nao faz parte do escopo de obra).",
 ]
 
 NOTAS = [
@@ -96,7 +96,7 @@ def capa():
     bd.text(0.215, 0.058, "@braves_eng  |  braves.engenharia@gmail.com", fontsize=17, va="center")
     bd.text(0.215, 0.036, "Trav. Cantidio Nunes, 555, Sao Manoel - Sao Miguel do Guama, Para, Brasil", fontsize=17, va="center")
     bd.text(0.97, 0.083, "DATA: " + DATA, fontsize=20, ha="right", va="center")
-    bd.text(0.97, 0.052, "STATUS: Em elaboracao", fontsize=20, ha="right", va="center")
+    bd.text(0.97, 0.052, "STATUS: Para an\u00e1lise", fontsize=20, ha="right", va="center")
     bd.text(0.97, 0.025, "3 pranchas A0", fontsize=17, ha="right", va="center")
     buf = io.BytesIO(); fig.savefig(buf, format="pdf"); plt.close(fig)
     return PdfReader(io.BytesIO(buf.getvalue()))
@@ -142,7 +142,7 @@ def sumario():
     t = "\n".join(f"{i}. " + quebrar(n, 72).replace("\n", "\n    ") for i, n in enumerate(NOTAS, 1))
     bd.text(0.03, yb - 0.025, t, fontsize=19, va="top", linespacing=1.55)
 
-    bd.text(0.515, yb, "A CONFIRMAR EM CAMPO / PENDÊNCIAS", fontsize=26, fontweight="bold", color="#b25b00", va="top")
+    bd.text(0.515, yb, "OBSERVA\u00c7\u00d5ES E VERIFICA\u00c7\u00d5ES EM OBRA", fontsize=26, fontweight="bold", color="#b25b00", va="top")
     bd.plot([0.515, 0.97], [yb - 0.015, yb - 0.015], "k", lw=1)
     t = "\n".join(f"{i}. " + quebrar(n, 72).replace("\n", "\n    ") for i, n in enumerate(PENDENCIAS, 1))
     bd.text(0.515, yb - 0.025, t, fontsize=19, va="top", linespacing=1.55)
@@ -161,7 +161,7 @@ def main():
             runpy.run_path(s)
             plt.close("all")
     w = PdfWriter()
-    for rd, nome in ((capa(), "Capa"), (sumario(), "Sumário, notas e pendências")):
+    for rd, nome in ((capa(), "Capa"), (sumario(), "Sumário, notas e observações")):
         w.add_page(rd.pages[0]); w.add_outline_item(nome, len(w.pages) - 1)
     for num, pdf, png, tit, cont, esc in PRANCHAS:
         w.add_page(PdfReader(pdf).pages[0])
