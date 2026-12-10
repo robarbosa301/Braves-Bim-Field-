@@ -1,4 +1,4 @@
-"""Caderno de pranchas (A0 paisagem): capa + sumario/notas + pranchas 01..04, num unico PDF com marcadores.
+"""Caderno de pranchas (A0 paisagem): capa + sumario/notas + pranchas 01..05, num unico PDF com marcadores.
 Uso (da raiz do repositorio):  python3 revit/caderno.py            -> regenera as pranchas e monta o caderno
                                python3 revit/caderno.py --rapido   -> usa os PDFs das pranchas ja gerados
 """
@@ -16,22 +16,27 @@ DATA = "09/12/2026"
 OBRA = "E.M.E.I.F. Prof.ª Izaura Domingos Costa"
 
 PRANCHAS = [
-    ("01/04", "revit/prancha_01.pdf", "revit/prancha_01.png",
+    ("01/05", "revit/prancha_plantas.pdf", "revit/prancha_plantas.png",
+     "Plantas e cotas",
+     "Planta baixa cotada (cotas de eixo, medidas internas e areas por ambiente, esquadrias), planta de cobertura cotada "
+     "e quadro de ambientes. Somente plantas e cotas.",
+     "1/100 (equivalente)"),
+    ("02/05", "revit/prancha_01.pdf", "revit/prancha_01.png",
      "Planta baixa, cobertura, 3D, cortes e fachada",
      "Planta baixa com esquadrias, banheiros e caixa d'agua; planta de cobertura; isometricos 1 e 2; cortes AA e BB; "
      "elevacao da fachada nova; quadros de quantitativo (piso, pintura, telhado, esquadrias, fachada, instalacoes).",
      "1/200 e como indicado"),
-    ("02/04", "revit/prancha_02.pdf", "revit/prancha_02.png",
+    ("03/05", "revit/prancha_02.pdf", "revit/prancha_02.png",
      "Banheiros e sala de aula tipo - blocos solidos",
      "Banheiros em planta ampliada e isometrico em corte (vasos e lavatorios); sala de aula tipo em planta e 3D; "
      "biblioteca de blocos; quadro de blocos.",
      "Como indicado"),
-    ("03/04", "revit/prancha_03.pdf", "revit/prancha_03.png",
+    ("04/05", "revit/prancha_03.pdf", "revit/prancha_03.png",
      "Ala administrativa, copa e almoxarifado mobiliados",
      "Secretaria, direcao, coordenacao, sala dos professores, copa e almoxarifado: isometrico em corte e planta com mobiliario; "
      "biblioteca de mobiliario e bancada; quadro de blocos.",
      "Como indicado"),
-    ("04/04", "revit/prancha_04.pdf", "revit/prancha_04.png",
+    ("05/05", "revit/prancha_04.pdf", "revit/prancha_04.png",
      "Fachada nova - elevacao, detalhes e 3D",
      "Elevacao frontal; isometrico da entrada; detalhes do portal e portao, do pilar do letreiro e do modulo de muro e gradil; "
      "planta do portal; quadros de quantitativo e de cores/acabamentos.",
@@ -102,7 +107,7 @@ def capa():
     bd.text(0.03, 0.052, "SECRETARIA MUNICIPAL DE EDUCAÇÃO", fontsize=18, va="center")
     bd.text(0.97, 0.083, "DATA: " + DATA, fontsize=20, ha="right", va="center")
     bd.text(0.97, 0.052, "STATUS: Para an\u00e1lise", fontsize=20, ha="right", va="center")
-    bd.text(0.97, 0.025, "4 pranchas A0", fontsize=17, ha="right", va="center")
+    bd.text(0.97, 0.025, "5 pranchas A0", fontsize=17, ha="right", va="center")
     buf = io.BytesIO(); fig.savefig(buf, format="pdf"); plt.close(fig)
     return PdfReader(io.BytesIO(buf.getvalue()))
 
@@ -117,7 +122,7 @@ def sumario():
     x0, y_top, w = 0.03, 0.82, 0.94
     cols = [0.07, 0.20, 0.30, 0.29, 0.14]        # fracoes de w: n, miniatura, titulo, conteudo, escala
     heads = ["PRANCHA", "MINIATURA", "TÍTULO", "CONTEÚDO", "ESCALA"]
-    rh = 0.105
+    rh = 0.086
     xs = [x0]
     for c in cols: xs.append(xs[-1] + c * w)
     bd.add_patch(Rectangle((x0, y_top - 0.03), w, 0.03, fc=AZUL, ec="black", lw=1.5))
@@ -162,7 +167,7 @@ def sumario():
 
 def main():
     if "--rapido" not in sys.argv:
-        for s in ("revit/prancha.py", "revit/prancha2.py", "revit/prancha3.py", "revit/prancha4.py"):
+        for s in ("revit/prancha_plantas.py", "revit/prancha.py", "revit/prancha2.py", "revit/prancha3.py", "revit/prancha4.py"):
             runpy.run_path(s)
             plt.close("all")
     w = PdfWriter()
