@@ -75,9 +75,10 @@ x_leste = adm_x1 + 1.5
 SL = 0.30  # inclinacao do telhado 30% (A CONFIRMAR)
 # Caixa d'agua EXISTENTE: posicao lida da foto aerea (reservatorio circular azul logo a leste do canto NE da ala
 # administrativa, fora do telhado). Precisao ~ +-1,5 m (A CONFIRMAR em campo). Altura da base e volume: a levantar.
+# Marcacao do usuario (circulo vermelho): extremidade norte da ala adm., ao norte/nordeste do canto NE (a confirmar).
 # Foto de campo: reservatorio circular azul (fibra/polietileno) sobre laje quadrada ~2,0x2,0 apoiada em UM pilar central
 # circular de concreto (~0,40 m), no quintal entre a parede leste da ala adm. e o muro de divisa. Alturas estimadas pela foto.
-CAIXA = dict(x0=43.5, y0=19.65, x1=45.5, y1=21.65, h_base=3.4, diam=1.7, h_cx=1.05, pilar=0.40, laje=0.12, litros=None)
+CAIXA = dict(x0=42.0, y0=20.70, x1=44.0, y1=22.70, h_base=3.4, diam=1.7, h_cx=1.05, pilar=0.40, laje=0.12, litros=None)
 tetos = [(-0.4, -2.88, x_fim_sul, sul_y1 + 0.3),
          (nor_x0 - 0.3, nor_y0 - 0.3, x_fim_sul, nor_y1 + 3.0),
          (adm_x0, 0.0, x_leste, adm_y1 + 0.7)]
@@ -254,7 +255,7 @@ q_inst = [["INSTALACOES", "SITUACAO"],
           ["Banheiros (3): 2 norte + 1 adm.", "do desenho"],
           ["Fossa (foto aerea): 3,66x3,60 m, a N do predio", "posicao +-3 m"],
           ["3 pontos de agua (anotacao manuscrita junto ao croqui)", "local a confirmar"],
-          ["Caixa d'agua EXISTENTE (foto): laje 2,0x2,0 s/ pilar central, NE da ala adm.", "x 43,5-45,5 / y 19,7-21,7"],
+          ["Caixa d'agua EXISTENTE (foto): laje 2,0x2,0 s/ pilar central, NE da ala adm.", "x 42,0-44,0 / y 20,7-22,7"],
           ["Caixa d'agua: altura/volume da base e nova posicao", "A LEVANTAR / DEFINIR"]]
 quadros = [("QUADRO 1 - PISO", q_piso), ("QUADRO 2 - PINTURA", q_pint),
            ("QUADRO 3 - TELHADO", q_telh), ("QUADRO 4 - ESQUADRIAS", q_esq),

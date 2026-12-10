@@ -38,7 +38,7 @@ PENDENCIAS = [
     "Medidas das cabines dos banheiros (lidas: 1,12 / 1,12 / 1,50 m) e esquadrias dos banheiros e da direcao.",
     "Largura das salas N3 (7,40 m) e S6 (6,00 m) e vao do patio (6,00 m): estimados; cotas cortadas pela dobra da digitalizacao.",
     "Ala administrativa: nomes confirmados pelo usuario (copa, sala dos professores, coordenacao, direcao, almoxarifado, secretaria); as 2 salas pequenas do topo (depositos) sem nome definido.",
-    "Caixa d'agua existente (foto de campo e foto aerea): reservatorio circular sobre laje ~2,0x2,0 com 1 pilar central, a leste do canto NE da ala adm. (+-1,5 m); alturas estimadas, volume e NOVA posicao a definir.",
+    "Caixa d'agua existente (foto de campo e foto aerea): reservatorio circular sobre laje ~2,0x2,0 com 1 pilar central, na extremidade norte da ala adm., junto ao canto NE (marcacao do usuario); alturas estimadas, volume e NOVA posicao a definir.",
     "Fachada nova: medidas do muro, portal, portao e letreiro propostas a partir dos modelos; texto do letreiro e brasao a definir.",
     "Eletrica e hidraulica: sem projeto/levantamento - quantitativos 'A LEVANTAR' em visita tecnica.",
     "Layout do mobiliario ilustrativo; fossa (3,66 x 3,60 m, posicao lida da foto aerea, +-3 m) e limite do terreno com posicao esquematica; sala creche: local a informar.",
