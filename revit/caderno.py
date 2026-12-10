@@ -73,16 +73,19 @@ def imagem(fig, img, rect, anchor="C"):
     return ax
 
 
-def cabecalho(fig, x, y, w):
-    hdr = Image.open("revit/carimbo_prefeitura_modelo.png").crop((0, 0, 698, 165))
-    h = w * (W / H) * 165 / 698
-    imagem(fig, hdr, [x, y, w, h])
+def cabecalho(fig, bd, y0, w):
+    """Faixa azul de ponta a ponta (x 0..1, ate o topo da folha) com o brasao/nomes centralizados."""
+    hdr = Image.open("revit/carimbo_prefeitura_modelo.png").convert("RGB").crop((14, 9, 691, 161))
+    h = w * (W / H) * 152 / 677
+    bd.add_patch(Rectangle((0, y0), 1, 1 - y0, fc="#0066b1", ec="none", zorder=5))
+    yc = y0 + (1 - y0 - h) / 2
+    ax = imagem(fig, hdr, [0.5 - w / 2, yc, w, h]); ax.set_zorder(6)
     return h
 
 
 def capa():
     fig, bd = nova()
-    cabecalho(fig, 0.30, 0.86, 0.40)
+    cabecalho(fig, bd, 0.855, 0.40)
     bd.text(0.5, 0.78, "CADERNO DE PRANCHAS", ha="center", fontsize=84, fontweight="bold", color=AZUL)
     bd.text(0.5, 0.735, "PROJETO DE REFORMA", ha="center", fontsize=44)
     bd.text(0.5, 0.700, OBRA, ha="center", fontsize=40, fontweight="bold")
@@ -106,7 +109,7 @@ def capa():
 
 def sumario():
     fig, bd = nova()
-    cabecalho(fig, 0.36, 0.915, 0.28)
+    cabecalho(fig, bd, 0.918, 0.25)
     bd.text(0.5, 0.875, "SUMÁRIO DO CADERNO", ha="center", fontsize=56, fontweight="bold", color=AZUL)
     bd.text(0.5, 0.845, OBRA + "  -  São Miguel do Guaámá - PA", ha="center", fontsize=26)
 
