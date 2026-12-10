@@ -93,13 +93,26 @@ def planta_baixa(ax, cotas=True):
         nome = limpo(a["nome"]) + ("*" if est or "?" in a["nome"] else "")
         small = w < 3.0 or d < 2.0
         cx, cy = (a["x0"] + a["x1"]) / 2, (a["y0"] + a["y1"]) / 2
-        if "BANHEIRO" in a["nome"] and "ADM" not in a["nome"]: cy = a["y0"] + d * 0.25
+        if "BANHEIRO" in a["nome"] and "ADM" not in a["nome"]: cy = a["y0"] + d * 0.36
         txt = f"{nome}\n{f2(wi)} × {f2(di)}\n{f2(wi * di)} m²"
         if "DEPOSITO" in a["nome"]: txt = nome.replace("DEPOSITO ", "DEP. ") + "\n" + f"{f2(wi)} × {f2(di)}"; cy = a["y0"] + d * 0.38
         fs = 8.5 if small else 11.5
         if w < 2.8 and d < 2.0: fs = 6.5
         ax.text(cx, cy, txt, ha="center", va="center", fontsize=fs, zorder=8, linespacing=1.25,
                 color="#222", fontweight="normal")
+    # banheiros 1 e 2: cabines, vasos, lavatorios (nas paredes laterais), biombo - leitura da planta digitalizada
+    rb, CAB = G["rb"], G["CAB"]
+    for nome in ("BANHEIRO 1", "BANHEIRO 2"):
+        _, bx0, by0, bx1, by1, _c = rb[nome]
+        G["desenhar_banheiro"](ax, bx0, by0, nome)
+        acc = bx0
+        for w_ in CAB[nome]:
+            if cotas: dim_h(ax, acc, acc + w_, by1 - 2.15, f2(w_), fs=8, up=False)
+            acc += w_
+    b1, b2 = rb["BANHEIRO 1"], rb["BANHEIRO 2"]
+    ax.plot([b1[1] + 2.12, b2[1] + 1.85], [b1[2] + 1.10] * 2, color="black", lw=2.2, zorder=7)
+    ax.text(b1[1] + 0.45, b1[2] + 3.55, "3 lav.", fontsize=7, rotation=90, ha="center", va="center", color="#444", zorder=9)
+    ax.text(b2[3] - 0.45, b2[2] + 3.55, "3 lav.", fontsize=7, rotation=90, ha="center", va="center", color="#444", zorder=9)
     # pátio / corredor
     ax.text(17.3, 11.0, "PÁTIO COBERTO / BLOQUETE\n(vão entre blocos 6,00 m*)", ha="center", va="center", fontsize=13, color="#555", style="italic")
     ax.text(35.8, 9.8, "CORREDOR\n2,50", ha="center", va="center", fontsize=11, rotation=90, color="#555")
@@ -187,8 +200,11 @@ leg = ("LEGENDA\n"
        "- Janela: 3 linhas  |  Porta: folha + arco de abertura\n"
        "- * Medida estimada (N3, S6, pátio) ou ambiente a confirmar\n"
        "- Cotas externas: eixo a eixo  |  Cotas nos ambientes: internas\n"
+       "- Banheiros: cabines, vasos, lavatórios e biombo conforme a planta digitalizada\n"
        "- Caixa d'água existente: referência (foto aérea e marcação do cliente)")
-bd.text(0.435, 0.305, leg, fontsize=11, va="top", linespacing=1.6)
+bd.text(0.745, 0.335, leg, fontsize=10, va="top", linespacing=1.5)
+axb = fig.add_axes([0.435, 0.045, 0.295, 0.275]); axb.axis("off"); axb.imshow(Image.open("revit/banheiro_ampliado.png")); axb.set_anchor("NW")
+titulo(3, 0.435, 0.035, "Banheiros 1 e 2 - planta ampliada cotada", "3 cabines com vaso (1,12 / 1,12 / 1,50 m*), 3 lavatórios na parede lateral, biombo e portas EM2 junto à divisória")
 
 # quadro de ambientes
 rows = []; tot = 0.0
