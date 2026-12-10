@@ -11,7 +11,39 @@ G = runpy.run_path("revit/planta_escola.py")
 runpy.run_path("revit/exportar_json.py")
 D = json.load(open("revit/projeto_escola.json"))
 E = D["espessura_parede"]; CAIXA = G["CAIXA"]
-amb = D["ambientes"]; esq = D["esquadrias"]; paredes = D["paredes"]; tetos = D["telhados"]
+E6 = E / 2
+rb, spec, LARG, PORTAS = G["rb"], G["spec"], G["LARG"], G["PORTAS"]
+# larguras e profundidades INTERNAS levantadas em campo (leitura das anotacoes manuscritas da digitalizacao)
+# fonte: "campo" = lido com clareza | "campo?" = leitura duvidosa | "est." = sem medida de campo legivel (valor impresso/estimado)
+SUL = [("SALA S1", 5.19, 7.97, "campo?"), ("SALA S2", 5.53, 7.86, "campo"), ("SALA S3", 5.72, 7.76, "campo"),
+       ("SALA S4", 5.81, 7.72, "campo?"), ("SALA S5", 5.78, 7.70, "campo?"), ("SALA S6", 5.88, 7.68, "est.")]
+NOR = [("SALA N1", 7.129, 5.34, "campo"), ("SALA N2", 7.368, 5.34, "campo"), ("SALA N3 (largura ?)", 7.382, 5.32, "campo?"),
+       ("SALA N4", 3.72, 5.33, "campo?"), ("SALA N5", 3.72, 5.33, "campo?"),
+       ("BANHEIRO 1", 3.62, 5.33, "est."), ("BANHEIRO 2", 3.62, 5.33, "est.")]
+amb = []
+x = E6
+for n, w, d, f in SUL:
+    amb.append(dict(nome=n, x0=x, y0=E6, x1=x + w, y1=E6 + d, fonte=f, bloco="S")); x += w + E
+x_end = x - E
+xn = x_end - (sum(w for _, w, _, _ in NOR) + E * (len(NOR) - 1))
+for n, w, d, f in NOR:
+    amb.append(dict(nome=n, x0=xn, y0=14.0 + E6, x1=xn + w, y1=14.0 + E6 + d, fonte=f, bloco="N")); xn += w + E
+_dx = (x_end + 2.50 + 2 * E) - (37.05 + E6)      # corredor mantido em 2,50 m (cota impressa), face a face
+for n, x0, y0, x1, y1, c in G["rooms"]:       # ala administrativa: medidas de campo ilegiveis -> projeto impresso (internas)
+    if x0 > 36 and "FOSSA" not in n:
+        amb.append(dict(nome=n, x0=x0 + E6 + _dx, y0=y0 + E6, x1=x1 - E6 + _dx, y1=y1 - E6, fonte="est.", bloco="A"))
+AMB = {a["nome"]: a for a in amb}
+# esquadrias reposicionadas sobre as paredes da geometria medida
+esq = []
+for nome, itens in spec.items():
+    r = AMB[nome]
+    for lado, fr, cod, ok in itens:
+        if lado in "NS":
+            cx = r["x0"] + fr * (r["x1"] - r["x0"]); cy = r["y1"] + E6 if lado == "N" else r["y0"] - E6
+        else:
+            cy = r["y0"] + fr * (r["y1"] - r["y0"]); cx = r["x1"] + E6 if lado == "E" else r["x0"] - E6
+        esq.append(dict(ambiente=nome, lado=lado, x=cx, y=cy, codigo=cod, largura=LARG[cod], porta=cod in PORTAS, confirmado=bool(ok)))
+tetos = D["telhados"]
 def f2(v): return f"{v:.2f}".replace(".", ",")
 def limpo(n): return re.sub(r"\s*\(.*?\)", "", n).strip()
 
@@ -83,13 +115,17 @@ def esquadria(ax, e, fs=8):
     off = {"N": (0, 0.55), "S": (0, -0.55), "E": (0.55, 0), "W": (-0.55, 0)}[lado]
     ax.text(x + off[0] * 0 , y + (0.0), "", fontsize=1)
 
+def paredes_rects(ax, cor="black", zo=5, interno="white"):
+    for r in amb: ax.add_patch(Rectangle((r["x0"] - E, r["y0"] - E), r["x1"] - r["x0"] + 2 * E, r["y1"] - r["y0"] + 2 * E, fc=cor, ec="none", zorder=zo))
+    for r in amb: ax.add_patch(Rectangle((r["x0"], r["y0"]), r["x1"] - r["x0"], r["y1"] - r["y0"], fc=interno, ec="none", zorder=zo + 0.5))
+
 def planta_baixa(ax, cotas=True):
-    for p in paredes: parede(ax, p["a"], p["b"])
+    paredes_rects(ax)
     for e in esq: esquadria(ax, e)
     for a in amb:
         w, d = a["x1"] - a["x0"], a["y1"] - a["y0"]
-        wi, di = w - E, d - E
-        est = a["confianca"] == "estimado"
+        wi, di = w, d
+        est = a["fonte"] in ("campo?", "est.")
         nome = limpo(a["nome"]) + ("*" if est or "?" in a["nome"] else "")
         small = w < 3.0 or d < 2.0
         cx, cy = (a["x0"] + a["x1"]) / 2, (a["y0"] + a["y1"]) / 2
@@ -98,63 +134,63 @@ def planta_baixa(ax, cotas=True):
         if "DEPOSITO" in a["nome"]: txt = nome.replace("DEPOSITO ", "DEP. ") + "\n" + f"{f2(wi)} × {f2(di)}"; cy = a["y0"] + d * 0.38
         fs = 8.5 if small else 11.5
         if w < 2.8 and d < 2.0: fs = 6.5
-        ax.text(cx, cy, txt, ha="center", va="center", fontsize=fs, zorder=8, linespacing=1.25,
-                color="#222", fontweight="normal")
+        ax.text(cx, cy, txt, ha="center", va="center", fontsize=fs, zorder=8, linespacing=1.25, color="#222")
     # banheiros 1 e 2: cabines, vasos, lavatorios (nas paredes laterais), biombo - leitura da planta digitalizada
-    rb, CAB = G["rb"], G["CAB"]
+    CAB = G["CAB"]
     for nome in ("BANHEIRO 1", "BANHEIRO 2"):
-        _, bx0, by0, bx1, by1, _c = rb[nome]
+        r = AMB[nome]; bx0, by0, by1 = r["x0"] - E6, r["y0"] - E6, r["y1"]
         G["desenhar_banheiro"](ax, bx0, by0, nome)
-        acc = bx0
+        acc = r["x0"]
         for w_ in CAB[nome]:
-            if cotas: dim_h(ax, acc, acc + w_, by1 - 2.15, f2(w_), fs=8, up=False)
-            acc += w_
-    b1, b2 = rb["BANHEIRO 1"], rb["BANHEIRO 2"]
-    ax.plot([b1[1] + 2.12, b2[1] + 1.85], [b1[2] + 1.10] * 2, color="black", lw=2.2, zorder=7)
-    ax.text(b1[1] + 0.45, b1[2] + 3.55, "3 lav.", fontsize=7, rotation=90, ha="center", va="center", color="#444", zorder=9)
-    ax.text(b2[3] - 0.45, b2[2] + 3.55, "3 lav.", fontsize=7, rotation=90, ha="center", va="center", color="#444", zorder=9)
+            if cotas: dim_h(ax, acc, acc + w_ * (r["x1"] - r["x0"]) / 3.74, by1 - 2.15, f2(w_), fs=8, up=False)
+            acc += w_ * (r["x1"] - r["x0"]) / 3.74
+    b1, b2 = AMB["BANHEIRO 1"], AMB["BANHEIRO 2"]
+    ax.plot([b1["x0"] + 2.06, b2["x0"] + 1.85], [b1["y0"] + 1.10] * 2, color="black", lw=2.2, zorder=7)
+    ax.text(b1["x0"] + 0.39, b1["y0"] + 3.55, "3 lav.", fontsize=7, rotation=90, ha="center", va="center", color="#444", zorder=9)
+    ax.text(b2["x1"] - 0.39, b2["y0"] + 3.55, "3 lav.", fontsize=7, rotation=90, ha="center", va="center", color="#444", zorder=9)
     # pátio / corredor
-    ax.text(17.3, 11.0, "PÁTIO COBERTO / BLOQUETE\n(vão entre blocos 6,00 m*)", ha="center", va="center", fontsize=13, color="#555", style="italic")
-    ax.text(35.8, 9.8, "CORREDOR\n2,50", ha="center", va="center", fontsize=11, rotation=90, color="#555")
+    _gap = AMB["SALA N1"]["y0"] - E - AMB["SALA S1"]["y1"] - E
+    ax.text(17.3, 11.0, f"PÁTIO COBERTO / BLOQUETE\n(vão entre blocos {f2(_gap)} m*)", ha="center", va="center", fontsize=13, color="#555", style="italic")
+    ax.text(AMB["SALA S6"]["x1"] + E + 1.25, 9.8, "CORREDOR\n2,50", ha="center", va="center", fontsize=11, rotation=90, color="#555")
     # caixa d'agua (referencia)
     cxm, cym = (CAIXA["x0"] + CAIXA["x1"]) / 2, (CAIXA["y0"] + CAIXA["y1"]) / 2
     ax.add_patch(Rectangle((CAIXA["x0"], CAIXA["y0"]), 2.0, 2.0, fill=False, ec="#06c", ls="--", lw=1.0, zorder=7))
     ax.add_patch(Circle((cxm, cym), 0.85, fill=False, ec="#06c", lw=0.9, zorder=7))
     ax.text(cxm, CAIXA["y1"] + 0.3, "CAIXA D'ÁGUA\n(existente)", ha="center", va="bottom", fontsize=9, color="#06c")
     if not cotas: return
-    sul = [a for a in amb if a["nome"].startswith("SALA S")]
-    nor = [a for a in amb if a["nome"].startswith("SALA N") or a["nome"].startswith("BANHEIRO ") and "ADM" not in a["nome"]]
-    adm = [a for a in amb if a["x0"] > 36]
-    # chain sul (abaixo)
-    ysul = -1.5
-    for a in sul: dim_h(ax, a["x0"], a["x1"], ysul, f2(a["x1"] - a["x0"]) + ("*" if a["confianca"] == "estimado" else ""), ext=-0.1, fs=11, up=False)
-    dim_h(ax, 0, 34.55, -3.0, "34,55  (bloco sul)", ext=ysul, fs=12, up=False)
-    # corredor e ala adm (abaixo)
-    dim_h(ax, 34.55, 37.05, ysul, "2,50", ext=-0.1, fs=11, up=False)
-    dim_h(ax, 37.05, 41.77, ysul, "4,72", ext=-0.1, fs=11, up=False)
-    dim_h(ax, 34.55, 41.77, -3.0, "7,22", ext=ysul, fs=12, up=False)
-    dim_h(ax, 0, 41.77, -4.5, "41,77  (total, eixo a eixo)", ext=-3.0, fs=13, up=False)
-    # chain norte (acima)
+    sul = [a for a in amb if a["bloco"] == "S"]; nor = [a for a in amb if a["bloco"] == "N"]
+    adm = sorted([a for a in amb if a["bloco"] == "A"], key=lambda a: a["y0"])
+    est = lambda a: "*" if a["fonte"] in ("campo?", "est.") else ""
+    ysul = -1.6; yb = sul[0]["y0"] - E
+    for a in sul: dim_h(ax, a["x0"], a["x1"], ysul, f2(a["x1"] - a["x0"]) + est(a), ext=yb, fs=11, up=False)
+    xs0, xs1 = sul[0]["x0"] - E, sul[-1]["x1"] + E
+    ax0, ax1 = adm[0]["x0"] - E, adm[0]["x1"] + E
+    dim_h(ax, xs0, xs1, -3.1, f2(xs1 - xs0) + "  (bloco sul, face externa)", ext=ysul, fs=12, up=False)
+    dim_h(ax, xs1, ax0, ysul, f2(ax0 - xs1), ext=yb, fs=11, up=False)
+    dim_h(ax, adm[0]["x0"], adm[0]["x1"], ysul, f2(adm[0]["x1"] - adm[0]["x0"]) + "*", ext=yb, fs=11, up=False)
+    dim_h(ax, xs1, ax1, -3.1, f2(ax1 - xs1), ext=ysul, fs=12, up=False)
+    xn0 = min(a["x0"] for a in nor) - E
+    dim_h(ax, min(xn0, xs0), ax1, -4.7, f2(ax1 - min(xn0, xs0)) + "  (total, faces externas)", ext=-3.1, fs=13, up=False)
     ynor = 20.9
-    for a in nor: dim_h(ax, a["x0"], a["x1"], ynor, f2(a["x1"] - a["x0"]) + ("*" if a["confianca"] == "estimado" else ""), ext=19.45, fs=11)
-    dim_h(ax, -2.93, 34.55, 22.3, "37,48  (bloco norte)", ext=ynor, fs=12)
-    # lateral esquerda: profundidades
-    dim_v(ax, 0, 8.0, -1.4, "8,00", ext=-0.1, fs=11)
-    dim_v(ax, 8.0, 14.0, -1.4, "6,00*", ext=7.9, fs=11)
-    dim_v(ax, 14.0, 19.35, -4.4, "5,35", ext=-2.83, fs=11)
-    dim_v(ax, 0, 19.35, -5.9, "19,35 (total)", ext=-4.4, fs=12)
-    # lateral direita: ala adm
+    for a in nor: dim_h(ax, a["x0"], a["x1"], ynor, f2(a["x1"] - a["x0"]) + est(a), ext=a["y1"] + E, fs=11)
+    xn1 = nor[-1]["x1"] + E
+    dim_h(ax, xn0, xn1, 22.3, f2(xn1 - xn0) + "  (bloco norte, face externa)", ext=ynor, fs=12)
+    # lateral esquerda: profundidades medidas
+    s1, n1 = sul[0], nor[0]; xl = min(xn0, xs0) - 1.2
+    dim_v(ax, s1["y0"], s1["y1"], s1["x0"] - E - 1.1, f2(s1["y1"] - s1["y0"]) + "  (S1)", ext=s1["x0"] - E, fs=11)
+    dim_v(ax, s1["y1"] + E, n1["y0"] - E, s1["x0"] - E - 1.1, f2(n1["y0"] - E - s1["y1"] - E) + "*", ext=s1["x0"] - E, fs=11)
+    dim_v(ax, n1["y0"], n1["y1"], xn0 - 1.1, f2(n1["y1"] - n1["y0"]) + "  (N1)", ext=xn0, fs=11)
+    dim_v(ax, yb, n1["y1"] + E, xl - 1.4, f2(n1["y1"] + E - yb) + "  (total)", ext=xl + 0.5, fs=12)
+    # lateral direita: ala adm (comprimentos internos)
+    xr = adm[0]["x1"] + E + 1.2
     for a in adm:
         if a["nome"].startswith("DEPOSITO 2"): continue
-        y1 = a["y1"]
-        dim_v(ax, a["y0"], y1, 43.0, f2(y1 - a["y0"]), ext=41.85, fs=10, left=False)
-    dim_v(ax, 0, 19.63, 44.4, "19,63 (ala adm.)", ext=43.0, fs=12, left=False)
-    # profundidade das salas do bloco norte: espessura
-    ax.text(-5.9, -3.5, "", fontsize=1)
+        dim_v(ax, a["y0"], a["y1"], xr, f2(a["y1"] - a["y0"]), ext=adm[0]["x1"] + E, fs=10, left=False)
+    dim_v(ax, adm[0]["y0"] - E, adm[-1]["y1"] + E, xr + 1.4, f2(adm[-1]["y1"] - adm[0]["y0"] + 2 * E) + "  (ala adm.)", ext=xr, fs=12, left=False)
 
 # ---------------- cobertura ----------------
 def cobertura(ax):
-    for p in paredes: parede(ax, p["a"], p["b"], lw_m=0.06, cor="#999999")
+    paredes_rects(ax, cor="#999999", zo=1, interno="#f3d7c9")
     for i, t in enumerate(tetos):
         x0, y0, x1, y1 = t["x0"], t["y0"], t["x1"], t["y1"]
         ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc="#f3d7c9", ec="#a0432c", lw=1.4, zorder=2, alpha=0.9))
@@ -189,7 +225,7 @@ bd.plot([0.02, 0.98], [0.953, 0.953], "k", lw=1.5)
 
 XL, YL = (-7.4, 47.4), (-5.6, 24.4)
 ax1 = novo_ax([0.015, 0.355, 0.715, 0.575], XL, YL); planta_baixa(ax1)
-titulo(1, 0.015, 0.345, "Planta baixa cotada - Nível 0 (térreo)", "Escala 1:100 (equivalente) | cotas em metros, de eixo a eixo das paredes | medidas internas e áreas nos ambientes (descontada a espessura de 0,12 m)")
+titulo(1, 0.015, 0.345, "Planta baixa cotada - Nível 0 (térreo)", "Escala 1:100 (equivalente) | MEDIDAS INTERNAS LEVANTADAS EM CAMPO (anotações manuscritas) | paredes de 0,12 m | * leitura duvidosa ou sem medida de campo")
 ax2 = novo_ax([0.015, 0.045, 0.40, 0.265], XL, (-5.6, 24.4)); cobertura(ax2)
 titulo(2, 0.015, 0.035, "Planta de cobertura cotada", "Telhado de 4 águas, inclinação 30% (a confirmar) | cotas das águas em projeção horizontal, com beirais")
 
@@ -198,8 +234,8 @@ leg = ("LEGENDA\n"
        "- Linha preta grossa: parede (e = 0,12 m)\n"
        "- Azul: esquadria confirmada na planta  |  Laranja: a confirmar em campo\n"
        "- Janela: 3 linhas  |  Porta: folha + arco de abertura\n"
-       "- * Medida estimada (N3, S6, pátio) ou ambiente a confirmar\n"
-       "- Cotas externas: eixo a eixo  |  Cotas nos ambientes: internas\n"
+       "- * Leitura duvidosa da anotação manuscrita, ou sem medida de campo legível (S6, banheiros, ala adm., pátio)\n"
+       "- Cotas dos ambientes: internas, medidas em campo  |  Cotas totais: faces externas\n"
        "- Banheiros: cabines, vasos, lavatórios e biombo conforme a planta digitalizada\n"
        "- Caixa d'água existente: referência (foto aérea e marcação do cliente)")
 bd.text(0.745, 0.335, leg, fontsize=10, va="top", linespacing=1.5)
@@ -208,15 +244,18 @@ titulo(3, 0.435, 0.035, "Banheiros 1 e 2 - planta ampliada cotada", "3 cabines c
 
 # quadro de ambientes
 rows = []; tot = 0.0
+imp = {n: (x1 - x0 - E, y1 - y0 - E) for n, x0, y0, x1, y1, c in G["rooms"]}
 for a in amb:
-    w, d = a["x1"] - a["x0"], a["y1"] - a["y0"]; wi, di = w - E, d - E
-    rows.append([limpo(a["nome"]) + ("*" if a["confianca"] == "estimado" or "?" in a["nome"] else ""), f"{f2(w)} × {f2(d)}", f"{f2(wi)} × {f2(di)}", f2(wi * di), a["piso"]])
-    tot += wi * di
-rows.append(["TOTAL (área interna)", "", "", f2(tot), ""])
+    w, d = a["x1"] - a["x0"], a["y1"] - a["y0"]
+    iw, idp = imp.get(a["nome"], (w, d))
+    fonte = {"campo": "campo", "campo?": "campo (leitura duvidosa)", "est.": "impresso / estimado"}[a["fonte"]]
+    rows.append([limpo(a["nome"]) + ("*" if a["fonte"] != "campo" or "?" in a["nome"] else ""), f"{f2(w)} × {f2(d)}", f2(w * d), f"{f2(iw)} × {f2(idp)}", fonte])
+    tot += w * d
+rows.append(["TOTAL (área interna)", "", f2(tot), "", ""])
 axq = fig.add_axes([0.745, 0.355, 0.24, 0.575]); axq.axis("off")
 axq.set_title("QUADRO DE AMBIENTES E COTAS", loc="left", fontsize=14, fontweight="bold")
-tb = axq.table(cellText=rows, colLabels=["AMBIENTE", "EIXO (m)", "INTERNA (m)", "ÁREA m²", "PISO"], bbox=[0, 0, 1, 0.97], cellLoc="left",
-               colWidths=[0.30, 0.17, 0.19, 0.12, 0.22])
+tb = axq.table(cellText=rows, colLabels=["AMBIENTE", "MEDIDO (m)", "ÁREA m²", "IMPRESSO (m)", "FONTE"], bbox=[0, 0, 1, 0.97], cellLoc="left",
+               colWidths=[0.24, 0.17, 0.11, 0.18, 0.30])
 tb.auto_set_font_size(False); tb.set_fontsize(9.5)
 for (r, c), cell in tb.get_celld().items():
     cell.set_linewidth(0.6)
