@@ -1,6 +1,7 @@
 """Vistas: planta de cobertura, 2 isometricos, cortes AA/BB e elevacao frontal.
 Usa a geometria de planta_escola.py (G). Telhado 4 aguas com inclinacao SL (30% a confirmar)."""
 import math
+from PIL import Image
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -13,6 +14,7 @@ rooms, rb, spec, LARG, PORTAS = G["rooms"], G["rb"], G["spec"], G["LARG"], G["PO
 tetos, SL, H, E = G["tetos"], G["SL"], G["H"], G["E"]
 SILL = {"GM2": (1.70, 1.00), "GM3": (1.70, 1.00), "EAV2": (1.70, 0.60), "EAV1": (2.00, 0.60), "EAV3": (2.00, 0.60)}
 BRICK, WALL = "#b5523b", "#f1ede4"
+BRASAO = Image.open("revit/carimbo_prefeitura_modelo.png").crop((338, 5, 478, 160))
 
 def roofz(t, x, y):
     x0, y0, x1, y1 = t
@@ -112,17 +114,16 @@ def iso(nome, azim):
                 cy = y0 + fr * (y1 - y0); x = (x1 + d) if lado == "E" else (x0 - d)
                 q = [(x, cy - w / 2, s0), (x, cy + w / 2, s0), (x, cy + w / 2, s0 + hh), (x, cy - w / 2, s0 + hh)]
             a3.add_collection3d(Poly3DCollection([q], fc=cor, ec="#036", lw=0.4))
-    xa, xb, ym = -0.4, G["x_leste"], -2.88
-    a3.add_collection3d(Poly3DCollection(box(xa, ym - 0.1, xb, ym + 0.1, 0, 0.9), fc="#1b4aa0", ec="#012", lw=0.3))
-    a3.add_collection3d(Poly3DCollection(box(xa, ym - 0.03, xb, ym + 0.03, 0.9, 2.2), fc="#ffffff", ec="#888", lw=0.3, alpha=0.18))
-    px_ = xa
-    while px_ <= xb:
-        a3.add_collection3d(Poly3DCollection(box(px_ - .15, ym - .15, px_ + .15, ym + .15, 0, 2.4), fc="#e8d8c0", ec="#776", lw=0.3))
-        px_ += 4.5
+    xa, xb, ym = -0.4, 45.08, -2.88
+    a3.add_collection3d(Poly3DCollection(box(xa, ym - 0.1, 34.05, ym + 0.1, 0, 1.0), fc="#1b4aa0", ec="#012", lw=0.3))
+    a3.add_collection3d(Poly3DCollection(box(38.75, ym - 0.1, xb, ym + 0.1, 0, 1.0), fc="#1b4aa0", ec="#012", lw=0.3))
+    a3.add_collection3d(Poly3DCollection(box(xa, ym - 0.03, 34.05, ym + 0.03, 1.0, 1.8), fc="#ffffff", ec="#888", lw=0.3, alpha=0.18))
+    a3.add_collection3d(Poly3DCollection(box(38.75, ym - 0.03, xb, ym + 0.03, 1.0, 1.8), fc="#ffffff", ec="#888", lw=0.3, alpha=0.18))
     for qx in (34.05, 37.05):
         a3.add_collection3d(Poly3DCollection(box(qx, ym - .25, qx + .5, ym + .25, 0, 3.2), fc="#1b4aa0", ec="#012", lw=0.3))
     a3.add_collection3d(Poly3DCollection(box(34.05, ym - .25, 37.55, ym + .25, 2.7, 3.2), fc="#1b4aa0", ec="#012", lw=0.3))
-    a3.add_collection3d(Poly3DCollection(box(37.7, ym - .3, 38.6, ym + .3, 0, 3.6), fc="#e8d8c0", ec="#776", lw=0.3))
+    a3.add_collection3d(Poly3DCollection(box(34.55, ym - .03, 37.05, ym + .03, 0, 2.2), fc="#333333", ec="#111", lw=0.3, alpha=0.35))
+    a3.add_collection3d(Poly3DCollection(box(37.55, ym - .25, 38.75, ym + .25, 0, 3.2), fc="#a9523d", ec="#5a2417", lw=0.3))
     for t in tetos:
         a3.add_collection3d(Poly3DCollection(telhado_faces(t), fc=BRICK, ec="#5a2417", lw=0.7, alpha=0.97))
     # caixa d'agua existente (foto aerea)
@@ -209,7 +210,7 @@ corte("revit/corte_BB.png", "y", 4.0, "CORTE BB (longitudinal bloco sul, y = 4,0
 # ---------------- FACHADA NOVA: elevacao frontal (sul) ----------------
 AZ, BEGE = "#1b4aa0", "#e8d8c0"
 f, a = plt.subplots(figsize=(22, 6.5), dpi=100)
-x_ini, x_fim = -0.4, G["x_leste"]
+x_ini, x_fim = -0.4, 45.08
 a.plot([x_ini - 2, x_fim + 3], [0, 0], color="black", lw=2.5)
 t = tetos[1]
 d = min(t[2] - t[0], t[3] - t[1]) / 2
@@ -236,44 +237,60 @@ a.add_patch(Rectangle(((C["x0"] + C["x1"]) / 2 - C["pilar"] / 2, 0), C["pilar"],
 a.add_patch(Rectangle((C["x0"], C["h_base"]), 2.0, C["laje"], fc="#9a9a9a", ec="#555"))
 a.add_patch(Rectangle(((C["x0"] + C["x1"]) / 2 - C["diam"] / 2, C["h_base"] + C["laje"]), C["diam"], C["h_cx"], fc="#8cc4ec", ec="#145"))
 a.text((C["x0"] + C["x1"]) / 2, C["h_base"] + 1.6, "cx. d'agua existente (foto)", ha="center", fontsize=8, color="#145")
-# ---- muro frontal: base azul 0,90 + gradil branco ate 2,20 + pilares bege ----
-a.add_patch(Rectangle((x_ini, 0), x_fim - x_ini, 0.9, fc=AZ, ec="#012", lw=0.8, zorder=6))
-xx = x_ini
-while xx <= x_fim:
-    a.plot([xx, xx], [0.9, 2.2], color="#8a8a8a", lw=0.6, zorder=6)
-    xx += 0.12
-a.plot([x_ini, x_fim], [2.2, 2.2], color="#555", lw=2, zorder=6)
-a.plot([x_ini, x_fim], [0.95, 0.95], color="#555", lw=1.5, zorder=6)
-xx = x_ini
-while xx <= x_fim + 0.01:
-    if not (33.9 <= xx <= 38.8):       # sem pilar sob o portal / letreiro
-        a.add_patch(Rectangle((xx - .15, 0), .30, 2.4, fc=BEGE, ec="#776", lw=0.8, zorder=7))
-    xx += 4.5
-# ---- portal de entrada (azul) + portao ----
-a.add_patch(Rectangle((34.05, 0), .5, 3.2, fc=AZ, ec="#012", zorder=8))
-a.add_patch(Rectangle((37.05, 0), .5, 3.2, fc=AZ, ec="#012", zorder=8))
-a.add_patch(Rectangle((34.05, 2.7), 3.5, .5, fc=AZ, ec="#012", zorder=8))
-a.add_patch(Rectangle((34.55, 0), 2.5, 2.2, fc="#fafafa", ec="#333", lw=1.2, zorder=7))
-xx = 34.6
-while xx < 37.05:
-    a.plot([xx, xx], [0.1, 2.15], color="#444", lw=0.9, zorder=7); xx += 0.1
-a.plot([35.8, 35.8], [0, 2.2], color="#000", lw=1.6, zorder=8)
-a.text(35.8, 2.9, "ENTRADA", ha="center", va="center", fontsize=9, color="white", fontweight="bold", zorder=9)
-# pilar do letreiro com brasao
-a.add_patch(Rectangle((37.7, 0), 0.9, 3.6, fc=BEGE, ec="#776", lw=1, zorder=8))
-a.add_patch(plt.Circle((38.15, 3.05), 0.28, fc="white", ec="#06c", lw=1.2, zorder=9))
-a.text(38.15, 3.05, "brasao", ha="center", va="center", fontsize=5, color="#06c", zorder=10)
-a.text(38.15, 1.8, "E.M.E.I.F.\nPROF.a IZAURA\nDOMINGOS COSTA", ha="center", va="center", fontsize=5.5, zorder=10)
+# ---- muro frontal (modelos Prefeitura/Braves): base azul 1,00 + gradil de barras verticais ate 1,80 ----
+BASE, TOPO = 1.00, 1.80
+PX0, PX1 = 34.05, 37.55           # portal azul
+TJ0, TJ1 = 37.55, 38.75           # pilar de tijolo aparente com brasao
+for xa, xb in [(x_ini, PX0), (TJ1, x_fim)]:
+    a.add_patch(Rectangle((xa, 0), xb - xa, BASE, fc=AZ, ec="#012", lw=0.8, zorder=6))
+    xx = xa + 0.05
+    while xx < xb - 0.02:
+        a.plot([xx, xx], [BASE, TOPO], color="#7a7a7a", lw=0.7, zorder=6); xx += 0.10
+    a.plot([xa, xb], [TOPO, TOPO], color="#555555", lw=2.0, zorder=6)
+    a.plot([xa, xb], [BASE + 0.06, BASE + 0.06], color="#555555", lw=1.4, zorder=6)
+# portal azul + portao (2 folhas de gradil preto + painel central de vidro)
+a.add_patch(Rectangle((PX0, 0), .5, 3.2, fc=AZ, ec="#012", zorder=8))
+a.add_patch(Rectangle((PX1 - .5, 0), .5, 3.2, fc=AZ, ec="#012", zorder=8))
+a.add_patch(Rectangle((PX0, 2.7), PX1 - PX0, .5, fc=AZ, ec="#012", zorder=8))
+a.add_patch(Rectangle((PX0 + .5, 0), 2.5, 2.7, fc="white", ec="none", zorder=5))
+for lx0 in (PX0 + .5, PX1 - .5 - 1.0):
+    a.add_patch(Rectangle((lx0, 0), 1.0, 2.2, fc="white", ec="#111", lw=1.6, zorder=7))
+    xx = lx0 + .08
+    while xx < lx0 + 1.0 - .04:
+        a.plot([xx, xx], [0.05, 2.15], color="#222", lw=1.0, zorder=7); xx += 0.08
+a.add_patch(Rectangle((PX0 + 1.5, 0), 0.5, 2.2, fc="#bfe3d3", ec="#445", lw=1, zorder=7))
+# pilar de tijolo aparente com brasao e nome da escola
+a.add_patch(Rectangle((TJ0, 0), TJ1 - TJ0, 3.2, fc="#a9523d", ec="#5a2417", lw=1, zorder=8))
+zz = 0.075
+while zz < 3.2:
+    a.plot([TJ0, TJ1], [zz, zz], color="#d8c4b8", lw=0.35, zorder=8)
+    off = 0.11 if int(zz / 0.075) % 2 else 0.0
+    xx = TJ0 + 0.22 + off
+    while xx < TJ1:
+        a.plot([xx, xx], [zz - 0.075, zz], color="#d8c4b8", lw=0.35, zorder=8); xx += 0.22
+    zz += 0.075
+a.add_patch(Rectangle((TJ0 - 0.04, 3.2), TJ1 - TJ0 + 0.08, 0.08, fc="#9a9a9a", ec="#555", zorder=9))
+_cx = (TJ0 + TJ1) / 2
+_im = a.imshow(BRASAO, extent=(_cx - 0.25, _cx + 0.25, 2.55, 3.05), zorder=10, aspect="auto")
+_im.set_clip_path(plt.Circle((_cx, 2.80), 0.25, transform=a.transData))
+a.text(_cx, 2.15, "E.M.E.I.F.\nPROF.a IZAURA\nDOMINGOS COSTA", ha="center", va="center", fontsize=6.5, color="white", zorder=10)
+a.add_patch(Rectangle((_cx - 0.07, 1.55), 0.14, 0.14, fc="black", zorder=10))
 # cotas
 a.annotate("", (x_ini, -0.45), (x_fim, -0.45), arrowprops=dict(arrowstyle="<->"))
 a.text((x_ini + x_fim) / 2, -0.4, f"{x_fim - x_ini:.2f} (modelo; impresso 45,48)", ha="center", va="bottom", fontsize=9)
-for z0, z1, tx in [(0, 0.9, "0,90 base azul"), (0.9, 2.2, "1,30 gradil")]:
+for z0, z1, tx in [(0, 1.0, "1,00 base azul"), (1.0, 1.8, "0,80 gradil")]:
     a.annotate("", (x_ini - 1.0, z0), (x_ini - 1.0, z1), arrowprops=dict(arrowstyle="<->"))
     a.text(x_ini - 1.2, (z0 + z1) / 2, tx, fontsize=7, ha="right", va="center")
 a.annotate("", (x_fim + 0.75, 0), (x_fim + 0.75, 3.2), arrowprops=dict(arrowstyle="<->"))
 a.text(x_fim + 0.55, 1.6, "3,20 pe-direito / portal", fontsize=7, va="center", ha="center", rotation=90)
-a.text(17, -1.35, "FACHADA NOVA (proposta) no estilo dos modelos enviados: base azul, gradil branco, pilares bege, portal azul e pilar com letreiro/brasao. "
+a.text(17, -1.35, "FACHADA NOVA (proposta) conforme os modelos enviados: base azul, gradil, portal azul com portao e pilar de tijolo aparente com brasao. "
        "Medidas do muro, portal e portao a confirmar.", ha="center", fontsize=9)
 a.set_aspect("equal"); a.set_xlim(x_ini - 7, x_fim + 6); a.set_ylim(-1.9, 6.4); a.axis("off")
+import numpy as _np
+from matplotlib.colors import LinearSegmentedColormap as _LSC
+a.imshow(_np.linspace(0, 1, 256).reshape(-1, 1), extent=(x_ini - 7, x_fim + 6, -1.9, 6.4), origin="lower", aspect="auto",
+         cmap=_LSC.from_list("ceu", ["#ffffff", "#cfe0ea"]), zorder=-10)
+a.add_patch(Rectangle((x_ini - 7, -1.9), x_fim - x_ini + 13, 8.3, fill=False, ec="black", lw=1.2, zorder=20))
+a.set_xlim(x_ini - 7, x_fim + 6); a.set_ylim(-1.9, 6.4)
 f.savefig("revit/elevacao_frontal.png", bbox_inches="tight")
 print("vistas ok")

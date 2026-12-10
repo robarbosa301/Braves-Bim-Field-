@@ -68,7 +68,7 @@ cr_x0, cr_y0 = 25.17, 27.70
 rooms.append(("FOSSA (foto aerea)", cr_x0, cr_y0, cr_x0 + 3.66, cr_y0 + 3.60, "foto"))
 
 # Limite do terreno (aproximado)
-lote = [(-0.4, -2.88), (-10.3, 26.0), (adm_x1 + 4.0, 23.0), (adm_x1 + 4.0, -2.88),
+lote = [(-0.4, -2.88), (-10.3, 26.0), (45.08, 23.0), (45.08, -2.88),
         (-0.4, -2.88)]
 patio = (0.0, sul_y1, x_fim_sul, nor_y0)
 x_leste = adm_x1 + 1.5
@@ -239,15 +239,15 @@ q_telh = [["TRECHO", "PROJECAO (m2)"], ["Bloco sul (beiral sul 2,88)", f"{roof_s
 q_esq = [["COD", "DESCRICAO", "LxA (m)", "PEIT.", "QTD"]]
 for k, (dsc, l, a_, p) in ESQ.items():
     q_esq.append([k, dsc, f"{l}x{a_}", str(p), str(esq_qtd.get(k, "?")) if k in esq_qtd else "A LEVANTAR"])
-_L = 45.48
+_L = 45.48 - 3.50 - 1.20     # comprimento de muro corrente (sem portal e sem pilar de tijolo)
 q_fach = [["FACHADA NOVA - FRONTAL SUL (proposta)", "VALOR"],
-          ["Comprimento do muro (m)", f"{_L:.2f}"],
-          ["Base azul h=0,90 (m2)", f"{_L * 0.90:.1f}"],
-          ["Gradil branco h=1,30 (m2)", f"{_L * 1.30:.1f}"],
-          ["Pilares 0,30x0,30 a cada ~4,5 m (un)", "10"],
-          ["Portal de entrada 3,50 x 3,20 (un)", "1"],
-          ["Pilar do letreiro/brasao (un)", "1"],
-          ["Portao de pedestre + veiculos", "A DEFINIR"],
+          ["Muro corrente, comprimento (m)", f"{_L:.2f}"],
+          ["Base azul h=1,00 (m2)", f"{_L * 1.00:.1f}"],
+          ["Gradil h=0,80 (m2)", f"{_L * 0.80:.1f}"],
+          ["Portal azul 3,50 x 3,20 (un)", "1"],
+          ["Portao 2 folhas + vidro 2,50x2,20 (m2)", "5,5"],
+          ["Pilar de tijolo c/ brasao 1,20x3,20 (un)", "1"],
+          ["Cobertura da entrada ~3,6x3,0 (un)", "1"],
           ["Parede da edificacao, area bruta (m2)", f"{45.48 * 3.57:.1f}"],
           ["Descontar esquadrias (m2)", "A LEVANTAR"]]
 q_inst = [["INSTALACOES", "SITUACAO"],
@@ -601,14 +601,21 @@ doc = ezdxf.readfile("revit/planta_baixa_escola.dxf")
 msp = doc.modelspace()
 if "MURO_FACHADA" not in doc.layers:
     doc.layers.add("MURO_FACHADA", color=5)
-_xa, _xb, _ym = -0.4, x_leste, -2.88
+_xa, _xb, _ym = -0.4, 45.08, -2.88
 msp.add_lwpolyline([(_xa, _ym), (_xb, _ym)], dxfattribs={"layer": "MURO_FACHADA", "const_width": 0.2})
 msp.add_lwpolyline([(34.05, _ym - 0.4), (37.55, _ym - 0.4), (37.55, _ym + 0.4), (34.05, _ym + 0.4)], close=True,
                    dxfattribs={"layer": "MURO_FACHADA"})
+msp.add_lwpolyline([(37.55, _ym - 0.4), (38.75, _ym - 0.4), (38.75, _ym + 0.4), (37.55, _ym + 0.4)], close=True,
+                   dxfattribs={"layer": "MURO_FACHADA"})
+msp.add_lwpolyline([(34.05, _ym + 0.4), (37.55, _ym + 0.4), (37.55, _ym + 3.4), (34.05, _ym + 3.4)], close=True,
+                   dxfattribs={"layer": "MURO_FACHADA", "linetype": "CONTINUOUS"})
 msp.add_text("FACHADA NOVA: muro/gradil + portal", height=0.25, dxfattribs={"layer": "MURO_FACHADA"}).set_placement((_xa, _ym - 1.0))
 doc.saveas("revit/planta_baixa_escola.dxf")
 ax.plot([_xa, _xb], [_ym, _ym], color="#1b4aa0", lw=4, zorder=4)
 ax.add_patch(Rectangle((34.05, _ym - 0.4), 3.5, 0.8, fc="#1b4aa0", ec="black", zorder=5))
+ax.add_patch(Rectangle((37.55, _ym - 0.4), 1.2, 0.8, fc="#a9523d", ec="black", zorder=5))
+ax.add_patch(Rectangle((34.05, _ym + 0.4), 3.5, 3.0, fill=False, ec="#c0603f", ls="--", lw=1.0, zorder=5))
+ax.text(35.8, _ym + 3.65, "cobertura da entrada", fontsize=5.5, ha="center", color="#c0603f")
 ax.text(35.8, _ym - 1.1, "portal de entrada", fontsize=6, ha="center", color="#1b4aa0")
 ax.text(5, _ym - 0.9, "MURO/GRADIL FRONTAL (fachada nova)", fontsize=6.5, color="#1b4aa0")
 ax.figure.savefig("revit/planta_baixa_escola.png", bbox_inches="tight")
