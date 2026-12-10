@@ -40,7 +40,7 @@
       {
         "nome": "Rogerio Otavio dos Santos Barbosa",
         "papel": "Engenheiro civil (testemunha)",
-        "documento": "CPF ___.___.___-__ · CREA 180228/D"
+        "documento": "CPF ___.___.___-__ · CREA 939008PA"
       }
     ]
   },
@@ -86,7 +86,7 @@
       {
         "nome": "Rogerio Otavio dos Santos Barbosa",
         "papel": "Engenheiro civil (testemunha)",
-        "documento": "CPF ___.___.___-__ · CREA 180228/D"
+        "documento": "CPF ___.___.___-__ · CREA 939008PA"
       }
     ],
     "composicao": [
@@ -138,7 +138,7 @@
       {
         "nome": "Rogerio Otavio dos Santos Barbosa",
         "papel": "Engenheiro civil (testemunha)",
-        "documento": "CPF ___.___.___-__ · CREA 180228/D"
+        "documento": "CPF ___.___.___-__ · CREA 939008PA"
       }
     ]
   },
@@ -184,7 +184,7 @@
       {
         "nome": "Rogerio Otavio dos Santos Barbosa",
         "papel": "Engenheiro civil (testemunha)",
-        "documento": "CPF ___.___.___-__ · CREA 180228/D"
+        "documento": "CPF ___.___.___-__ · CREA 939008PA"
       }
     ]
   },
@@ -192,7 +192,7 @@
     "numero": "0005",
     "titulo": "Contratação de projetos e gestão",
     "valor": 2200,
-    "declaracao": "Eu, **Rogerio Otavio dos Santos Barbosa**, engenheiro civil, CREA 180228/D, inscrito no CPF ___.___.___-__, pela **Braves Engenharia**, declaro que recebi de **Valdeilton Moreira do Nascimento**, inscrito no CPF ___.___.___-__,",
+    "declaracao": "Eu, **Rogerio Otavio dos Santos Barbosa**, engenheiro civil, CREA 939008PA, inscrito no CPF ___.___.___-__, pela **Braves Engenharia**, declaro que recebi de **Valdeilton Moreira do Nascimento**, inscrito no CPF ___.___.___-__,",
     "referente": "entrada da contratação do pacote Opção 3 – Levantamento + Projetos + Gestão da Obra, conforme proposta orçamentária de 27/08/2026, já com desconto de R$ 300,00",
     "servicos": [
       "✓ Levantamento métrico e cadastral da edificação existente",
@@ -229,7 +229,7 @@
       {
         "nome": "Rogerio Otavio dos Santos Barbosa",
         "papel": "Engenheiro civil · Braves Engenharia (recebedor)",
-        "documento": "CPF ___.___.___-__ · CREA 180228/D"
+        "documento": "CPF ___.___.___-__ · CREA 939008PA"
       },
       {
         "nome": "Valdeilton Moreira do Nascimento",
@@ -242,7 +242,7 @@
     "numero": "0006",
     "titulo": "Gerenciamento de obra · mensalidade",
     "valor": 700,
-    "declaracao": "Eu, **Rogerio Otavio dos Santos Barbosa**, engenheiro civil, CREA 180228/D, inscrito no CPF ___.___.___-__, pela **Braves Engenharia**, declaro que recebi de **Valdeilton Moreira do Nascimento**, inscrito no CPF ___.___.___-__,",
+    "declaracao": "Eu, **Rogerio Otavio dos Santos Barbosa**, engenheiro civil, CREA 939008PA, inscrito no CPF ___.___.___-__, pela **Braves Engenharia**, declaro que recebi de **Valdeilton Moreira do Nascimento**, inscrito no CPF ___.___.___-__,",
     "referente": "mensalidade de gerenciamento e acompanhamento técnico da obra do mês de outubro de 2026, conforme pacote Opção 3 contratado (R$ 700,00/mês durante toda a obra)",
     "servicos": [
       "✓ Gestão e acompanhamento técnico da execução da obra",
@@ -262,12 +262,249 @@
       {
         "nome": "Rogerio Otavio dos Santos Barbosa",
         "papel": "Engenheiro civil · Braves Engenharia (recebedor)",
-        "documento": "CPF ___.___.___-__ · CREA 180228/D"
+        "documento": "CPF ___.___.___-__ · CREA 939008PA"
       },
       {
         "nome": "Valdeilton Moreira do Nascimento",
         "papel": "Proprietário da obra (pagador)",
         "documento": "CPF ___.___.___-__"
+      }
+    ]
+  },
+  {
+    "numero": "0007",
+    "titulo": "Pagamento de mão de obra",
+    "valor": 4540,
+    "declaracao": "Eu, **Marcos Antonio da Silva**, empreiteiro, inscrito no CPF ___.___.___-__, declaro que recebi de **Valdeilton Moreira do Nascimento**, proprietário da obra, inscrito no CPF ___.___.___-__,",
+    "referente": "mão de obra de duas semanas de trabalho, de 23/11/2026 a 04/12/2026 (9 dias trabalhados), no valor de R$ 5.340,00, descontado o adiantamento de R$ 800,00 já recebido",
+    "periodo": [
+      "1ª semana: 23/11 a 27/11/2026",
+      "2ª semana: 01/12 a 04/12/2026 (30/11 sem expediente)"
+    ],
+    "composicao": [
+      [
+        "Mão de obra do período (9 dias)",
+        5340
+      ],
+      [
+        "Adiantamento já recebido",
+        -800
+      ]
+    ],
+    "detalhes": [
+      [
+        "Forma de pagamento",
+        "PIX em 05/12/2026 às 12:22 · Sicredi → Nu Pagamentos"
+      ],
+      [
+        "PIX enviado por",
+        "Moreira Auto Peças Ltda (CNPJ 15.323.272/0001-08), a pedido do proprietário"
+      ],
+      [
+        "ID da transação",
+        "E3299575520261205152105kQ1mB7qo1"
+      ]
+    ],
+    "obra": "Residência Pixuta · Av. Magalhães Barata, S/N, Perpétuo Socorro, São Miguel do Guamá/PA, CEP 68660-000",
+    "cidade": "São Miguel do Guamá/PA",
+    "dataQuitacao": "5 de dezembro de 2026",
+    "dataEntrega": "10/12/2026",
+    "assinaturas": [
+      {
+        "nome": "Marcos Antonio da Silva",
+        "papel": "Empreiteiro (recebedor)",
+        "documento": "CPF ___.___.___-__"
+      },
+      {
+        "nome": "Valdeilton Moreira do Nascimento",
+        "papel": "Proprietário da obra (pagador)",
+        "documento": "CPF ___.___.___-__"
+      },
+      {
+        "nome": "Rogerio Otavio dos Santos Barbosa",
+        "papel": "Engenheiro civil (testemunha)",
+        "documento": "CPF ___.___.___-__ · CREA 939008PA"
+      }
+    ]
+  },
+  {
+    "numero": "0008",
+    "titulo": "Taxa de ART · CREA-PA",
+    "valor": 731,
+    "declaracao": "Eu, **Rogerio Otavio dos Santos Barbosa**, engenheiro civil, CREA 939008PA, inscrito no CPF ___.___.___-__, pela **Braves Engenharia**, declaro que recebi de **Valdeilton Moreira do Nascimento**, proprietário da obra, inscrito no CPF ___.___.___-__,",
+    "referente": "taxa da Anotação de Responsabilidade Técnica – ART nº PA20261638973 (CREA-PA), de projeto e execução da Residência Pixuta (residência e unidades comerciais), com 594,41 m² e projetos elaborados em BIM",
+    "detalhes": [
+      [
+        "ART",
+        "PA20261638973 · ART de obra/serviço inicial · finalidade mista · contrato celebrado em 27/09/2026"
+      ],
+      [
+        "Forma de pagamento",
+        "PIX em 27/11/2026 às 14:02 · Sicredi → Sicoob"
+      ],
+      [
+        "PIX enviado por",
+        "Moreira Auto Peças Ltda (CNPJ 15.323.272/0001-08), a pedido do proprietário"
+      ],
+      [
+        "ID da transação",
+        "E3299575520261127170137sFcp4ysxc"
+      ]
+    ],
+    "obra": "Residência Pixuta · Av. Magalhães Barata, S/N, Perpétuo Socorro, São Miguel do Guamá/PA, CEP 68660-000",
+    "cidade": "São Miguel do Guamá/PA",
+    "dataQuitacao": "27 de novembro de 2026",
+    "dataEntrega": "10/12/2026",
+    "assinaturas": [
+      {
+        "nome": "Rogerio Otavio dos Santos Barbosa",
+        "papel": "Engenheiro civil · Braves Engenharia (recebedor)",
+        "documento": "CPF ___.___.___-__ · CREA 939008PA"
+      },
+      {
+        "nome": "Valdeilton Moreira do Nascimento",
+        "papel": "Proprietário da obra (pagador)",
+        "documento": "CPF ___.___.___-__"
+      }
+    ],
+    "servicos": [
+      "✓ Projeto arquitetônico – edificação de alvenaria",
+      "✓ Projeto estrutural – estrutura de concreto armado",
+      "✓ Projetos hidrossanitários – água, esgoto e águas pluviais",
+      "✓ Projetos elétricos – instalações e tubulação em baixa tensão",
+      "✓ Execução de obra – edificação, estrutura e instalações (594,41 m²)"
+    ]
+  },
+  {
+    "numero": "0009",
+    "titulo": "Gerenciamento de obra · mensalidade",
+    "valor": 700,
+    "declaracao": "Eu, **Rogerio Otavio dos Santos Barbosa**, engenheiro civil, CREA 939008PA, inscrito no CPF ___.___.___-__, pela **Braves Engenharia**, declaro que recebi de **Valdeilton Moreira do Nascimento**, proprietário da obra, inscrito no CPF ___.___.___-__,",
+    "referente": "mensalidade de gerenciamento e acompanhamento técnico da obra do mês de novembro de 2026, conforme pacote Opção 3 contratado (R$ 700,00/mês durante toda a obra)",
+    "servicos": [
+      "✓ Gestão e acompanhamento técnico da execução da obra",
+      "✓ Relatórios periódicos de andamento"
+    ],
+    "detalhes": [
+      [
+        "Forma de pagamento",
+        "PIX em 28/11/2026 às 09:42 · Sicredi → Sicoob"
+      ],
+      [
+        "PIX enviado por",
+        "Moreira Auto Peças Ltda (CNPJ 15.323.272/0001-08), a pedido do proprietário"
+      ],
+      [
+        "ID da transação",
+        "E3299575520261128124202GIO96HQ2B"
+      ]
+    ],
+    "obra": "Residência Pixuta · Av. Magalhães Barata, S/N, Perpétuo Socorro, São Miguel do Guamá/PA, CEP 68660-000",
+    "cidade": "São Miguel do Guamá/PA",
+    "dataQuitacao": "28 de novembro de 2026",
+    "dataEntrega": "10/12/2026",
+    "assinaturas": [
+      {
+        "nome": "Rogerio Otavio dos Santos Barbosa",
+        "papel": "Engenheiro civil · Braves Engenharia (recebedor)",
+        "documento": "CPF ___.___.___-__ · CREA 939008PA"
+      },
+      {
+        "nome": "Valdeilton Moreira do Nascimento",
+        "papel": "Proprietário da obra (pagador)",
+        "documento": "CPF ___.___.___-__"
+      }
+    ]
+  },
+  {
+    "numero": "0010",
+    "titulo": "Adiantamento de mão de obra",
+    "valor": 800,
+    "declaracao": "Eu, **Marcos Antonio da Silva**, empreiteiro, inscrito no CPF ___.___.___-__, declaro que recebi de **Valdeilton Moreira do Nascimento**, proprietário da obra, inscrito no CPF ___.___.___-__,",
+    "referente": "adiantamento da mão de obra do período de 23/11/2026 a 04/12/2026 (total do período R$ 5.340,00), valor descontado no pagamento do saldo de R$ 4.540,00 em 05/12/2026 (recibo nº 0007)",
+    "periodo": [
+      "1ª semana: 23/11 a 27/11/2026",
+      "2ª semana: 01/12 a 04/12/2026"
+    ],
+    "detalhes": [
+      [
+        "Forma de pagamento",
+        "PIX em 28/11/2026 às 09:40 · Sicredi → Nu Pagamentos"
+      ],
+      [
+        "PIX enviado por",
+        "Moreira Auto Peças Ltda (CNPJ 15.323.272/0001-08), a pedido do proprietário"
+      ],
+      [
+        "ID da transação",
+        "E3299575520261128124028qgGyklt5A"
+      ]
+    ],
+    "obra": "Residência Pixuta · Av. Magalhães Barata, S/N, Perpétuo Socorro, São Miguel do Guamá/PA, CEP 68660-000",
+    "cidade": "São Miguel do Guamá/PA",
+    "dataQuitacao": "28 de novembro de 2026",
+    "dataEntrega": "10/12/2026",
+    "assinaturas": [
+      {
+        "nome": "Marcos Antonio da Silva",
+        "papel": "Empreiteiro (recebedor)",
+        "documento": "CPF ___.___.___-__"
+      },
+      {
+        "nome": "Valdeilton Moreira do Nascimento",
+        "papel": "Proprietário da obra (pagador)",
+        "documento": "CPF ___.___.___-__"
+      },
+      {
+        "nome": "Rogerio Otavio dos Santos Barbosa",
+        "papel": "Engenheiro civil (testemunha)",
+        "documento": "CPF ___.___.___-__ · CREA 939008PA"
+      }
+    ]
+  },
+  {
+    "numero": "0011",
+    "titulo": "Pagamento de mão de obra",
+    "valor": 5115,
+    "declaracao": "Eu, **Marcos Antonio da Silva**, empreiteiro, inscrito no CPF ___.___.___-__, declaro que recebi de **Valdeilton Moreira do Nascimento**, proprietário da obra, inscrito no CPF ___.___.___-__,",
+    "referente": "mão de obra de duas semanas de trabalho, de 09/11/2026 a 20/11/2026 (10 dias trabalhados)",
+    "periodo": [
+      "1ª semana: 09/11 a 13/11/2026",
+      "2ª semana: 16/11 a 20/11/2026"
+    ],
+    "detalhes": [
+      [
+        "Forma de pagamento",
+        "PIX em 21/11/2026 às 09:52 · Banco do Brasil → Nu Pagamentos"
+      ],
+      [
+        "PIX enviado por",
+        "Valdeilton Moreira do Nascimento (proprietário)"
+      ],
+      [
+        "ID da transação",
+        "E0000000020261121125218061201626"
+      ]
+    ],
+    "obra": "Residência Pixuta · Av. Magalhães Barata, S/N, Perpétuo Socorro, São Miguel do Guamá/PA, CEP 68660-000",
+    "cidade": "São Miguel do Guamá/PA",
+    "dataQuitacao": "21 de novembro de 2026",
+    "dataEntrega": "10/12/2026",
+    "assinaturas": [
+      {
+        "nome": "Marcos Antonio da Silva",
+        "papel": "Empreiteiro (recebedor)",
+        "documento": "CPF ___.___.___-__"
+      },
+      {
+        "nome": "Valdeilton Moreira do Nascimento",
+        "papel": "Proprietário da obra (pagador)",
+        "documento": "CPF ___.___.___-__"
+      },
+      {
+        "nome": "Rogerio Otavio dos Santos Barbosa",
+        "papel": "Engenheiro civil (testemunha)",
+        "documento": "CPF ___.___.___-__ · CREA 939008PA"
       }
     ]
   }

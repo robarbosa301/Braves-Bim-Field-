@@ -56,9 +56,14 @@ Também dá para usar como módulo: `const { recibo, extenso, gerarPDF } = requi
 | 0004 | Mão de obra (2 semanas) | R$ 5.865,00 | 07/11/2026 |
 | 0005 | Contratação de projetos (Opção 3) | R$ 2.200,00 | 01/10/2026 |
 | 0006 | Gerenciamento de outubro | R$ 700,00 | 24/10/2026 |
+| 0007 | Mão de obra 23/11 a 04/12 (saldo, descontado o adiantamento) | R$ 4.540,00 | 05/12/2026 |
+| 0008 | Taxa da ART nº PA20261638973 | R$ 731,00 | 27/11/2026 |
+| 0009 | Gerenciamento de novembro | R$ 700,00 | 28/11/2026 |
+| 0010 | Adiantamento da mão de obra 23/11 a 04/12 | R$ 800,00 | 28/11/2026 |
+| 0011 | Mão de obra 09/11 a 20/11 | R$ 5.115,00 | 21/11/2026 |
 
-Pessoas: Marcos Antonio da Silva (empreiteiro), Valdeilton Moreira do Nascimento (proprietário) e Rogerio Otavio dos Santos Barbosa (engenheiro civil, CREA 180228/D).
+Pessoas: Marcos Antonio da Silva (empreiteiro), Valdeilton Moreira do Nascimento (proprietário) e Rogerio Otavio dos Santos Barbosa (engenheiro civil, CREA 939008PA).
 
 **CPFs e chaves PIX não ficam no repositório, porque ele é público.** Nos recibos aparecem como `CPF ___.___.___-__`. O app deve pedir esses dados ao usuário e substituir no texto e nas assinaturas antes de gerar o PDF.
 
-Próximos recibos desta obra seguem a numeração a partir de 0007. O gerenciamento é R$ 700,00 por mês durante toda a obra.
+Mão de obra com recibo contínuo de 21/09 a 04/12/2026. Próximos recibos desta obra seguem a numeração a partir de 0012. O gerenciamento é R$ 700,00 por mês durante toda a obra.
