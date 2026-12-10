@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Projeto 3321 | Memorial de alterações | Braves Engenharia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--gold:#B8975A;--goldl:#DEC28D;--ink:#080808;--sub:#555;--line:#DDD;--card:#F6F4EF;
+--fd:"Barlow Condensed","Arial Narrow",sans-serif;--fb:"Barlow","Segoe UI",sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace}
+@page{size:A4;margin:16mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--fb);color:var(--ink);font-size:11.5pt;line-height:1.45;max-width:800px;margin-inline:auto;padding:24px}
+header{display:flex;gap:16px;align-items:center;border-bottom:3px solid var(--goldl);padding-bottom:14px}
+header img{width:64px;height:64px;border-radius:12px}
+.k{font-family:var(--fm);font-size:9pt;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+h1,h2{font-family:var(--fd);text-transform:uppercase;font-weight:700;margin:0;line-height:1.05}
+h1{font-size:30pt} h2{font-size:17pt;margin:26px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+h2 span{color:var(--gold);font-family:var(--fm);font-size:10pt;margin-right:8px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.meta div{background:var(--card);border-radius:10px;padding:8px 10px}
+.meta b{display:block;font-size:11pt}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:10.5pt}
+th{font-family:var(--fm);font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--sub);border-bottom:2px solid var(--goldl);padding:6px}
+td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-family:var(--fm);color:var(--gold);width:34px}
+.tag{font-family:var(--fm);font-size:8pt;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.warn{background:var(--card);border-left:4px solid var(--goldl);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+ul{margin:6px 0;padding-left:20px} li{margin:3px 0}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Braves">
+  <div><div class="k">Braves Engenharia · Memorial de alterações</div>
+  <h1>Projeto 3321 · Residência unifamiliar</h1></div>
+</header>
+
+<div class="meta">
+  <div><span class="k">Cliente</span><b>Marivaldo Valentim</b></div>
+  <div><span class="k">Local</span><b>PA-253, s/n · Irituia/PA</b></div>
+  <div><span class="k">Base</span><b>ARQ R02 · 27/08/2024</b></div>
+  <div><span class="k">Situação</span><b>Rascunho para validação</b></div>
+</div>
+
+<p>Este memorial descreve como o projeto fica com as alterações marcadas à mão na prancha 02/03 e explicadas pelo responsável. Os ambientes e relações abaixo vêm dessas anotações. <b>Nenhuma medida nova foi definida ainda.</b></p>
+
+<h2><span>01</span>Térreo</h2>
+<table>
+<tr><th></th><th>Alteração</th><th>Detalhe</th></tr>
+<tr><td class="n">T1</td><td><b>Cozinha ampliada</b></td><td>Cresce em relação à prancha base e continua ligada à sala de jantar e à sala de estar.</td></tr>
+<tr><td class="n">T2</td><td><b>Despensa nova</b></td><td>Ambiente criado junto à cozinha.</td></tr>
+<tr><td class="n">T3</td><td><b>Garagem ampliada</b></td><td>Aumenta em relação à prancha base (2 vagas hoje). Ampliação exata a definir.</td></tr>
+<tr><td class="n">T4</td><td><b>Área gourmet nos fundos</b></td><td>Sai de junto da casa e vai para os fundos do lote, aproveitando uma <b>laje já executada</b> no local.</td></tr>
+<tr><td class="n">T5</td><td><b>Escada para subsolo</b></td><td>Escada na ponta da área gourmet, descendo para um subsolo com <b>possibilidade de academia</b>.</td></tr>
+</table>
+
+<h2><span>02</span>Área gourmet · layout previsto</h2>
+<ul>
+<li>Churrasqueira no <b>canto esquerdo</b>.</li>
+<li>Área de jogos e área de televisão.</li>
+<li>Banheiro.</li>
+<li>Depósito.</li>
+<li>Escada de acesso ao subsolo (academia).</li>
+</ul>
+<p class="k">Falta modelar a disposição interna: a posição de cada ambiente ainda não foi definida.</p>
+
+<h2><span>03</span>Pavimento superior</h2>
+<table>
+<tr><th></th><th>Alteração</th><th>Detalhe</th></tr>
+<tr><td class="n">S1</td><td><b>Quarto vai para os fundos</b></td><td>Fica nos fundos da casa e é ampliado.</td></tr>
+<tr><td class="n">S2</td><td><b>Sacada nos fundos</b></td><td>Nova sacada ao longo do quarto dos fundos.</td></tr>
+<tr><td class="n">S3</td><td><b>Sequência do quarto</b></td><td>Quarto no fundo, depois closet, depois banheiro.</td></tr>
+<tr><td class="n">S4</td><td><b>Sala vai para a frente</b></td><td>A sala que ficava nos fundos passa para a frente. Fechamento previsto em vidro.</td></tr>
+<tr><td class="n">S5</td><td><b>Escritório de passagem</b></td><td>Escritório que dá acesso ao outro banheiro.</td></tr>
+<tr><td class="n">S6</td><td><b>Banheiro de uso comum</b></td><td>Novo banheiro social, próximo da sala.</td></tr>
+</table>
+
+<h2><span>04</span>Pontos a definir antes de redesenhar</h2>
+<div class="warn"><b>Conferir a prancha base.</b> A ARQ R02 já mostra despensa de 3,60 m². As marcações foram feitas sobre outra versão da planta (prancha 02/03), que parece não tê-la. É preciso confirmar qual é a base oficial.</div>
+<ul>
+<li><b>Recuo de fundos (5,5 m).</b> A área gourmet na laje existente pode invadir esse recuo.</li>
+<li><b>Subsolo.</b> Falta definir profundidade, ventilação, impermeabilização e se a área entra no cálculo do índice de aproveitamento.</li>
+<li><b>Garagem ampliada e recuo lateral (1,5 m).</b> Verificar o limite da ampliação.</li>
+<li><b>Quadro de áreas.</b> Refazer: construída, projeção, permeabilidade e taxa de ocupação (hoje 24%, limite 50%).</li>
+<li><b>Número de dormitórios.</b> Hoje são 4. Conferir se a reorganização mantém.</li>
+<li><b>Medidas e esquadrias.</b> Atualizar tabelas de portas e janelas.</li>
+<li><b>Responsável técnico e carimbo.</b> A base é da 123 Projetei. Definir quem assina a nova revisão.</li>
+</ul>
+
+<footer class="k">Braves Engenharia · Projeto 3321 · Rascunho gerado a partir de anotações manuais; não substitui prancha técnica.</footer>
+</body>
+</html>
