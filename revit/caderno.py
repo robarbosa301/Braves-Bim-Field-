@@ -93,13 +93,10 @@ def capa():
     esc = ("ESCOPO: piso, pintura, esquadrias, fachada nova, telhado, eletrica, hidraulica\n"
            "e deslocamento da base da caixa d'agua")
     bd.text(0.5, 0.135, esc, ha="center", va="center", fontsize=24)
-    # rodape: Braves
+    # rodape: sem marca da empresa (so Prefeitura)
     bd.plot([0.03, 0.97], [0.11, 0.11], "k", lw=1.5)
-    logo = Image.open("revit/carimbo_braves_modelo.png").crop((0, 0, 335, 95))
-    imagem(fig, logo, [0.03, 0.02, 0.17, 0.085], "W")
-    bd.text(0.215, 0.083, "BRAVES CONSTRUÇÕES EFICIENTES", fontsize=22, fontweight="bold", va="center")
-    bd.text(0.215, 0.058, "@braves_eng  |  braves.engenharia@gmail.com", fontsize=17, va="center")
-    bd.text(0.215, 0.036, "Trav. Cantidio Nunes, 555, Sao Manoel - Sao Miguel do Guama, Para, Brasil", fontsize=17, va="center")
+    bd.text(0.03, 0.083, "PREFEITURA MUNICIPAL DE SÃO MIGUEL DO GUAMÁ", fontsize=22, fontweight="bold", va="center")
+    bd.text(0.03, 0.052, "SECRETARIA MUNICIPAL DE EDUCAÇÃO", fontsize=18, va="center")
     bd.text(0.97, 0.083, "DATA: " + DATA, fontsize=20, ha="right", va="center")
     bd.text(0.97, 0.052, "STATUS: Para an\u00e1lise", fontsize=20, ha="right", va="center")
     bd.text(0.97, 0.025, "4 pranchas A0", fontsize=17, ha="right", va="center")
@@ -155,7 +152,7 @@ def sumario():
     # legenda de cores
     bd.text(0.03, 0.045, "Legenda:  verde / azul = leitura da planta  |  laranja e '?' = a confirmar em campo  |  amarelo / 'A LEVANTAR' = depende de visita tecnica",
             fontsize=16, va="center")
-    bd.text(0.97, 0.045, "Braves Construções Eficientes  -  " + DATA, fontsize=16, va="center", ha="right")
+    bd.text(0.97, 0.045, "Prefeitura Municipal de São Miguel do Guamá  -  " + DATA, fontsize=16, va="center", ha="right")
     buf = io.BytesIO(); fig.savefig(buf, format="pdf"); plt.close(fig)
     return PdfReader(io.BytesIO(buf.getvalue()))
 
@@ -171,7 +168,7 @@ def main():
     for num, pdf, png, tit, cont, esc in PRANCHAS:
         w.add_page(PdfReader(pdf).pages[0])
         w.add_outline_item(f"Prancha {num} - {tit}", len(w.pages) - 1)
-    w.add_metadata({"/Title": "Caderno de Pranchas - " + OBRA, "/Author": "Braves Construções Eficientes",
+    w.add_metadata({"/Title": "Caderno de Pranchas - " + OBRA, "/Author": "Prefeitura Municipal de São Miguel do Guamá",
                     "/Subject": "Projeto de reforma - Prefeitura Municipal de São Miguel do Guaámá"})
     with open("revit/caderno_de_pranchas.pdf", "wb") as f:
         w.write(f)
