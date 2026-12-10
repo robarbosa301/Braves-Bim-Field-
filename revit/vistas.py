@@ -246,7 +246,8 @@ a.plot([x_ini, x_fim], [2.2, 2.2], color="#555", lw=2, zorder=6)
 a.plot([x_ini, x_fim], [0.95, 0.95], color="#555", lw=1.5, zorder=6)
 xx = x_ini
 while xx <= x_fim + 0.01:
-    a.add_patch(Rectangle((xx - .15, 0), .30, 2.4, fc=BEGE, ec="#776", lw=0.8, zorder=7))
+    if not (33.9 <= xx <= 38.8):       # sem pilar sob o portal / letreiro
+        a.add_patch(Rectangle((xx - .15, 0), .30, 2.4, fc=BEGE, ec="#776", lw=0.8, zorder=7))
     xx += 4.5
 # ---- portal de entrada (azul) + portao ----
 a.add_patch(Rectangle((34.05, 0), .5, 3.2, fc=AZ, ec="#012", zorder=8))
