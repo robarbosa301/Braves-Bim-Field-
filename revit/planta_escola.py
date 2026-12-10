@@ -62,10 +62,10 @@ rooms.append(("DEPOSITO 1 (?)", adm_x0, y, meio, y + 1.50 + E, "impresso"))
 rooms.append(("DEPOSITO 2 (?)", meio, y, adm_x1, y + 1.50 + E, "impresso"))
 adm_y1 = y + 1.50 + E  # ~19.8 (impresso: 19.83)
 
-# Anexo "Sala Creche" (posicao esquematica, so manuscrito)
-cr_x0, cr_y0 = 25.0, adm_y1 + 3.0
-rooms.append(("SALA CRECHE (manuscrito)", cr_x0, cr_y0, cr_x0 + 3.66, cr_y0 + 3.60,
-              "manuscrito"))
+# FOSSA (confirmado pelo usuario: o quadrado vermelho na foto aerea ao norte do predio). Dimensoes 3,66 x 3,60 m do croqui
+# manuscrito; posicao lida da foto aerea (centro ~ x 27,0 / y 29,5; erro ~ +-3 m) - A CONFIRMAR em campo.
+cr_x0, cr_y0 = 25.17, 27.70
+rooms.append(("FOSSA (foto aerea)", cr_x0, cr_y0, cr_x0 + 3.66, cr_y0 + 3.60, "foto"))
 
 # Limite do terreno (aproximado)
 lote = [(-0.4, -2.88), (-10.3, 26.0), (adm_x1 + 4.0, 23.0), (adm_x1 + 4.0, -2.88),
@@ -135,7 +135,7 @@ ax.add_patch(Rectangle((patio[0], patio[1]), patio[2] - patio[0], patio[3] - pat
 ax.text((patio[0] + patio[2]) / 2, (patio[1] + patio[3]) / 2,
         "PATIO COBERTO / BLOQUETE\n(vao entre blocos ~6,00 m ?)", ha="center", va="center",
         fontsize=10, color="#456")
-cores = {"impresso": "#ffffff", "estimado": "#fff4d6", "manuscrito": "#ffe0e0"}
+cores = {"impresso": "#ffffff", "estimado": "#fff4d6", "manuscrito": "#ffe0e0", "foto": "#e6cfb8"}
 for n, x0, y0, x1, y1, c in rooms:
     ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc=cores[c], ec="black", lw=2.2))
     ax.text((x0 + x1) / 2, (y0 + y1) / 2, f"{n}\n{x1 - x0:.2f} x {y1 - y0:.2f}",
@@ -163,11 +163,11 @@ ax.text(nor_x0 - 1.6, (nor_y0 + nor_y1) / 2, "5,35", rotation=90, ha="center",
 ax.text(adm_x1 + 0.4, adm_y1 / 2, "19,83 (impresso)", rotation=90, va="center", fontsize=8)
 ax.text(0, -2.2, "Total sul (5 salas impressas = 28,55 + S6 estimada)  |  frente impressa: 45,48 m",
         fontsize=8)
-ax.text(-10, -4.3, "Branco = cota impressa | Amarelo = estimado | Rosa = so manuscrito. "
+ax.text(-10, -4.3, "Branco = cota impressa | Amarelo = estimado | Rosa = so manuscrito | Marrom = lido da foto aerea. "
         "Eixos de parede, e = 0,12 m.", fontsize=9)
 ax.set_aspect("equal")
 ax.set_xlim(-12, adm_x1 + 6.5)
-ax.set_ylim(-5, 31)
+ax.set_ylim(-5, 34)
 ax.set_title("PLANTA BAIXA REDESENHADA - E.M.E.I.F. Prof.a Izaura Domingos Costa  "
              "(a partir de digitalizacao 1/200, jul/2021)")
 ax.grid(alpha=0.15)
@@ -209,7 +209,7 @@ esq_qtd = {"GM2": 10, "GM3": 5, "GM1": 5, "EAV2": 2, "EVT1": 1}
 q_piso, q_pint = [["AMBIENTE", "AREA (m2)", "PISO"]], [["AMBIENTE", "PERIM. (m)", "PINTURA INT. (m2)"]]
 t40 = t30 = tp = 0.0
 for n, x0, y0, x1, y1, c in rooms:
-    if "CRECHE" in n:
+    if "FOSSA" in n:
         continue
     w, d = x1 - x0 - E, y1 - y0 - E
     a, per = w * d, 2 * (w + d)
@@ -252,7 +252,8 @@ q_inst = [["INSTALACOES", "SITUACAO"],
           ["Eletrica: pontos, quadro, eletrodutos, fiacao", "A LEVANTAR EM CAMPO"],
           ["Hidraulica: tubulacao, registros, loucas", "A LEVANTAR EM CAMPO"],
           ["Banheiros (3): 2 norte + 1 adm.", "do desenho"],
-          ["Sala creche: 3 pontos de agua", "manuscrito"],
+          ["Fossa (foto aerea): 3,66x3,60 m, a N do predio", "posicao +-3 m"],
+          ["3 pontos de agua (anotacao manuscrita junto ao croqui)", "local a confirmar"],
           ["Caixa d'agua EXISTENTE (foto): laje 2,0x2,0 s/ pilar central, NE da ala adm.", "x 43,5-45,5 / y 19,7-21,7"],
           ["Caixa d'agua: altura/volume da base e nova posicao", "A LEVANTAR / DEFINIR"]]
 quadros = [("QUADRO 1 - PISO", q_piso), ("QUADRO 2 - PINTURA", q_pint),
@@ -338,7 +339,7 @@ ax3.add_collection3d(Poly3DCollection(
     [[(patio[0], patio[1], 0), (patio[2], patio[1], 0), (patio[2], patio[3], 0),
       (patio[0], patio[3], 0)]], fc="#cfd8e6", ec="#7a9cc6", alpha=0.9))
 for n, x0, y0, x1, y1, c in rooms:
-    alt = 2.6 if "CRECHE" in n else H
+    alt = 0.35 if "FOSSA" in n else H
     v, f = caixa(x0, y0, x1, y1, 0, alt)
     ax3.add_collection3d(Poly3DCollection([[v[i] for i in fc] for fc in f],
                          fc="#f1ede4", ec="#555", lw=0.5, alpha=0.95))
@@ -347,8 +348,7 @@ for x0, y0, x1, y1 in tetos:
     ax3.add_collection3d(Poly3DCollection([[v[i] for i in fc] for fc in f],
                          fc="#b5523b", ec="#6b2a1c", lw=0.6, alpha=0.55))
 # caixa d'agua: local a definir (marcador)
-ax3.text(cr_x0, cr_y0 + 1.8, 3.2, "caixa d'agua: local a definir", fontsize=8, color="navy")
-ax3.set_xlim(-12, 50); ax3.set_ylim(-5, 31); ax3.set_zlim(0, 12)
+ax3.set_xlim(-12, 50); ax3.set_ylim(-5, 35); ax3.set_zlim(0, 12)
 ax3.set_box_aspect((58, 36, 12))
 ax3.view_init(elev=32, azim=-58)
 ax3.set_title("VOLUMETRIA 3D - E.M.E.I.F. Prof.a Izaura Domingos Costa (esquematica, pe-direito 3,20 m)")
@@ -365,7 +365,7 @@ def malha(x0, y0, x1, y1, z0, z1, layer):
     for fc in f:
         m3.add_3dface([v[i] for i in fc], dxfattribs={"layer": layer})
 for n, x0, y0, x1, y1, c in rooms:
-    malha(x0, y0, x1, y1, 0, 2.6 if "CRECHE" in n else H, "PAREDES_3D")
+    malha(x0, y0, x1, y1, 0, 0.35 if "FOSSA" in n else H, "PAREDES_3D")
 for x0, y0, x1, y1 in tetos:
     malha(x0, y0, x1, y1, H, H + 0.25, "COBERTURA_3D")
 d3.saveas("revit/escola_3d.dxf")

@@ -41,7 +41,7 @@ PENDENCIAS = [
     "Caixa d'agua existente (foto de campo e foto aerea): reservatorio circular sobre laje ~2,0x2,0 com 1 pilar central, a leste do canto NE da ala adm. (+-1,5 m); alturas estimadas, volume e NOVA posicao a definir.",
     "Fachada nova: medidas do muro, portal, portao e letreiro propostas a partir dos modelos; texto do letreiro e brasao a definir.",
     "Eletrica e hidraulica: sem projeto/levantamento - quantitativos 'A LEVANTAR' em visita tecnica.",
-    "Layout do mobiliario ilustrativo; sala creche (3,66 x 3,60 m) e limite do terreno com posicao esquematica.",
+    "Layout do mobiliario ilustrativo; fossa (3,66 x 3,60 m, posicao lida da foto aerea, +-3 m) e limite do terreno com posicao esquematica; sala creche: local a informar.",
     "Responsaveis tecnicos (arquiteto, engenheiro, desenhista) em branco nos carimbos - preencher.",
 ]
 

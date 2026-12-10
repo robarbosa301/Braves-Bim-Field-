@@ -9,6 +9,7 @@ def seg(a, b):
     a, b = (round(a[0], 3), round(a[1], 3)), (round(b[0], 3), round(b[1], 3))
     segs.add(tuple(sorted([a, b])))
 for n, x0, y0, x1, y1, c in rooms:
+    if "FOSSA" in n: continue
     seg((x0, y0), (x1, y0)); seg((x1, y0), (x1, y1)); seg((x1, y1), (x0, y1)); seg((x0, y1), (x0, y0))
 aber = []
 for nome, itens in spec.items():
@@ -27,9 +28,12 @@ out = dict(
     niveis=[dict(nome="Nivel 0 - Terreo", elev=0.0), dict(nome="Cobertura", elev=H)],
     paredes=[dict(a=list(a), b=list(b)) for a, b in sorted(segs)],
     ambientes=[dict(nome=n, x0=x0, y0=y0, x1=x1, y1=y1, piso="CER 30x30" if "BANHEIRO" in n else "CER 40x40",
-                    confianca=c) for n, x0, y0, x1, y1, c in rooms if "CRECHE" not in n],
+                    confianca=c) for n, x0, y0, x1, y1, c in rooms if "FOSSA" not in n],
     esquadrias=aber,
     telhados=[dict(x0=t[0], y0=t[1], x1=t[2], y1=t[3]) for t in tetos],
+    # elementos externos (referencia; o script do Revit os ignora): posicoes lidas da foto aerea, +-1,5 a 3 m
+    fossa=[dict(x0=x0, y0=y0, x1=x1, y1=y1, obs="foto aerea; posicao +-3 m") for n, x0, y0, x1, y1, c in rooms if "FOSSA" in n],
+    caixa_dagua={k: v for k, v in G["CAIXA"].items()},
 )
 json.dump(out, open("revit/projeto_escola.json", "w"), indent=1, ensure_ascii=False)
 print("json:", len(out["paredes"]), "paredes,", len(out["ambientes"]), "ambientes,", len(aber), "esquadrias,", len(tetos), "telhados")

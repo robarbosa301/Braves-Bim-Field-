@@ -53,7 +53,7 @@ ax.text(_c["x1"] + 0.3, _c["y1"] + 0.6, "cx. d'agua existente (foto)", fontsize=
 ax.text(-11, -4.2, "PLANTA DE COBERTURA - telhado 4 aguas (inclinacao 30% e tipo de telha a confirmar). "
         "Tracejado = paredes abaixo.", fontsize=9)
 ax.plot(*zip(*G["lote"]), "--", color="gray", lw=1)
-ax.set_aspect("equal"); ax.set_xlim(-12, 50); ax.set_ylim(-5, 27); ax.axis("off")
+ax.set_aspect("equal"); ax.set_xlim(-12, 50); ax.set_ylim(-5, 34); ax.axis("off")
 fig.savefig("revit/cobertura.png", bbox_inches="tight")
 
 # ---------------- isometricos ----------------
@@ -91,7 +91,10 @@ def iso(nome, azim):
     a3.add_collection3d(Poly3DCollection([[(px0, py0, 0.02), (px1, py0, 0.02), (px1, py1, 0.02), (px0, py1, 0.02)]],
                                          fc="#cfd8e6", ec="#7a9cc6"))
     for n, x0, y0, x1, y1, c in rooms:
-        alt = 2.6 if "CRECHE" in n else H
+        if "FOSSA" in n:
+            a3.add_collection3d(Poly3DCollection(box(x0, y0, x1, y1, 0, 0.35), fc="#c9a27c", ec="#6b4a2a", lw=0.5))
+            continue
+        alt = H
         a3.add_collection3d(Poly3DCollection(box(x0, y0, x1, y1, 0, alt), fc=WALL, ec="#666", lw=0.4))
         a3.add_collection3d(Poly3DCollection(box(x0, y0, x1, y1, 0, 0.8), fc="#1b4aa0", ec="#666", lw=0.3))
     d = 0.03
@@ -128,7 +131,7 @@ def iso(nome, azim):
     a3.add_collection3d(Poly3DCollection(prisma(ccx, ccy, C["pilar"] / 2, 0, C["h_base"]), fc="#e4e4e4", ec="#777", lw=0.3))
     a3.add_collection3d(Poly3DCollection(box(C["x0"], C["y0"], C["x1"], C["y1"], C["h_base"], C["h_base"] + C["laje"]), fc="#9a9a9a", ec="#555", lw=0.4))
     a3.add_collection3d(Poly3DCollection(prisma(ccx, ccy, C["diam"] / 2, C["h_base"] + C["laje"], C["h_base"] + C["laje"] + C["h_cx"]), fc="#8cc4ec", ec="#145", lw=0.3))
-    a3.set_xlim(-12, 50); a3.set_ylim(-5, 31); a3.set_zlim(0, 12)
+    a3.set_xlim(-12, 50); a3.set_ylim(-5, 35); a3.set_zlim(0, 12)
     a3.set_box_aspect((58, 36, 12)); a3.view_init(elev=35.264, azim=azim); a3.axis("off")
     f.savefig(nome, bbox_inches="tight", dpi=200)
     from PIL import Image, ImageChops
@@ -158,7 +161,7 @@ def corte(nome, eixo, valor, titulo, rng):
     a.axhline(0, color="black", lw=2)
     a.add_patch(Rectangle((rng[0], -0.25), rng[1] - rng[0], 0.25, fc="#ddd", ec="#888", lw=0.5))
     for n, x0, y0, x1, y1, c in rooms:
-        if "CRECHE" in n:
+        if "FOSSA" in n:
             continue
         if eixo == "x" and x0 <= valor <= x1:
             lo, hi, bnds = y0, y1, [("S", y0), ("N", y1)]

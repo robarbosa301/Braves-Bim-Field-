@@ -316,36 +316,6 @@
   },
   {
    "a": [
-    25.0,
-    22.63
-   ],
-   "b": [
-    25.0,
-    26.23
-   ]
-  },
-  {
-   "a": [
-    25.0,
-    22.63
-   ],
-   "b": [
-    28.66,
-    22.63
-   ]
-  },
-  {
-   "a": [
-    25.0,
-    26.23
-   ],
-   "b": [
-    28.66,
-    26.23
-   ]
-  },
-  {
-   "a": [
     27.07,
     14.0
    ],
@@ -402,16 +372,6 @@
    "b": [
     34.55,
     8.0
-   ]
-  },
-  {
-   "a": [
-    28.66,
-    22.63
-   ],
-   "b": [
-    28.66,
-    26.23
    ]
   },
   {
@@ -874,7 +834,7 @@
    "confianca": "impresso"
   },
   {
-   "nome": "SECRETARIA (?)",
+   "nome": "SECRETARIA",
    "x0": 37.05,
    "y0": 0.0,
    "x1": 41.769999999999996,
@@ -883,7 +843,7 @@
    "confianca": "impresso"
   },
   {
-   "nome": "ALMOXARIFADO (?)",
+   "nome": "ALMOXARIFADO",
    "x0": 37.05,
    "y0": 2.72,
    "x1": 41.769999999999996,
@@ -892,7 +852,7 @@
    "confianca": "impresso"
   },
   {
-   "nome": "SALA ADM (?)",
+   "nome": "DIRECAO",
    "x0": 37.05,
    "y0": 4.34,
    "x1": 41.769999999999996,
@@ -901,7 +861,7 @@
    "confianca": "impresso"
   },
   {
-   "nome": "DIRECAO (?)",
+   "nome": "COORDENACAO",
    "x0": 37.05,
    "y0": 7.26,
    "x1": 41.769999999999996,
@@ -910,7 +870,7 @@
    "confianca": "impresso"
   },
   {
-   "nome": "COORDENACAO (?)",
+   "nome": "SALA PROF.",
    "x0": 37.05,
    "y0": 9.879999999999999,
    "x1": 41.769999999999996,
@@ -928,7 +888,7 @@
    "confianca": "impresso"
   },
   {
-   "nome": "BALCAO / SALA PROF. (?)",
+   "nome": "COPA",
    "x0": 37.05,
    "y0": 14.52,
    "x1": 41.769999999999996,
@@ -937,7 +897,7 @@
    "confianca": "impresso"
   },
   {
-   "nome": "COPA (?)",
+   "nome": "DEPOSITO 1 (?)",
    "x0": 37.05,
    "y0": 18.009999999999998,
    "x1": 39.41,
@@ -946,7 +906,7 @@
    "confianca": "impresso"
   },
   {
-   "nome": "DEPOSITO (?)",
+   "nome": "DEPOSITO 2 (?)",
    "x0": 39.41,
    "y0": 18.009999999999998,
    "x1": 41.769999999999996,
@@ -1521,7 +1481,7 @@
    "confirmado": false
   },
   {
-   "ambiente": "COPA (?)",
+   "ambiente": "DEPOSITO 1 (?)",
    "lado": "N",
    "x": 38.23,
    "y": 19.63,
@@ -1533,7 +1493,7 @@
    "confirmado": true
   },
   {
-   "ambiente": "COPA (?)",
+   "ambiente": "DEPOSITO 1 (?)",
    "lado": "S",
    "x": 38.23,
    "y": 18.01,
@@ -1545,7 +1505,7 @@
    "confirmado": true
   },
   {
-   "ambiente": "DEPOSITO (?)",
+   "ambiente": "DEPOSITO 2 (?)",
    "lado": "N",
    "x": 40.59,
    "y": 19.63,
@@ -1557,7 +1517,7 @@
    "confirmado": true
   },
   {
-   "ambiente": "DEPOSITO (?)",
+   "ambiente": "DEPOSITO 2 (?)",
    "lado": "S",
    "x": 40.59,
    "y": 18.01,
@@ -1569,7 +1529,7 @@
    "confirmado": true
   },
   {
-   "ambiente": "BALCAO / SALA PROF. (?)",
+   "ambiente": "COPA",
    "lado": "W",
    "x": 37.05,
    "y": 15.043,
@@ -1581,7 +1541,7 @@
    "confirmado": true
   },
   {
-   "ambiente": "BALCAO / SALA PROF. (?)",
+   "ambiente": "COPA",
    "lado": "E",
    "x": 41.77,
    "y": 16.265,
@@ -1617,7 +1577,7 @@
    "confirmado": false
   },
   {
-   "ambiente": "COORDENACAO (?)",
+   "ambiente": "SALA PROF.",
    "lado": "W",
    "x": 37.05,
    "y": 10.348,
@@ -1629,7 +1589,7 @@
    "confirmado": true
   },
   {
-   "ambiente": "COORDENACAO (?)",
+   "ambiente": "SALA PROF.",
    "lado": "E",
    "x": 41.77,
    "y": 11.44,
@@ -1641,7 +1601,7 @@
    "confirmado": true
   },
   {
-   "ambiente": "DIRECAO (?)",
+   "ambiente": "COORDENACAO",
    "lado": "W",
    "x": 37.05,
    "y": 7.653,
@@ -1653,7 +1613,7 @@
    "confirmado": false
   },
   {
-   "ambiente": "DIRECAO (?)",
+   "ambiente": "COORDENACAO",
    "lado": "E",
    "x": 41.77,
    "y": 8.57,
@@ -1665,7 +1625,7 @@
    "confirmado": false
   },
   {
-   "ambiente": "SALA ADM (?)",
+   "ambiente": "DIRECAO",
    "lado": "W",
    "x": 37.05,
    "y": 4.778,
@@ -1677,7 +1637,7 @@
    "confirmado": true
   },
   {
-   "ambiente": "SALA ADM (?)",
+   "ambiente": "DIRECAO",
    "lado": "E",
    "x": 41.77,
    "y": 5.8,
@@ -1689,7 +1649,7 @@
    "confirmado": true
   },
   {
-   "ambiente": "ALMOXARIFADO (?)",
+   "ambiente": "ALMOXARIFADO",
    "lado": "W",
    "x": 37.05,
    "y": 3.53,
@@ -1701,7 +1661,7 @@
    "confirmado": true
   },
   {
-   "ambiente": "ALMOXARIFADO (?)",
+   "ambiente": "ALMOXARIFADO",
    "lado": "E",
    "x": 41.77,
    "y": 3.53,
@@ -1713,7 +1673,7 @@
    "confirmado": true
   },
   {
-   "ambiente": "SECRETARIA (?)",
+   "ambiente": "SECRETARIA",
    "lado": "W",
    "x": 37.05,
    "y": 0.408,
@@ -1725,7 +1685,7 @@
    "confirmado": true
   },
   {
-   "ambiente": "SECRETARIA (?)",
+   "ambiente": "SECRETARIA",
    "lado": "E",
    "x": 41.77,
    "y": 1.36,
@@ -1756,5 +1716,26 @@
    "x1": 43.269999999999996,
    "y1": 20.33
   }
- ]
+ ],
+ "fossa": [
+  {
+   "x0": 25.17,
+   "y0": 27.7,
+   "x1": 28.830000000000002,
+   "y1": 31.3,
+   "obs": "foto aerea; posicao +-3 m"
+  }
+ ],
+ "caixa_dagua": {
+  "x0": 43.5,
+  "y0": 19.65,
+  "x1": 45.5,
+  "y1": 21.65,
+  "h_base": 3.4,
+  "diam": 1.7,
+  "h_cx": 1.05,
+  "pilar": 0.4,
+  "laje": 0.12,
+  "litros": null
+ }
 }
