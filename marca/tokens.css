@@ -1,0 +1,17 @@
+/* Identidade Braves: fundo preto, cartões grafite, dourado, botões em pílula. */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+:root {
+  --bg: #080808;      /* fundo */
+  --bar: #111111;     /* cabeçalho / rodapé */
+  --card: #171717;    /* cartões */
+  --field: #242424;   /* campos e botões escuros */
+  --line: #333333;    /* bordas */
+  --text: #FAFAFA;
+  --sub: #B9B9B9;     /* texto secundário */
+  --gold: #DEC28D;    /* cor de destaque da marca */
+  --green: #85DFA3;   /* ok */
+  --red: #FF9B9B;     /* alerta / interferência */
+  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif; /* títulos, MAIÚSCULAS */
+  --f-body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;  /* rótulos, códigos */
+}
