@@ -246,7 +246,7 @@ q_fach = [["FACHADA NOVA - FRONTAL SUL (proposta)", "VALOR"],
           ["Gradil h=0,80 (m2)", f"{_L * 0.80:.1f}"],
           ["Portal azul 3,50 x 3,20 (un)", "1"],
           ["Portao 2 folhas + vidro 2,50x2,20 (m2)", "5,5"],
-          ["Pilar de tijolo c/ brasao 1,20x3,20 (un)", "1"],
+          ["Pilar de tijolo c/ brasao + jardineira 0,60 (un)", "1"],
           ["Cobertura da entrada ~3,6x3,0 (un)", "1"],
           ["Parede da edificacao, area bruta (m2)", f"{45.48 * 3.57:.1f}"],
           ["Descontar esquadrias (m2)", "A LEVANTAR"]]
@@ -605,7 +605,9 @@ _xa, _xb, _ym = -0.4, 45.08, -2.88
 msp.add_lwpolyline([(_xa, _ym), (_xb, _ym)], dxfattribs={"layer": "MURO_FACHADA", "const_width": 0.2})
 msp.add_lwpolyline([(34.05, _ym - 0.4), (37.55, _ym - 0.4), (37.55, _ym + 0.4), (34.05, _ym + 0.4)], close=True,
                    dxfattribs={"layer": "MURO_FACHADA"})
-msp.add_lwpolyline([(37.55, _ym - 0.4), (38.75, _ym - 0.4), (38.75, _ym + 0.4), (37.55, _ym + 0.4)], close=True,
+msp.add_lwpolyline([(37.55, _ym - 0.175), (38.75, _ym - 0.175), (38.75, _ym + 0.175), (37.55, _ym + 0.175)], close=True,
+                   dxfattribs={"layer": "MURO_FACHADA"})
+msp.add_lwpolyline([(37.55, _ym - 0.675), (38.75, _ym - 0.675), (38.75, _ym - 0.175), (37.55, _ym - 0.175)], close=True,
                    dxfattribs={"layer": "MURO_FACHADA"})
 msp.add_lwpolyline([(34.05, _ym + 0.4), (37.55, _ym + 0.4), (37.55, _ym + 3.4), (34.05, _ym + 3.4)], close=True,
                    dxfattribs={"layer": "MURO_FACHADA", "linetype": "CONTINUOUS"})
@@ -613,7 +615,8 @@ msp.add_text("FACHADA NOVA: muro/gradil + portal", height=0.25, dxfattribs={"lay
 doc.saveas("revit/planta_baixa_escola.dxf")
 ax.plot([_xa, _xb], [_ym, _ym], color="#1b4aa0", lw=4, zorder=4)
 ax.add_patch(Rectangle((34.05, _ym - 0.4), 3.5, 0.8, fc="#1b4aa0", ec="black", zorder=5))
-ax.add_patch(Rectangle((37.55, _ym - 0.4), 1.2, 0.8, fc="#a9523d", ec="black", zorder=5))
+ax.add_patch(Rectangle((37.55, _ym - 0.175), 1.2, 0.35, fc="#a9523d", ec="black", zorder=5))
+ax.add_patch(Rectangle((37.55, _ym - 0.675), 1.2, 0.5, fc="#b86650", ec="black", zorder=5))
 ax.add_patch(Rectangle((34.05, _ym + 0.4), 3.5, 3.0, fill=False, ec="#c0603f", ls="--", lw=1.0, zorder=5))
 ax.text(35.8, _ym + 3.65, "cobertura da entrada", fontsize=5.5, ha="center", color="#c0603f")
 ax.text(35.8, _ym - 1.1, "portal de entrada", fontsize=6, ha="center", color="#1b4aa0")

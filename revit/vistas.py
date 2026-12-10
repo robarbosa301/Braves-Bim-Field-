@@ -14,6 +14,7 @@ rooms, rb, spec, LARG, PORTAS = G["rooms"], G["rb"], G["spec"], G["LARG"], G["PO
 tetos, SL, H, E = G["tetos"], G["SL"], G["H"], G["E"]
 SILL = {"GM2": (1.70, 1.00), "GM3": (1.70, 1.00), "EAV2": (1.70, 0.60), "EAV1": (2.00, 0.60), "EAV3": (2.00, 0.60)}
 BRICK, WALL = "#b5523b", "#f1ede4"
+_np_arange = lambda a0, a1, st: [a0 + i * st for i in range(int((a1 - a0) / st + 0.001))]
 BRASAO = Image.open("revit/carimbo_prefeitura_modelo.png").crop((338, 5, 478, 160))
 
 def roofz(t, x, y):
@@ -123,7 +124,8 @@ def iso(nome, azim):
         a3.add_collection3d(Poly3DCollection(box(qx, ym - .25, qx + .5, ym + .25, 0, 3.2), fc="#1b4aa0", ec="#012", lw=0.3))
     a3.add_collection3d(Poly3DCollection(box(34.05, ym - .25, 37.55, ym + .25, 2.7, 3.2), fc="#1b4aa0", ec="#012", lw=0.3))
     a3.add_collection3d(Poly3DCollection(box(34.55, ym - .03, 37.05, ym + .03, 0, 2.2), fc="#333333", ec="#111", lw=0.3, alpha=0.35))
-    a3.add_collection3d(Poly3DCollection(box(37.55, ym - .25, 38.75, ym + .25, 0, 3.2), fc="#a9523d", ec="#5a2417", lw=0.3))
+    a3.add_collection3d(Poly3DCollection(box(37.55, ym - .175, 38.75, ym + .175, 0, 3.2), fc="#a9523d", ec="#5a2417", lw=0.3))
+    a3.add_collection3d(Poly3DCollection(box(37.55, ym - .675, 38.75, ym - .175, 0, 0.6), fc="#b86650", ec="#5a2417", lw=0.3))
     for t in tetos:
         a3.add_collection3d(Poly3DCollection(telhado_faces(t), fc=BRICK, ec="#5a2417", lw=0.7, alpha=0.97))
     # caixa d'agua existente (foto aerea)
@@ -275,6 +277,13 @@ _im = a.imshow(BRASAO, extent=(_cx - 0.25, _cx + 0.25, 2.55, 3.05), zorder=10, a
 _im.set_clip_path(plt.Circle((_cx, 2.80), 0.25, transform=a.transData))
 a.text(_cx, 2.15, "E.M.E.I.F.\nPROF.a IZAURA\nDOMINGOS COSTA", ha="center", va="center", fontsize=6.5, color="white", zorder=10)
 a.add_patch(Rectangle((_cx - 0.07, 1.55), 0.14, 0.14, fc="black", zorder=10))
+# jardineira de tijolo (dentinho de 0,60 m na frente do pilar) com vegetacao
+a.add_patch(Rectangle((TJ0 - 0.02, 0), TJ1 - TJ0 + 0.04, 0.60, fc="#b86650", ec="#5a2417", lw=1.2, zorder=11))
+for _zz in _np_arange(0.075, 0.60, 0.075):
+    a.plot([TJ0 - 0.02, TJ1 + 0.02], [_zz, _zz], color="#d8c4b8", lw=0.35, zorder=11)
+a.add_patch(Rectangle((TJ0 - 0.04, 0.60), TJ1 - TJ0 + 0.08, 0.05, fc="#8a4634", ec="#5a2417", lw=0.8, zorder=11))
+for _px, _pr in [(0.22, 0.16), (0.45, 0.20), (0.68, 0.17), (0.90, 0.20), (1.12, 0.15)]:
+    a.add_patch(plt.Circle((TJ0 + _px, 0.80), _pr, fc="#2f5d2a", ec="#1d3d1a", lw=0.5, zorder=11))
 # cotas
 a.annotate("", (x_ini, -0.45), (x_fim, -0.45), arrowprops=dict(arrowstyle="<->"))
 a.text((x_ini + x_fim) / 2, -0.4, f"{x_fim - x_ini:.2f} (modelo; impresso 45,48)", ha="center", va="bottom", fontsize=9)

@@ -53,13 +53,21 @@ def tijolo(a, x0, x1, z1, zo=6, h=0.075, w=0.22):
             a.plot([xx, xx], [zz - h, zz], color=JUNTA, lw=0.5, zorder=zo); xx += w
         zz += h
 
+def jardineira_elev(a, x0, x1, zo=11):
+    """'dentinho' de tijolo de 0,60 m na frente do pilar, com vegetacao (modelo da Prefeitura)."""
+    a.add_patch(Rectangle((x0 - 0.02, 0), x1 - x0 + 0.04, 0.60, fc="#b86650", ec="#5a2417", lw=1.2, zorder=zo))
+    for i in range(1, 8): a.plot([x0 - 0.02, x1 + 0.02], [0.075 * i] * 2, color=JUNTA, lw=0.4, zorder=zo)
+    a.add_patch(Rectangle((x0 - 0.04, 0.60), x1 - x0 + 0.08, 0.05, fc="#8a4634", ec="#5a2417", lw=0.8, zorder=zo))
+    for fx, fr in [(0.18, 0.15), (0.40, 0.19), (0.62, 0.16), (0.84, 0.19), (1.04, 0.14)]:
+        a.add_patch(Circle((x0 + fx, 0.80), fr, fc="#2f5d2a", ec="#1d3d1a", lw=0.5, zorder=zo))
+
 def brasao(a, cx, cz, r, zo=9):
     im = a.imshow(BRASAO, extent=(cx - r, cx + r, cz - r, cz + r), zorder=zo, aspect="auto")
     im.set_clip_path(Circle((cx, cz), r, transform=a.transData))
 
 # ---------------------------------------------------------------- D1: portal + portao
 def det_portal():
-    f, a = fig_ax(15.4, (-3.4, 7.0), (-1.4, 4.1))
+    f, a = fig_ax(15.4, (-3.4, 7.8), (-1.4, 4.1))
     a.plot([-2.6, 6.6], [0, 0], "k", lw=2.5)
     a.add_patch(Rectangle((-2.4, 0), 2.4, BASE, fc=AZ, ec="#012", lw=0.8, zorder=4)); gradil(a, -2.4, 0.0)
     a.add_patch(Rectangle((4.7, 0), 1.7, BASE, fc=AZ, ec="#012", lw=0.8, zorder=4)); gradil(a, 4.7, 6.4)
@@ -79,29 +87,44 @@ def det_portal():
     brasao(a, 4.1, 2.8, 0.25, zo=10)
     a.text(4.1, 2.18, "E.M.E.I.F.\nPROF.ª IZAURA\nDOMINGOS COSTA", ha="center", va="center", fontsize=8, color="white", zorder=10)
     a.add_patch(Rectangle((4.03, 1.55), 0.14, 0.14, fc="black", zorder=10))
+    jardineira_elev(a, 3.5, 4.7)
     cota_h(a, 0, 0.5, -0.30, "0,50"); cota_h(a, 0.5, 3.0, -0.30, "2,50 (vão livre)", fs=12); cota_h(a, 3.0, 3.5, -0.30, "0,50")
     cota_h(a, 3.5, 4.7, -0.30, "1,20"); cota_h(a, 0, 3.5, -0.85, "3,50 (portal)", fs=13); cota_h(a, 0, 4.7, -1.30, "4,70 (conjunto)", fs=12)
-    cota_v(a, -0.35, 0, 3.2, "3,20", fs=12); cota_v(a, 4.95, 0, 3.2, "3,20", fs=12, lado="d")
+    cota_v(a, -0.35, 0, 3.2, "3,20", fs=12); cota_v(a, 4.95, 0, 3.2, "3,20", fs=12, lado="d"); cota_v(a, 5.55, 0, 0.60, "0,60 jardineira", fs=10, lado="d")
     cota_v(a, -2.6, 0, BASE, "1,00", fs=10); cota_v(a, -2.6, BASE, TOPO, "0,80", fs=10)
     a.text(1.75, 3.55, "Portão: 2 folhas de 1,00 m em gradil metálico preto + painel fixo de vidro de 0,50 m", ha="center", fontsize=11)
-    a.set_xlim(-3.4, 7.0); a.set_ylim(-1.4, 4.1)
+    a.set_xlim(-3.4, 7.8); a.set_ylim(-1.4, 4.1)
     f.savefig("revit/fachada_portal.png", bbox_inches="tight"); plt.close(f)
 
 # ---------------------------------------------------------------- D2: pilar de tijolo com brasao
 def det_pilar():
-    f, a = fig_ax(8.0, (-1.2, 2.7), (-0.8, 4.3))
-    a.plot([-0.9, 2.4], [0, 0], "k", lw=2.5)
+    f, a = fig_ax(11.5, (-1.2, 4.6), (-0.8, 4.3))
+    a.plot([-0.9, 4.3], [0, 0], "k", lw=2.5)
     tijolo(a, 0, 1.2, 3.2, zo=4)
     a.add_patch(Rectangle((-0.04, 3.2), 1.28, 0.08, fc="#9a9a9a", ec="#555", zorder=9))
     brasao(a, 0.6, 2.75, 0.25, zo=10)
     a.text(0.6, 2.12, "E.M.E.I.F.\nPROF.ª IZAURA\nDOMINGOS COSTA", ha="center", va="center", fontsize=8.5, color="white", zorder=10)
     a.add_patch(Rectangle((0.53, 1.45), 0.14, 0.14, fc="black", zorder=10))
+    jardineira_elev(a, 0, 1.2)
     cota_v(a, -0.30, 0, 3.2, "3,20", fs=12); cota_h(a, 0, 1.2, -0.35, "1,20", fs=12)
-    cota_v(a, 1.5, 2.5, 3.0, "Ø 0,50 brasão", fs=10, lado="d")
-    a.annotate("placa / identificação\n0,14 × 0,14", (0.67, 1.52), (1.4, 1.3), fontsize=9, arrowprops=dict(arrowstyle="-"))
-    a.annotate("tijolo cerâmico aparente\n(a confirmar)", (1.0, 0.7), (1.35, 0.6), fontsize=9, arrowprops=dict(arrowstyle="-"))
-    a.text(0.6, 3.75, "capa de concreto", ha="center", fontsize=9)
-    a.set_xlim(-1.2, 2.7); a.set_ylim(-0.8, 4.3)
+    cota_v(a, 1.5, 2.5, 3.0, "Ø 0,50 brasão", fs=10, lado="d"); cota_v(a, 1.5, 0, 0.60, "0,60", fs=11, lado="d")
+    a.annotate("placa 0,14 × 0,14", (0.67, 1.52), (1.4, 1.5), fontsize=9, arrowprops=dict(arrowstyle="-"))
+    a.text(0.6, 3.75, "ELEVAÇÃO", ha="center", fontsize=10)
+    # perfil (corte lateral): pilar 0,35 + jardineira 0,50 que avanca para a rua (esquerda)
+    ox = 2.9
+    a.plot([ox - 0.9, ox + 1.4], [0, 0], "k", lw=2.5)
+    a.add_patch(Rectangle((ox + 0.5, 0), 0.35, 3.2, fc=TIJOLO, ec="#5a2417", lw=1.1, zorder=4))
+    a.add_patch(Rectangle((ox + 0.46, 3.2), 0.43, 0.08, fc="#9a9a9a", ec="#555", zorder=5))
+    a.add_patch(Rectangle((ox, 0), 0.5, 0.60, fc="#b86650", ec="#5a2417", lw=1.2, zorder=6))
+    a.add_patch(Rectangle((ox + 0.12, 0.10), 0.26, 0.50, fc="#6b4a2a", ec="none", hatch="....", zorder=7))      # terra
+    for fx, fr in [(0.10, 0.10), (0.25, 0.13), (0.41, 0.11)]:
+        a.add_patch(Circle((ox + fx, 0.72), fr, fc="#2f5d2a", ec="#1d3d1a", lw=0.5, zorder=8))
+    cota_h(a, ox, ox + 0.5, -0.30, "0,50", fs=10); cota_h(a, ox + 0.5, ox + 0.85, -0.30, "0,35", fs=10)
+    cota_v(a, ox - 0.12, 0, 0.60, "0,60", fs=10); cota_v(a, ox + 1.1, 0, 3.2, "3,20", fs=11, lado="d")
+    a.text(ox - 0.35, 1.5, "RUA", rotation=90, fontsize=11, color="#777777", ha="center", va="center")
+    a.text(ox + 0.3, 3.75, "PERFIL", ha="center", fontsize=10)
+    a.text(ox + 0.1, 1.05, "jardineira de tijolo\nparedes 0,12 + terra", fontsize=8.5, va="center", ha="right")
+    a.set_xlim(-1.2, 4.6); a.set_ylim(-0.8, 4.3)
     f.savefig("revit/fachada_pilar.png", bbox_inches="tight"); plt.close(f)
 
 # ---------------------------------------------------------------- D3: modulo de muro/gradil + corte
@@ -133,7 +156,9 @@ def det_planta():
     a.add_patch(Rectangle((-2.6, -0.075), 2.6, 0.15, fc=AZ, ec="#012", zorder=3))
     a.add_patch(Rectangle((4.7, -0.075), 4.4, 0.15, fc=AZ, ec="#012", zorder=3))
     a.add_patch(Rectangle((0, -0.25), 0.5, 0.5, fc=AZ, ec="#012", zorder=6)); a.add_patch(Rectangle((3.0, -0.25), 0.5, 0.5, fc=AZ, ec="#012", zorder=6))
-    a.add_patch(Rectangle((3.5, -0.25), 1.2, 0.5, fc=TIJOLO, ec="#5a2417", zorder=6))
+    a.add_patch(Rectangle((3.5, -0.175), 1.2, 0.35, fc=TIJOLO, ec="#5a2417", zorder=6))
+    a.add_patch(Rectangle((3.5, -0.675), 1.2, 0.5, fc="#b86650", ec="#5a2417", zorder=6))
+    a.add_patch(Rectangle((3.62, -0.555), 0.96, 0.26, fc="#6b4a2a", ec="none", hatch="....", zorder=7))
     a.add_patch(Rectangle((0.5, -0.04), 1.0, 0.08, fc="#222222", zorder=6)); a.add_patch(Rectangle((2.0, -0.04), 1.0, 0.08, fc="#222222", zorder=6))
     a.add_patch(Rectangle((1.5, -0.04), 0.5, 0.08, fc="#bfe3d3", ec="#445", zorder=6))
     a.add_patch(Arc((0.5, 0), 2.0, 2.0, theta1=0, theta2=90, color="#888888", lw=0.9, ls="--", zorder=2))
@@ -148,7 +173,7 @@ def det_planta():
     a.text(1.75, -0.75, "RUA / PASSEIO", ha="center", fontsize=11, color="#777777")
     cota_h(a, 0, 3.5, -1.55, "3,50", fs=12); cota_h(a, 0.5, 3.0, -1.15, "2,50", fs=11); cota_h(a, 3.5, 4.7, -1.15, "1,20", fs=11)
     cota_v(a, -0.4, 0.3, 3.3, "3,00", fs=11)
-    a.text(0.25, 0.55, "0,50\n×0,50", ha="center", fontsize=8); a.text(4.1, 0.65, "pilar tijolo\n1,20 × 0,50", ha="center", fontsize=8.5)
+    a.text(0.25, 0.55, "0,50\n×0,50", ha="center", fontsize=8); a.text(4.1, 0.65, "pilar tijolo 1,20 × 0,35\n+ jardineira 1,20 × 0,50 (h 0,60)", ha="center", fontsize=8.5)
     a.text(-1.3, 0.55, "muro 0,15\n(base azul)", ha="center", fontsize=9); a.text(7.0, 0.55, "muro 0,15\n(base azul)", ha="center", fontsize=9)
     a.text(1.0, 1.1, "folhas de abrir p/ dentro", ha="center", fontsize=8.5, color="#555555")
     a.set_xlim(-3.0, 9.5); a.set_ylim(-1.9, 4.8)
@@ -195,10 +220,13 @@ def portal_3d(I):
         xx += 0.08
     I.append(([(35.55, ym, 0.0), (36.05, ym, 0.0), (36.05, ym, 2.2), (35.55, ym, 2.2)], "#bfe3d3"))
     for zz in (0.08, 1.1, 2.1): I.append(([(34.55, ym, zz), (37.05, ym, zz), (37.05, ym, zz + 0.05), (34.55, ym, zz + 0.05)], "#222222"))
-    I += faces(vbox(37.55, ym - .25, 38.75, ym + .25, 0, 3.2), TIJOLO); I += faces(vbox(37.51, ym - .28, 38.79, ym + .28, 3.2, 3.28), "#9a9a9a")
+    I += faces(vbox(37.55, ym - .175, 38.75, ym + .175, 0, 3.2), TIJOLO); I += faces(vbox(37.51, ym - .21, 38.79, ym + .21, 3.2, 3.28), "#9a9a9a")
+    I += faces(vbox(37.55, ym - .675, 38.75, ym - .175, 0, 0.60), "#b86650"); I += faces(vbox(37.51, ym - .715, 38.79, ym - .135, 0.60, 0.65), "#8a4634")
+    for fx in (37.75, 38.0, 38.25, 38.5):
+        I += faces(vbox(fx - .1, ym - .55, fx + .1, ym - .30, 0.65, 0.95), "#2f5d2a")
     n = 26; bx, bz, br = 38.15, 2.8, 0.25
-    I.append(([(bx + br * math.cos(2 * math.pi * k / n), ym - 0.255, bz + br * math.sin(2 * math.pi * k / n)) for k in range(n)], "#ffffff"))
-    I.append(([(bx + .17 * math.cos(2 * math.pi * k / n), ym - 0.257, bz + .17 * math.sin(2 * math.pi * k / n)) for k in range(n)], "#2a6fd0"))
+    I.append(([(bx + br * math.cos(2 * math.pi * k / n), ym - 0.178, bz + br * math.sin(2 * math.pi * k / n)) for k in range(n)], "#ffffff"))
+    I.append(([(bx + .17 * math.cos(2 * math.pi * k / n), ym - 0.180, bz + .17 * math.sin(2 * math.pi * k / n)) for k in range(n)], "#2a6fd0"))
     # cobertura da entrada (4 aguas, telha ceramica clara) sobre pilaretes
     cx0, cx1, cy0, cy1, ze, zr = 34.05, 37.55, ym + 0.4, ym + 3.4, 2.75, 3.45
     mx = (cx0 + cx1) / 2; ry = (cy0 + cy1) / 2
@@ -288,8 +316,8 @@ def img(path, x, ytop, w, h, n, txt, esc="", sz=15):
 img("revit/elevacao_frontal.png", 0.015, 0.972, 0.665, 0.19, 1, "Fachada nova — elevação sul", "1 : 100 (equivalente) | conforme os modelos: base azul, gradil, portal azul com portão e pilar de tijolo com brasão")
 img("revit/fachada_iso1.png", 0.695, 0.972, 0.295, 0.30, 2, "Isométrico 1 — lote com muro perimetral", "volumetria da proposta")
 img("revit/fachada_iso2.png", 0.695, 0.665, 0.295, 0.30, 3, "Isométrico 2 — entrada em detalhe", "portal, portão, pilar de tijolo com brasão e cobertura da entrada")
-img("revit/fachada_portal.png", 0.015, 0.740, 0.370, 0.30, 4, "Detalhe 1 — portal e portão de entrada", "1 : 25 (equivalente)")
-img("revit/fachada_pilar.png", 0.405, 0.740, 0.130, 0.30, 5, "Detalhe 2 — pilar de tijolo", "1 : 25 (equivalente)")
+img("revit/fachada_portal.png", 0.015, 0.740, 0.335, 0.30, 4, "Detalhe 1 — portal e portão de entrada", "1 : 25 (equivalente)")
+img("revit/fachada_pilar.png", 0.360, 0.740, 0.175, 0.30, 5, "Detalhe 2 — pilar de tijolo", "1 : 25 (equivalente)")
 img("revit/fachada_planta.png", 0.545, 0.740, 0.140, 0.30, 6, "Planta do portal", "1 : 50 (equivalente)")
 img("revit/fachada_modulo.png", 0.015, 0.400, 0.370, 0.27, 7, "Detalhe 3 — módulo de muro e gradil", "1 : 25 (equivalente) | corte esquemático à direita")
 
@@ -301,19 +329,22 @@ rowsq = [["ITEM", "QTD / ÁREA"],
          ["Portal azul 3,50 × 3,20 (un)", "1"],
          ["Portão 2 folhas + vidro 2,50 × 2,20 (m²)", "5,5"],
          ["Pilar de tijolo c/ brasão 1,20 × 3,20 (un)", "1"],
+         ["Jardineira de tijolo 1,20 × 0,50 × 0,60 (un)", "1"],
          ["Cobertura da entrada 3,50 × 3,00 (un)", "1"],
          ["Placa / identificação (un)", "1"]]
-tabela(bd, [0.405, 0.235, 0.245, 0.135], "Quadro de quantitativo — fachada nova", rowsq, [0.68, 0.32], fs=11)
+tabela(bd, [0.405, 0.225, 0.245, 0.150], "Quadro de quantitativo — fachada nova", rowsq, [0.68, 0.32], fs=11)
 rowsc = [["ELEMENTO", "COR / ACABAMENTO"],
          ["Base do muro e portal", "azul, esmalte — conforme modelos"],
          ["Gradil", "metálico, cinza/branco"],
          ["Portão (folhas)", "gradil metálico preto + vidro"],
          ["Pilar do brasão", "tijolo cerâmico aparente"],
+         ["Jardineira", "tijolo aparente + vegetação"],
          ["Cobertura da entrada", "telha cerâmica clara"]]
-tabela(bd, [0.405, 0.080, 0.245, 0.085], "Cores e acabamentos (proposta)", rowsc, [0.42, 0.58], fs=11)
+tabela(bd, [0.405, 0.070, 0.245, 0.095], "Cores e acabamentos (proposta)", rowsc, [0.42, 0.58], fs=11)
 notas = ("NOTAS\n"
          "- Fachada nova proposta conforme os modelos enviados: muro de base azul com\n  gradil, portal azul com portão e pilar de tijolo com brasão e nome da escola.\n"
          "- Medidas do muro, portal, portão, pilar e cobertura a confirmar em obra e\n  a validar pelo responsável técnico. Fundação do muro a dimensionar.\n"
+         "- Pilar de tijolo com jardineira frontal de 0,60 m, como nos modelos.\n"
          "- Comprimento do muro conforme a cota impressa (45,48 m).\n"
          "- Caixa d'água, fossa e limite do terreno conforme levantamento em foto;\n  posições aproximadas.")
 bd.text(0.695, 0.318, notas, fontsize=10, va="top")
