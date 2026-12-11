@@ -75,7 +75,7 @@ O que o cliente já disse e o que se deduz:
 19. **Modelo 3D repetido em todo vídeo:** varie (modelos A e B em `casa_bim.py`) e mostre as disciplinas BIM (estrutura, arquitetura, hidrossanitário, elétrica, compatibilização).
 
 ## 3.0 Vídeos institucionais (Plano Diretor)
-- **Cor:** vídeos institucionais da gestão usam o **azul da gestão** no lugar do verde (azul `#0066CC`, azul escuro `#003470`, azul claro `#BEE1FF`), com amarelo neon, preto, prata e branco. O símbolo de São Miguel do Guamá vai em azul sobre painel branco. Identificação: Rogério Otávio, Engenheiro Civil · Setor de Projetos, SEMIU (Secretaria Municipal de Infraestrutura e Urbanismo).
+- **Cor:** vídeos institucionais da gestão usam o **azul da gestão** no lugar do verde (azul `#0066CC`, azul escuro `#003470`, azul claro `#BEE1FF`), somente **azul e branco** (sem amarelo neon; fundo azul profundo `#051430`). O símbolo de São Miguel do Guamá vai em azul sobre painel branco. Identificação: Rogério Otávio, Engenheiro Civil · Setor de Projetos, SEMIU (Secretaria Municipal de Infraestrutura e Urbanismo).
 - Discurso em vídeo longo: transcrever, mapear **setores/assuntos**, gerar Reels por assunto. Scripts: `reels.py` (cortes), `cortar.py`, `illust.py` (fundo de planta de zoneamento, ícones e cartões ilustrados), `montar_plen2.py`. Faixa "SETORES ABORDADOS" com ícone, cartão ilustrado quando o tema é citado, legenda com palavra falada em amarelo neon, placa do nome, logo Braves.
 - Cortar pausas (silêncio > 0,26 s) e fillers ("né", "é..."). Confirme nomes próprios com o cliente.
 

@@ -2,7 +2,7 @@ import math, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 B="/tmp/claude-0/-home-user-Braves-Bim-Field-/3f640666-8982-5ee9-9c23-19b2a7448cf6/scratchpad/edit-ia-pro/"
-BLACK=(10,12,10); GREEN=(0,102,204); DKGREEN=(0,52,112); NEON=(223,255,0); SILVER=(196,201,207); WHITE=(255,255,255); GRID=(20,38,62)
+BLACK=(5,20,48); GREEN=(0,102,204); DKGREEN=(0,52,112); NEON=(255,255,255); SILVER=(160,196,238); WHITE=(255,255,255); GRID=(14,44,92)
 def AN(sz): return ImageFont.truetype(B+"fontes/Anton-Regular.ttf",sz)
 def MO(sz,w=800):
     f=ImageFont.truetype(B+"fontes/Montserrat.ttf",sz)
@@ -70,7 +70,7 @@ def icon(name,S=200):
     elif name=="folha":
         P([(100,40),(150,70),(150,120),(100,160),(50,120),(50,70)]); L([(100,50),(100,170)],fill=GREEN+(255,),wd=int(5*u))
     elif name=="zonas":
-        R(40,44,100,100,fill=w); R(106,44,160,84,fill=n); R(106,90,160,156,fill=SILVER+(255,)); R(40,106,100,156,fill=(190,225,255,255))
+        R(40,44,100,100,fill=w); R(106,44,160,84,fill=n); R(106,90,160,156,fill=SILVER+(255,)); R(40,106,100,156,fill=(205,228,255,255))
     elif name=="fabrica":
         R(40,100,160,160); R(52,56,72,100); R(88,44,108,100); P([(120,100),(160,100),(120,70)]); E(46,34,76,56,fill=SILVER+(255,)); E(82,22,112,44,fill=SILVER+(255,))
     elif name=="ar":
@@ -116,7 +116,7 @@ def card(name):
     if name=="lote":
         im,d=_card_base("LOTE 10x20"); f=AN(54)
         d.rectangle((420,260,1720,1080),outline=WHITE+(255,),width=8,fill=(0,52,112,110))
-        d.rectangle((420,260,1720,540),fill=(223,255,0,35)); 
+        d.rectangle((420,260,1720,540),fill=(255,255,255,35)); 
         d.rectangle((700,640,1180,980),fill=SILVER+(60,),outline=SILVER+(255,),width=5); d.text((760,780),"CASA",font=f,fill=WHITE+(255,))
         for x in (760,880,1000): d.rectangle((x,626,x+60,656),fill=NEON+(255,))      # janelas
         d.text((1230,300),"ÁREA PERMEÁVEL",font=AN(46),fill=NEON+(255,)); d.rectangle((1500,720,1660,860),fill=GREEN+(255,),outline=WHITE+(255,),width=5); d.text((1470,880),"FOSSA",font=AN(46),fill=WHITE+(255,))

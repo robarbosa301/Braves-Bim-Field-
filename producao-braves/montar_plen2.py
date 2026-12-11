@@ -38,13 +38,13 @@ def layer_sectors(secs,active):
         x=X0
         for (i,s_,pw) in r:
             on=(i==active)
-            d.rounded_rectangle((x,y,x+pw,y+64*k),22*k,fill=(GREEN if on else (10,12,10))+(255,) if on else (10,12,10,240),outline=(NEON if on else SILVER)+(255,),width=4*k)
+            d.rounded_rectangle((x,y,x+pw,y+64*k),22*k,fill=(GREEN if on else (5,20,48))+(255,) if on else (5,20,48,240),outline=(NEON if on else SILVER)+(255,),width=4*k)
             d.text((x+pads,y+8*k),s_,font=f,fill=WHITE+(255,)); x+=pw+gap
         y+=76*k
     return np.array(im.resize((W,230),Image.LANCZOS))
 def layer_plate():
     im=Image.new("RGBA",(W*k,170*k),(0,0,0,0)); d=ImageDraw.Draw(im)
-    d.rounded_rectangle((90*k,6*k,990*k,162*k),28*k,fill=(10,12,10,244),outline=GREEN+(255,),width=5*k)
+    d.rounded_rectangle((90*k,6*k,990*k,162*k),28*k,fill=(5,20,48,244),outline=GREEN+(255,),width=5*k)
     f=fita("ROGÉRIO OTÁVIO",58*k,780*k); w=d.textlength("ROGÉRIO OTÁVIO",font=f); d.text(((W*k-w)/2,10*k),"ROGÉRIO OTÁVIO",font=f,fill=WHITE+(255,))
     f2=I.MO(30*k,800); t2="ENGENHEIRO CIVIL · SETOR DE PROJETOS"; w2=d.textlength(t2,font=f2); d.text(((W*k-w2)/2,78*k),t2,font=f2,fill=NEON+(255,))
     t3="SEMIU · SECRETARIA MUNICIPAL DE INFRAESTRUTURA E URBANISMO"; f3=I.MO(24*k,700)
