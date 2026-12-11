@@ -46,16 +46,18 @@ def layer_plate():
     im=Image.new("RGBA",(W*k,170*k),(0,0,0,0)); d=ImageDraw.Draw(im)
     d.rounded_rectangle((90*k,6*k,990*k,162*k),28*k,fill=(10,12,10,244),outline=GREEN+(255,),width=5*k)
     f=fita("ROGÉRIO OTÁVIO",58*k,780*k); w=d.textlength("ROGÉRIO OTÁVIO",font=f); d.text(((W*k-w)/2,10*k),"ROGÉRIO OTÁVIO",font=f,fill=WHITE+(255,))
-    f2=I.MO(30*k,800); t2="ENGENHEIRO CIVIL"; w2=d.textlength(t2,font=f2); d.text(((W*k-w2)/2,78*k),t2,font=f2,fill=NEON+(255,))
-    t3="SECRETARIA MUNICIPAL DE INFRAESTRUTURA E URBANISMO"; f3=I.MO(24*k,700)
+    f2=I.MO(30*k,800); t2="ENGENHEIRO CIVIL · SETOR DE PROJETOS"; w2=d.textlength(t2,font=f2); d.text(((W*k-w2)/2,78*k),t2,font=f2,fill=NEON+(255,))
+    t3="SEMIU · SECRETARIA MUNICIPAL DE INFRAESTRUTURA E URBANISMO"; f3=I.MO(24*k,700)
     while f3.getlength(t3)>840*k: f3=I.MO(f3.size-1,700)
     w3=d.textlength(t3,font=f3); d.text(((W*k-w3)/2,118*k),t3,font=f3,fill=SILVER+(255,))
     return np.array(im.resize((W,170),Image.LANCZOS))
 import os
 LI=Image.open(B+'logos/icon_white.png').convert('RGBA'); LOGO=np.array(LI.resize((int(LI.width*72/LI.height),72),Image.LANCZOS))   # B discreto no canto
-BR_PATH=D+'brasao.png'
+BR_PATH=D+'brasao.png'; AZUL=(0,86,166)
 if os.path.exists(BR_PATH):
-    BI=Image.open(BR_PATH).convert('RGBA'); BRASAO=np.array(BI.resize((int(BI.width*150/BI.height),150),Image.LANCZOS))
+    BI=Image.open(BR_PATH).convert('RGBA'); hh=112; ww=int(BI.width*hh/BI.height); BI=BI.resize((ww,hh),Image.LANCZOS)
+    blue=Image.new('RGBA',BI.size,AZUL+(255,)); blue.putalpha(BI.getchannel('A'))
+    pan=Image.new('RGBA',(ww+56,hh+34),(0,0,0,0)); ImageDraw.Draw(pan).rounded_rectangle((0,0,ww+55,hh+33),24,fill=(255,255,255,255)); pan.alpha_composite(blue,(28,17)); BRASAO=np.array(pan)
 else: BRASAO=None
 CAPF=I.MO(66,800); MAP=I.city_map(W,2400)
 def groups(words):
@@ -117,7 +119,7 @@ def run(rid,R):
                     win=out[700:700+607].astype(np.float32); out[700:700+607]=(win*(1-a_)+patch*a_).astype(np.uint8)
             cv2.rectangle(out,(0,696),(W,700),NEON,-1); cv2.rectangle(out,(0,1307),(W,1311),NEON,-1)
             blend(out,TITLE,0,236,min(1,t/0.4)); blend(out,SEC[secat(t)],0,386,1.0); blend(out,PLATE,0,1530,1.0); blend(out,LOGO,W-LOGO.shape[1]-40,H-72-40,0.85)
-            if BRASAO is not None: blend(out,BRASAO,(W-BRASAO.shape[1])//2,1725,1.0); caption(out,t)
+            if BRASAO is not None: blend(out,BRASAO,(W-BRASAO.shape[1])//2,1722,1.0); caption(out,t)
             wr.stdin.write(out.tobytes()); n+=1
         rd.stdout.close(); rd.wait()
     wr.stdin.close(); wr.wait()
