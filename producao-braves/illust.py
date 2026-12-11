@@ -2,7 +2,7 @@ import math, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 B="/tmp/claude-0/-home-user-Braves-Bim-Field-/3f640666-8982-5ee9-9c23-19b2a7448cf6/scratchpad/edit-ia-pro/"
-BLACK=(10,12,10); GREEN=(0,166,81); DKGREEN=(0,84,42); NEON=(223,255,0); SILVER=(196,201,207); WHITE=(255,255,255); GRID=(22,48,32)
+BLACK=(10,12,10); GREEN=(0,102,204); DKGREEN=(0,52,112); NEON=(223,255,0); SILVER=(196,201,207); WHITE=(255,255,255); GRID=(20,38,62)
 def AN(sz): return ImageFont.truetype(B+"fontes/Anton-Regular.ttf",sz)
 def MO(sz,w=800):
     f=ImageFont.truetype(B+"fontes/Montserrat.ttf",sz)
@@ -70,7 +70,7 @@ def icon(name,S=200):
     elif name=="folha":
         P([(100,40),(150,70),(150,120),(100,160),(50,120),(50,70)]); L([(100,50),(100,170)],fill=GREEN+(255,),wd=int(5*u))
     elif name=="zonas":
-        R(40,44,100,100,fill=w); R(106,44,160,84,fill=n); R(106,90,160,156,fill=SILVER+(255,)); R(40,106,100,156,fill=(200,255,220,255))
+        R(40,44,100,100,fill=w); R(106,44,160,84,fill=n); R(106,90,160,156,fill=SILVER+(255,)); R(40,106,100,156,fill=(190,225,255,255))
     elif name=="fabrica":
         R(40,100,160,160); R(52,56,72,100); R(88,44,108,100); P([(120,100),(160,100),(120,70)]); E(46,34,76,56,fill=SILVER+(255,)); E(82,22,112,44,fill=SILVER+(255,))
     elif name=="ar":
@@ -115,7 +115,7 @@ def card(name):
     AN=lambda sz:_AN0(int(sz*1.3))
     if name=="lote":
         im,d=_card_base("LOTE 10x20"); f=AN(54)
-        d.rectangle((420,260,1720,1080),outline=WHITE+(255,),width=8,fill=(0,84,42,90))
+        d.rectangle((420,260,1720,1080),outline=WHITE+(255,),width=8,fill=(0,52,112,110))
         d.rectangle((420,260,1720,540),fill=(223,255,0,35)); 
         d.rectangle((700,640,1180,980),fill=SILVER+(60,),outline=SILVER+(255,),width=5); d.text((760,780),"CASA",font=f,fill=WHITE+(255,))
         for x in (760,880,1000): d.rectangle((x,626,x+60,656),fill=NEON+(255,))      # janelas
@@ -153,7 +153,7 @@ def card(name):
         d.line((1020,600,1140,700),fill=NEON+(255,),width=8)
     elif name=="fossa":
         im,d=_card_base("FOSSA × POÇO"); f=AN(56)
-        d.rectangle((240,300,1000,1080),outline=WHITE+(255,),width=7,fill=(0,84,42,70)); d.rectangle((1160,300,1920,1080),outline=WHITE+(255,),width=7,fill=(0,84,42,70))
+        d.rectangle((240,300,1000,1080),outline=WHITE+(255,),width=7,fill=(0,52,112,100)); d.rectangle((1160,300,1920,1080),outline=WHITE+(255,),width=7,fill=(0,52,112,100))
         d.ellipse((780,620,900,740),fill=GREEN+(255,),outline=WHITE+(255,),width=6); d.text((690,760),"POÇO",font=f,fill=WHITE+(255,))
         d.rectangle((1180,620,1300,740),fill=SILVER+(255,),outline=WHITE+(255,),width=6); d.text((1150,760),"FOSSA",font=f,fill=WHITE+(255,))
         d.text((300,330),"LOTE 1",font=AN(50),fill=SILVER+(255,)); d.text((1220,330),"LOTE 2",font=AN(50),fill=SILVER+(255,))
