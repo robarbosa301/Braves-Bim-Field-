@@ -26,7 +26,7 @@ O que o cliente já disse e o que se deduz:
 - **Empresa:** Braves Construções Eficientes. Escreva sempre **"Braves"** (nunca "Bravos"). O logo oficial está em `logos/` (versão branca com fundo transparente; o ícone do B sozinho é `icon_white.png`).
 - **Pessoa:** Rogério Otávio, Engenheiro Civil. Nome e cargo foram dados pelo cliente. **Nunca invente nome, cargo, slogan, handle ou número.**
 - **Chamada final:** "Chama no direct". **Sem número de WhatsApp na tela.** Se a fala já disser "toca no link da bio", mantém (o cliente aprovou).
-- **Cores:** azul-marinho de projeto (fundo com grade, `#091634` para `#050C22`), **ciano `#00E5FF`** (cor da marca nas legendas, linhas e anéis), **amarelo `#FFC400`** (destaque), branco, vermelho `#E10600` só para X, carimbos e riscos.
+- **Cores (CORRIGIDO pelo cliente em 11/12/2026):** **verde, amarelo neon, preto, prateado e branco.** O azul-marinho e o ciano usados nos vídeos anteriores foram suposição minha e NÃO são da marca. Use a paleta verde/amarelo neon/preto/prateado/branco em tudo novo (valores usados: verde `#00A651`, amarelo neon `#DFFF00`, preto `#0A0C0A`, prata `#C4C9CF`). Confirmar o tom exato do verde com o cliente. Logo branco funciona sobre preto.
 - **Fontes:** Anton (títulos, ganchos) e Montserrat 800 (legenda). Estão em `fontes/`.
 - **Onde usar o B do logo:** só no encerramento (logo completo e avatar do campo de comentário) e no círculo central da cena de apontamento. Não usar marca d'água do B nos quadros.
 
@@ -73,6 +73,10 @@ O que o cliente já disse e o que se deduz:
 17. **Título sobre rostos ou no topo da tela:** o topo (acima de y ~230) é coberto pela interface do Instagram/TikTok e o meio cobre as pessoas. Use a área segura livre de rostos (ex.: onde ficava a placa do nome).
 18. **Take longo de filmagem da reunião:** troque por simulação animada (chat, painel do projeto BIM, chips de aprovação) em vez de repetir o mesmo vídeo.
 19. **Modelo 3D repetido em todo vídeo:** varie (modelos A e B em `casa_bim.py`) e mostre as disciplinas BIM (estrutura, arquitetura, hidrossanitário, elétrica, compatibilização).
+
+## 3.0 Vídeos institucionais (Plano Diretor)
+- Discurso em vídeo longo: transcrever, mapear **setores/assuntos**, gerar Reels por assunto. Scripts: `reels.py` (cortes), `cortar.py`, `illust.py` (fundo de planta de zoneamento, ícones e cartões ilustrados), `montar_plen2.py`. Faixa "SETORES ABORDADOS" com ícone, cartão ilustrado quando o tema é citado, legenda com palavra falada em amarelo neon, placa do nome, logo Braves.
+- Cortar pausas (silêncio > 0,26 s) e fillers ("né", "é..."). Confirme nomes próprios com o cliente.
 
 ## 3.1 Vídeos novos (reunião com o cliente) e versão estilo game
 - **Vídeo 3 "Projeto feito junto com o cliente":** `gera_reuniao.py` gera `montar_reuniao.py` (cortes sem a mulher, legenda estilo C, simulação da conversa com painel BIM). Áudio e capa: `mix_reuniao.py`, `capa_reuniao.py`, `intro_reuniao.py`.

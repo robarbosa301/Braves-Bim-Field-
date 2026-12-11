@@ -1,0 +1,120 @@
+import json, subprocess, sys, unicodedata
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont
+import illust as I
+D="/tmp/claude-0/-home-user-Braves-Bim-Field-/3f640666-8982-5ee9-9c23-19b2a7448cf6/scratchpad/plenaria/"
+B="/tmp/claude-0/-home-user-Braves-Bim-Field-/3f640666-8982-5ee9-9c23-19b2a7448cf6/scratchpad/edit-ia-pro/"
+V=D+"plenaria.mp4"; W,H,FPS=1080,1920,30; k=2
+BLACK,GREEN,NEON,SILVER,WHITE=I.BLACK,I.GREEN,I.NEON,I.SILVER,I.WHITE
+CARDS={"r01_crescimento":[("pessoas","pop",3.4)],"r02_tecnica":[("empirismo","tec",3.6)],"r03_lote10x20":[("10x20","lote",4.2)],
+ "r04_zoneamento":[("zoneamento","zona",3.8)],"r05_industria":[("industrial","ind",4.0)],"r06_fossa_poco":[("15","fossa",4.2)],"r07_torres":[("torre","torre",4.0)]}
+def norm(s): return unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode().strip(" ,.?!…-")
+def fita(t,sz,maxw):
+    f=I.AN(sz)
+    while f.getlength(t)>maxw and sz>16: sz-=2; f=I.AN(sz)
+    return f
+def blend(out,lay,x,y,a=1.0):
+    h,w=lay.shape[:2]; y0=max(0,y); y1=min(H,y+h)
+    if y1<=y0: return
+    r=out[y0:y1,x:x+w].astype(np.float32); l=lay[y0-y:y1-y]; al=l[...,3:4].astype(np.float32)/255*a
+    out[y0:y1,x:x+w]=(r*(1-al)+l[...,:3]*al).astype(np.uint8)
+def layer_title(t):
+    im=Image.new("RGBA",(W*k,150*k),(0,0,0,0)); d=ImageDraw.Draw(im)
+    d.rounded_rectangle((70*k,24*k,1010*k,144*k),30*k,fill=GREEN+(255,)); d.rounded_rectangle((70*k,6*k,1010*k,126*k),30*k,fill=NEON+(255,))
+    f=fita(t,84*k,860*k); w=d.textlength(t,font=f); d.text(((W*k-w)/2,(66*k)-f.size*0.58),t,font=f,fill=BLACK+(255,))
+    return np.array(im.resize((W,150),Image.LANCZOS))
+def layer_sectors(secs,active):
+    im=Image.new("RGBA",(W*k,230*k),(0,0,0,0)); d=ImageDraw.Draw(im)
+    ic=Image.fromarray(I.icon(I.ICON_OF.get(secs[active],"mapa"),200)).resize((190*k,190*k),Image.LANCZOS); im.alpha_composite(ic,(60*k,14*k))
+    X0=290*k; MAXW=720*k
+    f0=I.MO(26*k,800); d.text((X0,0),"SETORES ABORDADOS",font=f0,fill=NEON+(255,))
+    f=I.AN(38*k); pads=22*k; gap=14*k; rows=[[]]; wid=[0]
+    for i,s_ in enumerate(secs):
+        pw=d.textlength(s_,font=f)+2*pads
+        if wid[-1]+pw+(gap if rows[-1] else 0)>MAXW: rows.append([]); wid.append(0)
+        wid[-1]+=pw+(gap if rows[-1] else 0); rows[-1].append((i,s_,pw))
+    y=44*k
+    for r in rows:
+        x=X0
+        for (i,s_,pw) in r:
+            on=(i==active)
+            d.rounded_rectangle((x,y,x+pw,y+64*k),22*k,fill=(GREEN if on else (10,12,10))+(255,) if on else (10,12,10,240),outline=(NEON if on else SILVER)+(255,),width=4*k)
+            d.text((x+pads,y+8*k),s_,font=f,fill=WHITE+(255,)); x+=pw+gap
+        y+=76*k
+    return np.array(im.resize((W,230),Image.LANCZOS))
+def layer_plate():
+    im=Image.new("RGBA",(W*k,110*k),(0,0,0,0)); d=ImageDraw.Draw(im)
+    d.rounded_rectangle((130*k,6*k,950*k,100*k),26*k,fill=(10,12,10,242),outline=GREEN+(255,),width=5*k)
+    f=fita("ROGÉRIO OTÁVIO",44*k,640*k); d.text((170*k,8*k),"ROGÉRIO OTÁVIO",font=f,fill=WHITE+(255,))
+    t="ENGENHEIRO CIVIL · AUDIÊNCIA PÚBLICA 09/12/2026"; f2=I.MO(25*k,700)
+    while f2.getlength(t)>740*k: f2=I.MO(f2.size-2,700)
+    d.text((170*k,64*k),t,font=f2,fill=NEON+(255,)); return np.array(im.resize((W,110),Image.LANCZOS))
+LI=Image.open(B+'logos/word_white.png').convert('RGBA'); LOGO=np.array(LI.resize((440,int(LI.height*440/LI.width)),Image.LANCZOS))
+CAPF=I.MO(66,800); MAP=I.city_map(W,2400)
+def groups(words):
+    G=[]; i=0
+    while i<len(words):
+        n=1
+        while i+n<len(words) and n<3 and sum(CAPF.getlength(x['w'].upper()) for x in words[i:i+n+1])+22*n<=900: n+=1
+        G.append(words[i:i+n]); i+=n
+    return G
+def run(rid,R):
+    subs=R['subs']; words=R['words']; TOTAL=subs[-1]['o1']; PLATE=layer_plate(); TITLE=layer_title(R['title'])
+    SEC=[layer_sectors(R['sectors'],i) for i in range(len(R['sectors']))]; GR=groups(words)
+    gstart=[g[0]['s'] for g in GR]; gend=[(GR[i+1][0]['s'] if i+1<len(GR) else g[-1]['e']+0.15) for i,g in enumerate(GR)]
+    gend=[min(e,gstart[i]+(g[-1]['e']-g[0]['s'])+0.5) for i,(e,g) in enumerate(zip(gend,GR))]
+    cards=[]
+    for (trig,name,dur) in CARDS.get(rid,[]):
+        t0=next((w['s'] for w in words if norm(w['w'])==trig),None)
+        if t0 is not None: cards.append((max(0.4,t0-0.2),dur,I.card(name)))
+    def caption(out,t,y=1395):
+        gi=next((i for i,g in enumerate(GR) if gstart[i]<=t<gend[i]),None)
+        if gi is None: return
+        g=GR[gi]; sp=22; ws=[CAPF.getlength(x['w'].upper()) for x in g]; tot=sum(ws)+sp*(len(g)-1)
+        im=Image.new("RGBA",(W,150),(0,0,0,0)); d=ImageDraw.Draw(im); x=(W-tot)/2
+        for j,(wd,wi) in enumerate(zip(g,ws)):
+            nxt=g[j+1]['s'] if j+1<len(g) else gend[gi]; on=wd['s']<=t<nxt
+            if on: d.rounded_rectangle((x-16,18,x+wi+16,112),24,fill=NEON+(255,))
+            d.text((x,26),wd['w'].upper(),font=CAPF,fill=(BLACK if on else WHITE)+(255,),stroke_width=0 if on else 5,stroke_fill=BLACK+(255,)); x+=wi+sp
+        blend(out,np.array(im),0,y)
+    def secat(t):
+        cur=words[0]['sec']
+        for w in words:
+            if w['s']<=t: cur=w['sec']
+            else: break
+        return cur
+    out_path=D+f"{rid}_v2_semaudio.mp4"
+    wr=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-crf","18","-pix_fmt","yuv420p",out_path],stdin=subprocess.PIPE)
+    fsz=1080*607*3; n=0
+    for pi,c in enumerate(subs):
+        n_target=int(round(c['o1']*FPS)); nfr=max(1,n_target-int(round(c['o0']*FPS)))
+        rd=subprocess.Popen(["ffmpeg","-loglevel","error","-ss",str(c['s']),"-t",str(c['e']-c['s']+0.3),"-i",V,"-vf","crop=576:324:0:462,scale=1080:607:flags=lanczos,unsharp=5:5:0.7:5:5:0.0,fps=30","-f","rawvideo","-pix_fmt","bgr24","-"],stdout=subprocess.PIPE)
+        last=None; z0=1.0 if pi%2==0 else 1.07
+        while n<n_target:
+            buf=rd.stdout.read(fsz)
+            if len(buf)==fsz: last=np.frombuffer(buf,np.uint8).reshape(607,1080,3)
+            if last is None: last=np.zeros((607,1080,3),np.uint8)
+            f=last.astype(np.float32); f[...,2]*=0.97; f[...,1]*=1.05; f[...,0]*=0.99; fr=np.clip(f,0,255).astype(np.uint8)
+            frac=(n-int(round(c['o0']*FPS)))/nfr; z=z0+0.025*frac
+            if z>1.001:
+                hh,ww=fr.shape[:2]; ch,cw=int(hh/z),int(ww/z); y0=max(0,(hh-ch)//2-int(0.03*hh)); x0=(ww-cw)//2
+                fr=cv2.resize(fr[y0:y0+ch,x0:x0+cw],(ww,hh),interpolation=cv2.INTER_CUBIC)
+            rgb=cv2.cvtColor(fr,cv2.COLOR_BGR2RGB); t=n/FPS
+            off=int(t*14)%(2400-H); bg=MAP[off:off+H].astype(np.float32)
+            out=(bg*0.40+np.array(BLACK,np.float32)*0.60).astype(np.uint8)
+            out[700:700+607]=rgb
+            for (ct,cd,cim) in cards:
+                if ct<=t<ct+cd:
+                    e=min(1,(t-ct)/0.25,(ct+cd-t)/0.25); e=max(0,e); sl=int((1-e)*140)
+                    patch=cim[...,:3].astype(np.float32); a_=e
+                    win=out[700:700+607].astype(np.float32); out[700:700+607]=(win*(1-a_)+patch*a_).astype(np.uint8)
+            cv2.rectangle(out,(0,696),(W,700),NEON,-1); cv2.rectangle(out,(0,1307),(W,1311),NEON,-1)
+            blend(out,TITLE,0,236,min(1,t/0.4)); blend(out,SEC[secat(t)],0,386,1.0); blend(out,PLATE,0,1540,1.0); blend(out,LOGO,(W-LOGO.shape[1])//2,1700,1.0); caption(out,t)
+            wr.stdin.write(out.tobytes()); n+=1
+        rd.stdout.close(); rd.wait()
+    wr.stdin.close(); wr.wait()
+    subprocess.run(["ffmpeg","-loglevel","error","-y","-i",out_path,"-i",D+f"{rid}.wav","-c:v","copy","-c:a","aac","-b:a","160k","-ar","44100","-movflags","+faststart","-shortest",D+f"Reel2_{rid}.mp4"],check=True)
+    print(rid,"ok",round(TOTAL,1),"s",len(cards),"cartões")
+if __name__=="__main__":
+    ALL=json.load(open(D+"cortes_all.json"))
+    for rid in sys.argv[1:] or ALL: run(rid,ALL[rid])
