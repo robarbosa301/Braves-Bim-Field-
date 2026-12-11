@@ -51,7 +51,12 @@ def layer_plate():
     while f3.getlength(t3)>840*k: f3=I.MO(f3.size-1,700)
     w3=d.textlength(t3,font=f3); d.text(((W*k-w3)/2,118*k),t3,font=f3,fill=SILVER+(255,))
     return np.array(im.resize((W,170),Image.LANCZOS))
-LI=Image.open(B+'logos/icon_white.png').convert('RGBA'); LOGO=np.array(LI.resize((int(LI.width*150/LI.height),150),Image.LANCZOS))
+import os
+LI=Image.open(B+'logos/icon_white.png').convert('RGBA'); LOGO=np.array(LI.resize((int(LI.width*72/LI.height),72),Image.LANCZOS))   # B discreto no canto
+BR_PATH=D+'brasao.png'
+if os.path.exists(BR_PATH):
+    BI=Image.open(BR_PATH).convert('RGBA'); BRASAO=np.array(BI.resize((int(BI.width*150/BI.height),150),Image.LANCZOS))
+else: BRASAO=None
 CAPF=I.MO(66,800); MAP=I.city_map(W,2400)
 def groups(words):
     G=[]; i=0
@@ -111,7 +116,8 @@ def run(rid,R):
                     patch=cim[...,:3].astype(np.float32); a_=e
                     win=out[700:700+607].astype(np.float32); out[700:700+607]=(win*(1-a_)+patch*a_).astype(np.uint8)
             cv2.rectangle(out,(0,696),(W,700),NEON,-1); cv2.rectangle(out,(0,1307),(W,1311),NEON,-1)
-            blend(out,TITLE,0,236,min(1,t/0.4)); blend(out,SEC[secat(t)],0,386,1.0); blend(out,PLATE,0,1530,1.0); blend(out,LOGO,(W-LOGO.shape[1])//2,1725,1.0); caption(out,t)
+            blend(out,TITLE,0,236,min(1,t/0.4)); blend(out,SEC[secat(t)],0,386,1.0); blend(out,PLATE,0,1530,1.0); blend(out,LOGO,W-LOGO.shape[1]-40,H-72-40,0.85)
+            if BRASAO is not None: blend(out,BRASAO,(W-BRASAO.shape[1])//2,1725,1.0); caption(out,t)
             wr.stdin.write(out.tobytes()); n+=1
         rd.stdout.close(); rd.wait()
     wr.stdin.close(); wr.wait()
