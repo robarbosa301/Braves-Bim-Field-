@@ -114,14 +114,24 @@ _AN0=AN
 def card(name):
     AN=lambda sz:_AN0(int(sz*1.3))
     if name=="lote":
-        im,d=_card_base("LOTE 10x20"); f=AN(54)
-        d.rectangle((420,260,1720,1080),outline=WHITE+(255,),width=8,fill=(0,52,112,110))
-        d.rectangle((420,260,1720,540),fill=(255,255,255,35)); 
-        d.rectangle((700,640,1180,980),fill=SILVER+(60,),outline=SILVER+(255,),width=5); d.text((760,780),"CASA",font=f,fill=WHITE+(255,))
-        for x in (760,880,1000): d.rectangle((x,626,x+60,656),fill=NEON+(255,))      # janelas
-        d.text((1230,300),"ÁREA PERMEÁVEL",font=AN(46),fill=NEON+(255,)); d.rectangle((1500,720,1660,860),fill=GREEN+(255,),outline=WHITE+(255,),width=5); d.text((1470,880),"FOSSA",font=AN(46),fill=WHITE+(255,))
-        d.rectangle((440,640,520,720),outline=SILVER+(255,),width=4); d.text((430,730),"JANELAS",font=AN(40),fill=SILVER+(255,))
-        _dim(d,420,200,1720,200,"20 m",AN(60)); _dim(d,340,260,340,1080,"10 m",AN(60),vertical=True)
+        im,d=_card_base("LOTE 10x20")
+        L0,L1,T,Bt=700,1900,270,1090          # nosso lote (20 m x 10 m)
+        d.rectangle((L0,T,L1,Bt),outline=WHITE+(255,),width=8,fill=(0,52,112,110))
+        d.rectangle((L0,T,L1,T+190),fill=(255,255,255,40))                                   # área permeável (frente)
+        d.text((L0+340,T+55),"ÁREA PERMEÁVEL",font=AN(46),fill=WHITE+(255,))
+        d.rectangle((120,T,L0,Bt),outline=SILVER+(255,),width=6,fill=(160,196,238,25))       # lote vizinho
+        d.text((170,T+20),"VIZINHO",font=AN(44),fill=SILVER+(255,))
+        d.line((L0,T,L0,Bt),fill=WHITE+(255,),width=10)
+        # casas
+        d.rectangle((900,560,1560,990),outline=WHITE+(255,),width=7,fill=(160,196,238,50)); d.text((1090,740),"CASA",font=AN(60),fill=WHITE+(255,))
+        d.rectangle((300,560,620,990),outline=SILVER+(255,),width=7,fill=(160,196,238,30)); d.text((380,740),"CASA",font=AN(52),fill=SILVER+(255,))
+        # janelas EMBUTIDAS nas paredes que se enfrentam
+        for y0 in (620,860): d.rectangle((888,y0,912,y0+90),fill=WHITE+(255,)); d.rectangle((608,y0,632,y0+90),fill=WHITE+(255,))
+        d.line((632,720,888,720),fill=WHITE+(255,),width=5); d.polygon([(632,720),(660,704),(660,736)],fill=WHITE+(255,)); d.polygon([(888,720),(860,704),(860,736)],fill=WHITE+(255,))
+        d.text((560,1108),"JANELAS FRENTE A FRENTE",font=AN(44),fill=WHITE+(255,))
+        # fossa
+        d.rectangle((1640,780,1800,920),fill=SILVER+(255,),outline=WHITE+(255,),width=5); d.text((1630,935),"FOSSA",font=AN(44),fill=WHITE+(255,))
+        _dim(d,L0,215,L1,215,"20 m",AN(60)); _dim(d,L1+60,T,L1+60,Bt,"",AN(10),vertical=True); d.text((L1-10,Bt+14),"10 m",font=AN(52),fill=WHITE+(255,))
     elif name=="zona":
         im,d=_card_base("ZONEAMENTO"); f=AN(52)
         zones=[((160,230,820,660),GREEN,"RESIDENCIAL"),((860,230,1500,660),NEON,"COMERCIAL"),((1540,230,2020,1090),SILVER,"INDUSTRIAL"),((160,700,1500,1090),DKGREEN,"RESIDENCIAL")]
