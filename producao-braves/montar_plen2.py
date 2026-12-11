@@ -6,7 +6,7 @@ D="/tmp/claude-0/-home-user-Braves-Bim-Field-/3f640666-8982-5ee9-9c23-19b2a7448c
 B="/tmp/claude-0/-home-user-Braves-Bim-Field-/3f640666-8982-5ee9-9c23-19b2a7448cf6/scratchpad/edit-ia-pro/"
 V=D+"plenaria.mp4"; W,H,FPS=1080,1920,30; k=2
 BLACK,GREEN,NEON,SILVER,WHITE=I.BLACK,I.GREEN,I.NEON,I.SILVER,I.WHITE
-CARDS={"r01_crescimento":[("pessoas","pop",3.4)],"r02_tecnica":[("empirismo","tec",3.6)],"r03_lote10x20":[("10x20","lote",4.2)],
+CARDS={"r01_crescimento":[("pessoas","pop",3.4)],"r02_tecnica":[("empirismo","tec",3.6)],"r03_lote10x20":[("10x20","indices",4.6,1,-0.3),("janelas","lote",5.3,0,0.35),("permeável","tp",4.6,0,-0.1)],
  "r04_zoneamento":[("zoneamento","zona",3.8)],"r05_industria":[("industrial","ind",4.0)],"r06_fossa_poco":[("15","fossa",4.2)],"r07_torres":[("torre","torre",4.0)]}
 def norm(s): return unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode().strip(" ,.?!…-")
 def fita(t,sz,maxw):
@@ -73,9 +73,10 @@ def run(rid,R):
     gstart=[g[0]['s'] for g in GR]; gend=[(GR[i+1][0]['s'] if i+1<len(GR) else g[-1]['e']+0.15) for i,g in enumerate(GR)]
     gend=[min(e,gstart[i]+(g[-1]['e']-g[0]['s'])+0.5) for i,(e,g) in enumerate(zip(gend,GR))]
     cards=[]
-    for (trig,name,dur) in CARDS.get(rid,[]):
-        t0=next((w['s'] for w in words if norm(w['w'])==trig),None)
-        if t0 is not None: cards.append((max(0.4,t0-0.2),dur,I.card(name)))
+    for ent in CARDS.get(rid,[]):
+        trig,name,dur=ent[:3]; occ=ent[3] if len(ent)>3 else 0; dl=ent[4] if len(ent)>4 else 0.0
+        ts_=[w['s'] for w in words if norm(w['w'])==norm(trig)]
+        if len(ts_)>occ: cards.append((max(0.4,ts_[occ]-0.2+dl),dur,I.card(name)))
     def caption(out,t,y=1395):
         gi=next((i for i,g in enumerate(GR) if gstart[i]<=t<gend[i]),None)
         if gi is None: return

@@ -110,6 +110,25 @@ def _dim(d,x0,y0,x1,y1,label,f,vertical=False):
     tw=f.getlength(label)
     if vertical: d.text((x0-210,(y0+y1)/2-40),label,font=f,fill=NEON+(255,))
     else: d.text(((x0+x1)/2-tw/2,y0-70),label,font=f,fill=NEON+(255,))
+
+def _wrap(d,t,f,maxw):
+    words=t.split(); lines=[]; cur=""
+    for w in words:
+        trial=(cur+" "+w).strip()
+        if d.textlength(trial,font=f)<=maxw: cur=trial
+        else: lines.append(cur); cur=w
+    if cur: lines.append(cur)
+    return lines
+def _col(d,x0,x1,title,formula,example,drawfn):
+    cw=x1-x0
+    d.rounded_rectangle((x0,200,x1,1150),24,fill=(0,52,112,120),outline=SILVER+(255,),width=5)
+    drawfn(d,x0+30,250,cw-60,330)
+    y=610
+    for ln in _wrap(d,title,AN2(66),cw-50): d.text((x0+28,y),ln,font=AN2(66),fill=WHITE+(255,)); y+=78
+    y+=8
+    for ln in _wrap(d,formula,MO(38,700),cw-50): d.text((x0+28,y),ln,font=MO(38,700),fill=WHITE+(255,)); y+=50
+    d.rounded_rectangle((x0+20,1020,x1-20,1125),18,fill=WHITE+(255,)); d.text((x0+44,1034),example,font=AN2(66),fill=BLACK+(255,))
+def AN2(sz): return AN(sz)
 _AN0=AN
 def card(name):
     AN=lambda sz:_AN0(int(sz*1.3))
@@ -177,6 +196,30 @@ def card(name):
             x=240+i*250; d.polygon([(x,880),(x+90,790),(x+180,880)],fill=GREEN+(255,)); d.rectangle((x+14,880,x+166,1080),fill=GREEN+(170,),outline=WHITE+(255,),width=4)
         d.text((220,390),"CASAS",font=AN(72),fill=WHITE+(255,)); d.text((1100,1100-40),"",font=AN(10)); d.text((1160,200),"TORRE DE TRANSMISSÃO",font=AN(56),fill=NEON+(255,))
         d.line((1000,860,1260,860),fill=NEON+(255,),width=7); d.text((980,770),"QUEM RESOLVE?",font=AN(54),fill=NEON+(255,))
+    elif name=="indices":
+        im,d=_card_base("ÍNDICES: EXEMPLO DE UM LOTE 10x20 (200 m²)")
+        def to(d,x,y,w,h):
+            d.rectangle((x,y,x+w,y+h),outline=WHITE+(255,),width=6,fill=(0,52,112,160)); d.rectangle((x+w*0.12,y+h*0.30,x+w*0.80,y+h*0.86),fill=WHITE+(190,),outline=WHITE+(255,),width=4); d.text((x+w*0.30,y+h*0.52),"CASA",font=AN(50),fill=BLACK+(255,))
+        def ca(d,x,y,w,h):
+            for i in range(2):
+                d.rectangle((x+w*0.16,y+h*(0.58-i*0.30),x+w*0.84,y+h*(0.88-i*0.30)),fill=WHITE+(190,),outline=WHITE+(255,),width=4); d.text((x+w*0.30,y+h*(0.64-i*0.30)),f"{i+1}º PAV.",font=AN(44),fill=BLACK+(255,))
+            d.rectangle((x,y,x+w,y+h),outline=WHITE+(255,),width=6)
+        def tp(d,x,y,w,h):
+            d.rectangle((x,y,x+w,y+h),outline=WHITE+(255,),width=6,fill=(0,52,112,160)); d.rectangle((x+w*0.12,y+h*0.20,x+w*0.80,y+h*0.62),fill=SILVER+(120,),outline=WHITE+(255,),width=4)
+            d.rectangle((x+w*0.12,y+h*0.70,x+w*0.80,y+h*0.92),fill=(205,228,255,230),outline=WHITE+(255,),width=4); d.text((x+w*0.2,y+h*0.745),"PERMEÁVEL",font=AN(32),fill=BLACK+(255,))
+        _col(d,50,720,"TAXA DE OCUPAÇÃO","área que a casa ocupa no terreno ÷ área do lote","120 ÷ 200 = 60%",to)
+        _col(d,745,1415,"COEF. DE APROVEITAMENTO","área construída total (todos os pavimentos) ÷ área do lote","240 ÷ 200 = 1,2",ca)
+        _col(d,1440,2110,"TAXA DE PERMEABILIDADE","área livre que deixa a água infiltrar ÷ área do lote","40 ÷ 200 = 20%",tp)
+        d.text((60,1160),"VALORES DE EXEMPLO PARA EXPLICAR. NÃO SÃO OS ÍNDICES DO PLANO.",font=MO(28,700),fill=SILVER+(255,))
+    elif name=="tp":
+        im,d=_card_base("TAXA DE PERMEABILIDADE")
+        d.rectangle((260,260,1100,1080),outline=WHITE+(255,),width=8,fill=(0,52,112,120)); d.rectangle((340,320,1020,720),fill=SILVER+(110,),outline=WHITE+(255,),width=5); d.text((540,480),"CONSTRUÍDO",font=AN(56),fill=WHITE+(255,))
+        d.rectangle((340,780,1020,1010),fill=(205,228,255,225),outline=WHITE+(255,),width=5); d.text((470,860),"ÁREA PERMEÁVEL",font=AN(60),fill=BLACK+(255,))
+        for i in range(5):
+            x=1280+i*150; d.polygon([(x,400),(x+40,470),(x-40,470)],fill=WHITE+(255,)); d.ellipse((x-40,430,x+40,510),fill=WHITE+(255,))
+            d.line((x,540,x,700),fill=SILVER+(255,),width=6)
+        d.text((1230,760),"A ÁGUA DA CHUVA INFILTRA",font=AN(58),fill=WHITE+(255,)); d.text((1230,850),"NO TERRENO",font=AN(58),fill=WHITE+(255,))
+        d.rounded_rectangle((1210,950,2120,1100),20,fill=WHITE+(255,)); d.text((1240,968),"40 ÷ 200 = 20%",font=AN(60),fill=BLACK+(255,)); d.text((1240,1050),"EXEMPLO ILUSTRATIVO",font=MO(26,700),fill=BLACK+(255,))
     elif name=="resumo":
         im,d=_card_base("O QUE O PLANO PREVÊ"); 
     return np.array(im.convert('RGBA').resize((1080,607),Image.LANCZOS))
