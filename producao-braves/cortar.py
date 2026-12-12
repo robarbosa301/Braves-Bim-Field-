@@ -10,7 +10,10 @@ ne=json.load(open(D+"trans_ne.json")); NEW=[w for s in ne for w in s['w']]
 WORDS=[w for w in WORDS if not (289.5<=w['s']<=292.0 and w['w'].strip() in ('a','norma'))]
 WORDS+= [dict(w=' a',s=290.66,e=291.14),dict(w=' norma',s=291.14,e=291.82)]
 WORDS.sort(key=lambda w:w['s'])
-EXCL=[(289.12,290.62)]
+EXCL=[(289.12,290.62),(141.84,142.96),(143.48,145.22),(74.10,76.86)]
+WORDS=[w for w in WORDS if not any(x<=(w['s']+w['e'])/2<=y for x,y in EXCL)]
+WORDS+=[dict(w=' o',s=141.78,e=141.84),dict(w=' se',s=145.22,e=145.30),dict(w=' eu',s=145.30,e=145.34)]
+WORDS.sort(key=lambda w:w['s'])
 def norm(s): return unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode().strip(" ,.?!…-")
 FILL=[]
 for i,w in enumerate(NEW):
@@ -30,6 +33,7 @@ for rid,title,sect,trig,pieces in REELS:
         s2=valley(ws[0]['s'],-0.05,0.02); e2=valley(ws[-1]['e'],-0.02,0.10)
         keep=np.zeros(int(e2*100)+2,bool); keep[int(s2*100):int(e2*100)]=True
         for (xs,xe) in EXCL:
+            xs=valley(xs,-0.05,0.05); xe=valley(xe,-0.05,0.05)
             if xe>s2 and xs<e2: keep[max(0,int(xs*100)):int(xe*100)]=False
         for (fs,fe) in FILL:
             if fe>s2 and fs<e2: keep[max(0,int((fs-0.02)*100)):int((fe+0.03)*100)+1]=False

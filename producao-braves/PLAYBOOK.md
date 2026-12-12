@@ -83,6 +83,9 @@ O que o cliente já disse e o que se deduz:
 
 - **Lotes vizinhos são desenhados LADO A LADO, lotes 10x20 em pé (10 m de frente para a rua, 20 m de fundo), divisa em comum no lado de 20 m**, nunca um de frente para o outro. Problemas típicos: fossa de um lote ao lado do poço/caixa d'água do outro; casa com parede na divisa e janela abrindo para o terreno do vizinho.
 
+- **Cores de destaque nas animações (pedido do cliente):** base azul e branco da gestão, mais **vermelho** (problema/conflito), **verde** (solução/permeável/ok) e **magenta** (indicadores, anéis, números). Sempre há animação ambiente (varredura e pulso) para a tela nunca ficar parada.
+- **Gagueira:** cortar tentativas repetidas e hesitações (lista `EXCL` em `cortar.py`); manter a tentativa limpa. Não geramos voz sintética.
+
 ## 3.1 Vídeos novos (reunião com o cliente) e versão estilo game
 - **Vídeo 3 "Projeto feito junto com o cliente":** `gera_reuniao.py` gera `montar_reuniao.py` (cortes sem a mulher, legenda estilo C, simulação da conversa com painel BIM). Áudio e capa: `mix_reuniao.py`, `capa_reuniao.py`, `intro_reuniao.py`.
 - **Vídeo 4 versão game:** `gera_game.py` gera `montar_game.py` a partir do vídeo 3 (HUD de objetivo, habilidades desbloqueadas, MISSÃO CUMPRIDA). Capa estilo GTA VI em `capa_game.py` (céu de pôr do sol, palmeiras, skyline, foto **natural**). É só inspiração visual: sem logo, nome ou arte do jogo (propriedade intelectual). Áudio: `mix_game.py`.

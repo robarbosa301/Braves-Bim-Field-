@@ -4,6 +4,9 @@ from PIL import Image, ImageDraw
 import illust as I
 W2,H2=2160,1214
 BLACK,BLUE,DK,WHITE,LB=I.BLACK,I.GREEN,I.DKGREEN,(255,255,255),I.SILVER
+RED=(239,45,66); GRN=(34,197,94); MAG=(236,0,140)
+BAD=('NÃO','MENOS','IMPOSSÍVEL','PREJUD','SOFRE','VALE O TODO','SEM ORDEM','SOBRECARREGADO','JANELA PARA')
+GOOD=('PERMEÁVEL','PERMEABILIDADE','APROVAÇÃO','REGULARIZAÇÃO','INFILTRA','MÍNIMO','INTEGRAR','TÉCNICA E')
 ICE=(205,228,255)
 def norm(s): return unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode().strip(" ,.?!…-'")
 def ease(p): p=max(0.0,min(1.0,p)); return 1-(1-p)**3
@@ -23,11 +26,16 @@ def rect(t0,box,fill=None,line=WHITE,w=6,dur=.5,wipe=True,fa=1.0):
         if line is not None: d.rectangle((x0,y0,xx,y1),outline=col(line,min(1,p*2)),width=w)
     return El(t0,dur,fn)
 def text(t0,xy,s,size=70,color=WHITE,dur=.4,anchor="la",font=None):
+    if color==WHITE and any(k in s for k in ('NÃO POSSO','SOBRECARREGADO','COMO EVITAR','QUEM RESOLVE','PREJUDICANDO')): color=RED
+    elif color==WHITE and any(k in s for k in ('MAIS DIREÇÃO','INFILTRA')): color=GRN
     def fn(d,im,p,t):
         f=font or I.AN(int(size*1.3)); x,y=xy
         d.text((x,y+(1-p)*24),s,font=f,fill=col(color,p),anchor=anchor)
     return El(t0,dur,fn)
 def tag(t0,xy,s,size=54,bg=WHITE,fg=BLACK,dur=.4,anchor="mm"):
+    if bg==WHITE:
+        if any(k in s for k in BAD): bg,fg=RED,WHITE
+        elif any(k in s for k in GOOD): bg,fg=GRN,WHITE
     fsz=int(size*1.3)
     def fn(d,im,p,t):
         f=I.AN(fsz); tw=f.getlength(s); x,y=xy
@@ -36,6 +44,7 @@ def tag(t0,xy,s,size=54,bg=WHITE,fg=BLACK,dur=.4,anchor="mm"):
         d.text((x0,y+(1-p)*20),s,font=f,fill=col(fg,p),anchor="lm")
     return El(t0,dur,fn)
 def line(t0,p0,p1,color=WHITE,w=8,dur=.6,head=False,dash=False):
+    if head and color==WHITE: color=MAG
     def fn(d,im,p,t):
         x=p0[0]+(p1[0]-p0[0])*p; y=p0[1]+(p1[1]-p0[1])*p
         d.line((p0[0],p0[1],x,y),fill=col(color,1),width=w)
@@ -43,7 +52,8 @@ def line(t0,p0,p1,color=WHITE,w=8,dur=.6,head=False,dash=False):
             a=math.atan2(p1[1]-p0[1],p1[0]-p0[0]); L=42
             d.polygon([(p1[0],p1[1]),(p1[0]-L*math.cos(a-.45),p1[1]-L*math.sin(a-.45)),(p1[0]-L*math.cos(a+.45),p1[1]-L*math.sin(a+.45))],fill=col(color,1))
     return El(t0,dur,fn)
-def ring(t0,c,r,hold=2.0,color=WHITE):
+def ring(t0,c,r,hold=2.0,color=None):
+    color=color or MAG
     def fn(d,im,p,t):
         age=t-t0
         if age>hold: return
@@ -55,6 +65,7 @@ def icon(t0,xy,name,size=200,dur=.45):
         s=int(size*(0.5+0.5*p)); ic=icon_img(name,max(8,s)); im.paste(ic,(int(xy[0]-s/2),int(xy[1]-s/2)),ic.split()[3].point(lambda v:int(v*min(1,p*1.6))))
     return El(t0,dur,fn)
 def counter(t0,xy,a,b,fmt,size=110,color=WHITE,dur=1.0,anchor="la"):
+    if color==WHITE: color=MAG
     def fn(d,im,p,t):
         v=a+(b-a)*p; d.text(xy,fmt.format(v),font=I.AN(size),fill=col(color,min(1,p*3)),anchor=anchor)
     return El(t0,dur,fn)
@@ -65,6 +76,12 @@ def drops(t0,x0,x1,y0,y1,n=7,color=ICE):
             ph=((t-t0)*0.9+i/n)%1.0; x=x0+(x1-x0)*(i+0.5)/n; y=y0+(y1-y0)*ph
             d.ellipse((x-14,y-14,x+14,y+14),fill=col(color,1-ph*0.6)); d.polygon([(x,y-44),(x-12,y-12),(x+12,y-12)],fill=col(color,1-ph*0.6))
     return El(t0,0.01,fn)
+
+def ambient(d,t):
+    x=int((t*520)%(W2+400))-200; d.rectangle((x,40,x+10,H2-40),fill=(255,255,255,26))
+    r=16+7*math.sin(t*6); d.ellipse((2070-r,100-r,2070+r,100+r),fill=MAG+(255,))
+    for i in range(3):
+        a=(t*1.2+i/3)%1.0; rr=20+60*a; d.ellipse((2070-rr,100-rr,2070+rr,100+rr),outline=MAG+(int(200*(1-a)),),width=4)
 class Page:
     def __init__(s,t_in,t_out,title,els,grid=True):
         s.t_in,s.t_out,s.title,s.els=t_in,t_out,title,els
@@ -80,6 +97,7 @@ class Page:
             if t<e.t0: continue
             p=ease((t-e.t0)/e.dur) if e.dur>0.02 else 1.0
             e.fn(d,im,p,t)
+        ambient(d,t)
         return np.array(im.resize((1080,607),Image.LANCZOS))
 class Scene:
     def __init__(s,pages): s.pages=pages
@@ -123,6 +141,7 @@ class CamPage:
         arr=cv2.warpAffine(arr,M,(W2,H2),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=BLACK)
         im2=Image.fromarray(arr); d2=ImageDraw.Draw(im2,"RGBA")
         d2.rounded_rectangle((20,20,2140,1194),30,outline=LB+(255,),width=5)
+        ambient(d2,t)
         f=I.AN(76); d2.rectangle((60,50,60+int(f.getlength(s.title))+60,150),fill=WHITE+(255,)); d2.text((90,56),s.title,font=f,fill=BLACK+(255,))
         for e in s.hud:
             if t<e.t0: continue
