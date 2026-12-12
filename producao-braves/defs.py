@@ -64,75 +64,59 @@ def r02(T):
       icon(T('crescimento',1),(1560,740),"cresc",240),tag(T('crescimento',1),(1560,930),"CRESCIMENTO",58,WHITE,BLACK),
     ])
     return Scene([A,B,C,D])
+def U(e,t): e.until=t; return e
 def r03(T):
-    LOT=(900,330,2020,900); NB=(120,330,900,900)
-    lot=lambda t0=0:rect(t0,LOT,fill=DK,fa=.8,line=WHITE,w=8,dur=.9)
-    t10=T('10x20',0)
-    A=Page(2.4,7.0,"LOTE 10x20",[
-      rect(T('lote'),LOT,fill=DK,fa=.8,line=WHITE,w=8,dur=.9),
-      line(t10,(900,260),(2020,260),WHITE,8,.6),text(t10+.3,(1460,210),"20 m",84,WHITE,anchor="mm"),
-      line(t10+.1,(830,330),(830,900),WHITE,8,.6),text(t10+.4,(700,615),"10 m",84,WHITE,anchor="mm"),
-      ring(t10,(1460,210),120,1.6),
-      text(T('previ'),(1460,615),"200 m²",190,WHITE,anchor="mm"),
-    ])
-    c0=T('10x20',1)+.05
-    def column(t0,x0,title,f1,f2,eq,val,fmt,dia):
-        x1=x0+660
-        return [rect(t0,(x0,200,x1,1130),fill=DK,fa=.7,line=LB,w=5,dur=.5)]+dia(t0+.2,x0)+[
-          text(t0+.3,(x0+330,640),title,56,WHITE,anchor="mm"),
-          text(t0+.4,(x0+330,730),f1,34,ICE,anchor="mm",font=MO(34,700)),text(t0+.4,(x0+330,776),f2,34,ICE,anchor="mm",font=MO(34,700)),
-          text(t0+.6,(x0+330,880),eq,64,LB,anchor="mm"),counter(t0+.7,(x0+330,1010),0,val,fmt,130,WHITE,1.0,anchor="mm")]
-    def d1(t,x0): return [rect(t,(x0+60,260,x0+600,580),fill=None,line=WHITE,w=6,dur=.3),rect(t+.3,(x0+110,340,x0+420,540),fill=WHITE,fa=.7,line=WHITE,w=4,dur=.8),text(t+.9,(x0+265,440),"CASA",54,BLACK,anchor="mm")]
-    def d2(t,x0): return [rect(t,(x0+110,420,x0+550,570),fill=WHITE,fa=.7,line=WHITE,w=4,dur=.5),text(t+.3,(x0+330,495),"1º PAV.",46,BLACK,anchor="mm"),rect(t+.6,(x0+110,260,x0+550,410),fill=WHITE,fa=.7,line=WHITE,w=4,dur=.5),text(t+.9,(x0+330,335),"2º PAV.",46,BLACK,anchor="mm")]
-    def d3(t,x0): return [rect(t,(x0+60,260,x0+600,580),fill=None,line=WHITE,w=6,dur=.3),rect(t+.2,(x0+110,300,x0+420,470),fill=LB,fa=.5,line=WHITE,w=4,dur=.5),rect(t+.5,(x0+110,490,x0+550,560),fill=ICE,fa=.95,line=WHITE,w=4,dur=.6),drops(t+.9,x0+120,x0+540,260,500,5)]
-    B=Page(7.0,11.0,"ÍNDICES: EXEMPLO (200 m²)",
-      column(c0,80,"TAXA DE OCUPAÇÃO","ÁREA DA CASA NO TERRENO","÷ ÁREA DO LOTE","120 ÷ 200 =",60,"{:.0f}%",d1)+
-      column(c0+1.2,750,"COEF. APROVEITAMENTO","ÁREA CONSTRUÍDA TOTAL","÷ ÁREA DO LOTE","240 ÷ 200 =",1.2,"{:.1f}",d2)+
-      column(c0+2.4,1420,"TAXA PERMEABILIDADE","ÁREA PERMEÁVEL","÷ ÁREA DO LOTE","40 ÷ 200 =",20,"{:.0f}%",d3)+
-      [text(c0+.2,(90,1160),"VALORES DE EXEMPLO. NÃO SÃO OS ÍNDICES DO PLANO.",30,LB,font=MO(30,700))])
-    tj=T('janelas',0)
-    C=Page(11.0,20.0,"LOTE 10x20",[
-      lot(0),rect(tj,NB,fill=LB,fa=.15,line=LB,w=6,dur=.7),text(tj+.2,(200,370),"VIZINHO",54,LB),
-      *house(T('casa',0,-.5),(1100,470,1700,820),"CASA",dur=.7),*house(T('casa',0,-.4),(330,470,700,820),"CASA",LB,.7,48),
-      win(T('casa',0),1100,520,610),win(T('casa',0),1100,680,770),win(T('casa',0),700,520,610),win(T('casa',0),700,680,770),
-      ring(T('casa',0,.3),(900,645),140,2.4),line(T('um',1) if False else T('casa',0,.4),(730,645),(1070,645),WHITE,8,.6,head=True),
-      line(T('casa',0,.4),(1070,645),(730,645),WHITE,8,.6,head=True),
-      tag(T('outro'),(900,985),"JANELAS FRENTE A FRENTE",56,WHITE,BLACK),
-      rect(T('fossa',0),(1830,760,1990,880),fill=LB,fa=.9,line=WHITE,w=5,dur=.4),ring(T('fossa',0),(1910,820),130,1.8),tag(T('fossa',0,.1),(1910,960),"FOSSA",50,WHITE,BLACK),
-      rect(T('terreno',1),(150,760,310,880),fill=LB,fa=.9,line=WHITE,w=5,dur=.4),tag(T('terreno',1),(230,960),"FOSSA",46,LB,BLACK),
-      text(T('terreno',1,.7),(1560,1060),"?",160,WHITE,anchor="mm"),
-      tag(T('vender',0),(1700,260),"À VENDA",64,WHITE,BLACK),
-    ])
-    D=Page(20.0,29.0,"USAR 100% DO TERRENO?",[
-      rect(T('utilizar',1),LOT,fill=DK,fa=.8,line=WHITE,w=8,dur=.3,wipe=False),
-      text(T('100'),(1460,615),"100%",330,WHITE,anchor="mm"),
-      line(T('dele'),(1000,830),(1920,400),WHITE,16,.5),
-      tag(T('vale'),(1460,1010),"VALE O TODO?",70,WHITE,BLACK),
-      text(T('posso'),(1460,230),"NÃO POSSO UTILIZAR",70,ICE,anchor="mm"),
-    ])
-    tp=T('permeável',0)
-    E=Page(29.0,34.0,"ÁREA PERMEÁVEL",[
-      lot(0),rect(tp,(900,330,2020,520),fill=ICE,fa=.8,line=WHITE,w=6,dur=.8),text(tp+.5,(1460,425),"PARCELA PERMEÁVEL",64,BLACK,anchor="mm"),
-      drops(tp+.6,960,1960,170,360,8),
-      *[line(tp+1.0+i*.15,(1000+i*240,520),(1000+i*240,720),WHITE,8,.5,head=True) for i in range(5)],
-      text(tp+1.6,(1460,800),"A ÁGUA INFILTRA",70,WHITE,anchor="mm"),
-      tag(tp+2.0,(1460,1010),"TAXA DE PERMEABILIDADE  (EXEMPLO: 40 ÷ 200 = 20%)",44,WHITE,BLACK),
-    ])
-    tf=T('caminhão',0)
+    LOT=(900,260,2020,790); NB=(120,260,900,790); STRIP=(900,260,2020,370)
+    HX=(1100,450,1700,720); HN=(330,450,700,720)
+    t10=T('10x20',0); t10b=T('10x20',1); tj=T('janelas',0); tp=T('permeável',0); tf=T('caminhão',0)
+    tcut=tj-.3
+    def chip(t0,x,l1,l2):
+        def fn(d,im,p,t):
+            f1=I.AN(48); f2=I.AN(70); w=max(f1.getlength(l1),f2.getlength(l2))+60; x0=x-w/2; y0=1020+(1-p)*30
+            d.rounded_rectangle((x0,y0,x0+w,y0+160),24,fill=col(WHITE,p)); d.text((x,y0+12),l1,font=f1,fill=col(BLACK,p),anchor="ma"); d.text((x,y0+66),l2,font=f2,fill=col(BLUE,p),anchor="ma")
+        return El(t0,.5,fn)
     def truck(d,im,p,t):
-        x=-340+(tf+1.2-0+(-tf) )*0
-        prog=min(1,max(0,(t-tf+.2)/1.8)); x=-300+(1500-(-300))*ease(prog); y=1040
-        d.rounded_rectangle((x,y-150,x+330,y),14,fill=col(LB,1),outline=col(WHITE,1),width=6); d.rectangle((x+330,y-110,x+450,y),fill=col(WHITE,1)); d.polygon([(x+330,y-110),(x+400,y-110),(x+450,y-40),(x+330,y-40)],fill=col(ICE,1))
-        for cx in (x+70,x+250,x+390): d.ellipse((cx-42,y-34,cx+42,y+50),fill=col(BLACK,1),outline=col(WHITE,1),width=7)
-        if prog>=1: d.line((x+190,y-150,x+190,y-290),fill=col(WHITE,1),width=10); d.polygon([(x+190,y-330),(x+160,y-280),(x+220,y-280)],fill=col(WHITE,1))
-    F=Page(34.0,40.4,"FOSSA",[
-      lot(0),*house(0,(1100,430,1700,780),"CASA",dur=.1),
-      rect(T('fossa',2),(1830,560,1990,680),fill=LB,fa=.9,line=WHITE,w=5,dur=.4),tag(T('fossa',2),(1910,760),"FOSSA",50,WHITE,BLACK),ring(T('fossa',2),(1910,620),130,1.6),
-      custom(tf-.3,0.01,truck),tag(tf+1.0,(1100,1130),"CAMINHÃO DE FOSSA",56,WHITE,BLACK),
-      icon(T('tipo',0),(1000,240),"fossa",150),icon(T('tipo',0,.15),(1300,240),"fossa",150),icon(T('tipo',0,.3),(1600,240),"fossa",150),
-      text(T('tipo',0,.5),(1300,100),"QUAL TIPO DE FOSSA?",72,WHITE,anchor="mm"),
-    ])
-    return Scene([A,B,C,D,E,F])
+        prog=min(1,max(0,(t-tf+.2)/1.8)); x=-300+(1700-(-300))*ease(prog); y=950
+        d.rounded_rectangle((x,y-140,x+330,y),14,fill=col(LB,1),outline=col(WHITE,1),width=6); d.rectangle((x+330,y-100,x+450,y),fill=col(WHITE,1)); d.polygon([(x+330,y-100),(x+400,y-100),(x+450,y-35),(x+330,y-35)],fill=col(ICE,1))
+        for cx in (x+70,x+250,x+390): d.ellipse((cx-40,y-30,cx+40,y+50),fill=col(BLACK,1),outline=col(WHITE,1),width=7)
+        if prog>=1: d.line((1910,830,1910,775),fill=col(WHITE,1),width=10); d.polygon([(1910,735),(1880,785),(1940,785)],fill=col(WHITE,1))
+    def pulse_strip(d,im,p,t):
+        age=t-tp
+        if 0<=age<=3.2: d.rectangle(STRIP,outline=col(WHITE,.4+.6*(0.5+0.5*math.sin(age*8))),width=10)
+    world=[
+      rect(T('lote'),LOT,fill=DK,fa=.8,line=WHITE,w=8,dur=.9),
+      U(line(t10,(900,200,2020,200),WHITE,8,.6),tcut) if False else U(line(t10,(900,200),(2020,200),WHITE,8,.6),tcut),U(text(t10+.3,(1460,150),"20 m",84,WHITE,anchor="mm"),tcut),
+      U(line(t10+.1,(2080,260),(2080,790),WHITE,8,.6),tcut),U(text(t10+.4,(2080,525),"10 m",70,WHITE,anchor="mm"),tcut),
+      U(ring(t10,(1460,150),130,1.6),tcut),
+      U(text(T('previ'),(1460,525),"200 m²",150,WHITE,anchor="mm"),t10b+.1),
+      rect(t10b+.2,HX,fill=WHITE,fa=.55,line=WHITE,w=6,dur=.9),text(t10b+.9,((HX[0]+HX[2])/2,(HX[1]+HX[3])/2),"CASA",70,BLACK,anchor="mm"),
+      rect(t10b+1.3,(HX[0]+30,HX[1]-64,HX[2]-30,HX[1]),fill=WHITE,fa=.4,line=WHITE,w=5,dur=.6),text(t10b+1.6,(1400,HX[1]-32),"2º PAV.",40,WHITE,anchor="mm"),
+      rect(T('terreno',0),STRIP,fill=ICE,fa=.75,line=WHITE,w=6,dur=.8),
+      custom(tp,0.01,pulse_strip),text(tp+.4,(1460,315),"PARCELA PERMEÁVEL",56,BLACK,anchor="mm"),
+      drops(tp+.5,960,1960,120,250,8),
+      *[line(tp+1.0+i*.15,(1000+i*240,370),(1000+i*240,445),WHITE,8,.5,head=True) for i in range(5)],
+      rect(tj,NB,fill=LB,fa=.15,line=LB,w=6,dur=.8),text(tj+.3,(200,310),"VIZINHO",54,LB),
+      *house(tj+.2,HN,"CASA",LB,.7,48),
+      win(T('casa',0),1100,500,590),win(T('casa',0),1100,590+40,590+130),win(T('casa',0),700,500,590),win(T('casa',0),700,630,720),
+      ring(T('casa',0,.3),(900,600),150,2.4),
+      line(T('casa',0,.4),(730,600),(1070,600),WHITE,8,.6,head=True),line(T('casa',0,.4),(1070,600),(730,600),WHITE,8,.6,head=True),
+      U(tag(T('outro'),(900,860),"JANELAS FRENTE A FRENTE",54,WHITE,BLACK),tf-.2),
+      rect(T('fossa',0),(1830,620,1990,740),fill=LB,fa=.9,line=WHITE,w=5,dur=.4),ring(T('fossa',0),(1910,680),120,1.8),tag(T('fossa',0,.1),(1910,820),"FOSSA",44,WHITE,BLACK),
+      rect(T('terreno',1),(150,620,310,740),fill=LB,fa=.9,line=WHITE,w=5,dur=.4),tag(T('terreno',1),(230,820),"FOSSA",40,LB,BLACK),
+      U(text(T('terreno',1,.7),(900,730),"?",110,WHITE,anchor="mm"),tp-.1),
+      U(text(T('100'),(1460,120),"100%",120,WHITE,anchor="mm"),tp-.1),U(line(T('dele'),(1260,70),(1660,170),WHITE,14,.5),tp-.1),
+      U(tag(T('vale'),(1700,885),"VALE O TODO?",56,WHITE,BLACK),tp-.1),
+      custom(tf-.3,0.01,truck),tag(tf+1.0,(1000,1000),"CAMINHÃO DE FOSSA",50,WHITE,BLACK) if False else tag(tf+1.0,(1240,860),"CAMINHÃO DE FOSSA",46,WHITE,BLACK),
+      icon(T('tipo',0),(1000,130),"fossa",130),icon(T('tipo',0,.15),(1300,130),"fossa",130),icon(T('tipo',0,.3),(1600,130),"fossa",130),
+      text(T('tipo',0,.5),(1300,40),"QUAL TIPO DE FOSSA?",56,WHITE,anchor="mm"),
+    ]
+    hud=[
+      chip(t10b+.6,330,"TAXA DE OCUPAÇÃO (EXEMPLO)","120 ÷ 200 = 60%"),
+      chip(t10b+1.9,1080,"COEF. DE APROVEITAMENTO","240 ÷ 200 = 1,2"),
+      chip(T('terreno',0,.4),1830,"TAXA DE PERMEABILIDADE","40 ÷ 200 = 20%"),
+    ]
+    cam=[(0,1.25,1460,520),(tj-.4,1.25,1460,520),(tj+.8,1.0,1080,520),(tf+.5,1.0,1080,540)]
+    return Scene([CamPage(3.2,40.4,"LOTE 10x20",world,hud,cam)])
 def r04(T):
     A=Page(1.8,12.6,"ZONEAMENTO",[
       rect(T('zoneamento',0,.2),(160,260,1000,720),fill=BLUE,fa=.55,line=WHITE,w=6,dur=.6),

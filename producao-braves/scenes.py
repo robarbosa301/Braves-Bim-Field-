@@ -92,3 +92,40 @@ def mk(words):
         ts=[x['s'] for x in words if norm(x['w'])==norm(w)]
         return (ts[occ] if len(ts)>occ else ts[-1])+dl
     return T
+
+class CamPage:
+    """Uma única ilustração que vai sendo montada; a câmera afasta conforme entram novos elementos."""
+    def __init__(s,t_in,t_out,title,world,hud,cam):
+        s.t_in,s.t_out,s.title,s.world,s.hud,s.cam=t_in,t_out,title,world,hud,cam
+        im=Image.new("RGB",(W2,H2),BLACK); d=ImageDraw.Draw(im,"RGBA")
+        for x in range(-1600,W2+1600,80): d.line((x,-1200,x,H2+1200),fill=I.GRID+(255,),width=2)
+        for y in range(-1200,H2+1200,80): d.line((-1600,y,W2+1600,y),fill=I.GRID+(255,),width=2)
+        s.base=im
+    def _cam(s,t):
+        k=s.cam
+        if t<=k[0][0]: return k[0][1:]
+        for a,b in zip(k,k[1:]):
+            if a[0]<=t<=b[0]:
+                p=ease((t-a[0])/(b[0]-a[0])); return tuple(a[i]+(b[i]-a[i])*p for i in (1,2,3))
+        return k[-1][1:]
+    def render(s,t):
+        # mundo maior que a tela para a câmera poder afastar
+        big=Image.new("RGB",(W2*3,H2*3),BLACK)
+        im=s.base.copy()
+        big=Image.new("RGB",(W2,H2),BLACK)
+        d=ImageDraw.Draw(im,"RGBA")
+        for e in s.world:
+            if t<e.t0 or t>=getattr(e,'until',1e9): continue
+            p=ease((t-e.t0)/e.dur) if e.dur>0.02 else 1.0
+            e.fn(d,im,p,t)
+        sc,cx,cy=s._cam(t); arr=np.array(im)
+        M=np.float32([[sc,0,W2/2-sc*cx],[0,sc,H2/2-sc*cy]])
+        arr=cv2.warpAffine(arr,M,(W2,H2),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=BLACK)
+        im2=Image.fromarray(arr); d2=ImageDraw.Draw(im2,"RGBA")
+        d2.rounded_rectangle((20,20,2140,1194),30,outline=LB+(255,),width=5)
+        f=I.AN(76); d2.rectangle((60,50,60+int(f.getlength(s.title))+60,150),fill=WHITE+(255,)); d2.text((90,56),s.title,font=f,fill=BLACK+(255,))
+        for e in s.hud:
+            if t<e.t0: continue
+            p=ease((t-e.t0)/e.dur) if e.dur>0.02 else 1.0
+            e.fn(d2,im2,p,t)
+        return np.array(im2.resize((1080,607),Image.LANCZOS))
