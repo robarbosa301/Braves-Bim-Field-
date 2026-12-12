@@ -81,6 +81,8 @@ O que o cliente já disse e o que se deduz:
 
 - **Ilustração animada sincronizada (regra do cliente):** quando o orador sai da tela e fica só a narração, a ilustração não pode ser imagem parada: ela é **montada passo a passo**, cada elemento entra na palavra falada (`scenes.py` com `defs.py`), com **indicadores** (anéis pulsantes, setas, etiquetas, contadores) sobre o que está sendo dito. Evitar elementos soltos sem sentido (ex.: janela fora da casa).
 
+- **Lotes vizinhos são desenhados LADO A LADO (divisa em comum), com a rua na frente**, nunca um de frente para o outro. Problemas típicos: fossa de um lote ao lado do poço/caixa d'água do outro; casa com parede na divisa e janela abrindo para o terreno do vizinho.
+
 ## 3.1 Vídeos novos (reunião com o cliente) e versão estilo game
 - **Vídeo 3 "Projeto feito junto com o cliente":** `gera_reuniao.py` gera `montar_reuniao.py` (cortes sem a mulher, legenda estilo C, simulação da conversa com painel BIM). Áudio e capa: `mix_reuniao.py`, `capa_reuniao.py`, `intro_reuniao.py`.
 - **Vídeo 4 versão game:** `gera_game.py` gera `montar_game.py` a partir do vídeo 3 (HUD de objetivo, habilidades desbloqueadas, MISSÃO CUMPRIDA). Capa estilo GTA VI em `capa_game.py` (céu de pôr do sol, palmeiras, skyline, foto **natural**). É só inspiração visual: sem logo, nome ou arte do jogo (propriedade intelectual). Áudio: `mix_game.py`.

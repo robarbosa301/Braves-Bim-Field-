@@ -67,7 +67,7 @@ def r02(T):
 def U(e,t): e.until=t; return e
 def r03(T):
     LOT=(900,260,2020,790); NB=(120,260,900,790); STRIP=(900,260,2020,370)
-    HX=(1100,450,1700,720); HN=(330,450,700,720)
+    HX=(900,450,1500,720); HN=(260,450,640,720)
     t10=T('10x20',0); t10b=T('10x20',1); tj=T('janelas',0); tp=T('permeável',0); tf=T('caminhão',0)
     tcut=tj-.3
     def chip(t0,x,l1,l2):
@@ -97,10 +97,10 @@ def r03(T):
       *[line(tp+1.0+i*.15,(1000+i*240,370),(1000+i*240,445),WHITE,8,.5,head=True) for i in range(5)],
       rect(tj,NB,fill=LB,fa=.15,line=LB,w=6,dur=.8),text(tj+.3,(200,310),"VIZINHO",54,LB),
       *house(tj+.2,HN,"CASA",LB,.7,48),
-      win(T('casa',0),1100,500,590),win(T('casa',0),1100,590+40,590+130),win(T('casa',0),700,500,590),win(T('casa',0),700,630,720),
-      ring(T('casa',0,.3),(900,600),150,2.4),
-      line(T('casa',0,.4),(730,600),(1070,600),WHITE,8,.6,head=True),line(T('casa',0,.4),(1070,600),(730,600),WHITE,8,.6,head=True),
-      U(tag(T('outro'),(900,860),"JANELAS FRENTE A FRENTE",54,WHITE,BLACK),tf-.2),
+      rect(T('casa',0),(888,500,912,590),fill=WHITE,line=None,dur=.3,wipe=False),rect(T('casa',0),(888,620,912,710),fill=WHITE,line=None,dur=.3,wipe=False),
+      ring(T('casa',0,.3),(900,600),130,2.6),
+      line(T('casa',0,.4),(880,545),(690,545),WHITE,10,.7,head=True),line(T('casa',0,.5),(880,665),(690,665),WHITE,10,.7,head=True),
+      U(tag(T('outro'),(1000,860),"JANELA PARA O TERRENO DO VIZINHO",50,WHITE,BLACK),tf-.2),
       rect(T('fossa',0),(1830,620,1990,740),fill=LB,fa=.9,line=WHITE,w=5,dur=.4),ring(T('fossa',0),(1910,680),120,1.8),tag(T('fossa',0,.1),(1910,820),"FOSSA",44,WHITE,BLACK),
       rect(T('terreno',1),(150,620,310,740),fill=LB,fa=.9,line=WHITE,w=5,dur=.4),tag(T('terreno',1),(230,820),"FOSSA",40,LB,BLACK),
       U(text(T('terreno',1,.7),(900,730),"?",110,WHITE,anchor="mm"),tp-.1),
@@ -163,29 +163,32 @@ def r05(T):
     ])
     return Scene([A,B,C])
 def r06(T):
-    LA=(240,330,1000,1000); LB2=(1160,330,1920,1000)
+    L1=(480,260,1080,980); L2=(1080,260,1680,980)
+    def lots(t0,dur=.5):
+        return [rect(t0,L1,fill=DK,fa=.8,line=WHITE,w=8,dur=dur),rect(t0,L2,fill=DK,fa=.8,line=WHITE,w=8,dur=dur),
+                rect(t0,(300,980,1860,1100),fill=LB,fa=.25,line=LB,w=5,dur=dur),text(t0+.2,(1080,1040),"RUA",50,WHITE,anchor="mm"),
+                text(t0+.2,(780,310),"LOTE 1",50,LB,anchor="mm"),text(t0+.2,(1380,310),"LOTE 2",50,LB,anchor="mm")]
+    def static(): return lots(0,.1)
+    FOS=(930,820,1050,920); POC=(1110,820,1230,920)
     A=Page(0.2,5.0,"FOSSA × NORMA NBR",[
-      rect(T('fossa',0),LA,fill=DK,fa=.8,line=WHITE,w=8,dur=.6),text(T('fossa',0),(300,380),"MEU LOTE",50,LB),
-      rect(T('fossa',0,.3),(600,740,760,860),fill=LB,fa=.9,line=WHITE,w=5,dur=.4),tag(T('fossa',0,.3),(680,930),"FOSSA",50,WHITE,BLACK),ring(T('frente'),(680,800),150,1.6),
-      icon(T('norma'),(1500,500),"norma",360),tag(T('NBR'),(1500,820),"NORMA NBR",70,WHITE,BLACK),ring(T('NBR'),(1500,500),260,2.0),
-      text(T('sobre'),(1500,950),"SANEAMENTO",56,ICE,anchor="mm"),
+      *lots(T('fossa',0),.6),
+      rect(T('fossa',0,.5),FOS,fill=LB,fa=.9,line=WHITE,w=5,dur=.4),tag(T('fossa',0,.5),(990,780),"FOSSA",46,WHITE,BLACK),ring(T('frente'),(990,870),130,1.6),
+      icon(T('norma'),(1780,520),"norma",260),tag(T('NBR'),(1780,760),"NORMA NBR",54,WHITE,BLACK),ring(T('NBR'),(1780,520),190,2.0),
     ])
     B=Page(5.0,15.7,"15 METROS DE DISTÂNCIA",[
-      rect(0,LA,fill=DK,fa=.8,line=WHITE,w=8,dur=.1),rect(0,LB2,fill=DK,fa=.8,line=WHITE,w=8,dur=.1),
-      text(0,(300,380),"LOTE 1",50,LB),text(0,(1220,380),"LOTE 2",50,LB),
-      rect(0,(600,740,760,860),fill=LB,fa=.9,line=WHITE,w=5,dur=.1),text(0,(680,930),"FOSSA",46,WHITE,anchor="mm"),
-      line(T('15',0),(680,640),(1400,640),WHITE,10,.9,head=True),line(T('15',0),(1400,640),(680,640),WHITE,10,.9,head=True),
-      tag(T('metros',0,.2),(1040,570),"MÍNIMO 15 m",64,WHITE,BLACK),
-      icon(T('poço',0),(1400,800),"poco",190),tag(T('poço',0),(1400,960),"POÇO / CAIXA D'ÁGUA",44,WHITE,BLACK),
+      *static(),rect(0,FOS,fill=LB,fa=.9,line=WHITE,w=5,dur=.1),tag(0,(990,780),"FOSSA",46,WHITE,BLACK),
+      custom(T('15',0),1.0,lambda d,im,p,t:d.ellipse((990-900*p,870-900*p,990+900*p,870+900*p),outline=col(WHITE,1),width=8)),
+      tag(T('metros',0,.2),(1080,190),"MÍNIMO 15 m (NBR)",58,WHITE,BLACK),
+      icon(T('poço',0),(1170,870),"poco",120),tag(T('poço',0),(1370,870),"POÇO / CAIXA D'ÁGUA",42,WHITE,BLACK),
     ])
-    C=Page(15.7,24.6,"NÃO DÁ 15 METROS",[
-      rect(0,LA,fill=DK,fa=.8,line=WHITE,w=8,dur=.1),rect(0,LB2,fill=DK,fa=.8,line=WHITE,w=8,dur=.1),
-      text(0,(300,380),"MEU LOTE",50,LB),text(0,(1220,380),"LOTE VIZINHO",50,LB),
-      icon(0,(560,800),"poco",190),text(0,(560,930),"MEU POÇO",44,WHITE,anchor="mm"),
-      rect(T('fossa',1),(1240,740,1400,860),fill=LB,fa=.9,line=WHITE,w=5,dur=.4),tag(T('fossa',1),(1320,930),"FOSSA DO VIZINHO",44,WHITE,BLACK),
-      line(T('Não'),(620,640),(1300,640),WHITE,10,.6,head=True),tag(T('Não',0,.2),(960,570),"MENOS DE 15 m",64,WHITE,BLACK),
-      tag(T('10x20',0),(1080,1100),"LOTE 10x20: NÃO CABE",58,WHITE,BLACK),
-      ring(T('prejudicando'),(560,800),180,2.2),text(T('prejudicando'),(1080,230),"PREJUDICANDO O VIZINHO",70,WHITE,anchor="mm"),
+    C=Page(15.7,24.6,"FOSSA AO LADO DO POÇO",[
+      *static(),rect(0,FOS,fill=LB,fa=.9,line=WHITE,w=5,dur=.1),rect(0,POC,fill=WHITE,fa=.3,line=None,dur=.1),
+      icon(T('poço',1),(1170,870),"poco",120),text(T('poço',1),(1370,880),"MEU POÇO",44,WHITE,anchor="mm"),
+      tag(T('fossa',1),(780,780),"FOSSA DO VIZINHO",44,WHITE,BLACK),
+      line(T('Não'),(1050,860),(1110,860),WHITE,10,.4,head=True),line(T('Não'),(1110,860),(1050,860),WHITE,10,.4,head=True),
+      tag(T('Não',0,.2),(1080,190),"MENOS DE 15 m",64,WHITE,BLACK),
+      ring(T('prejudicando'),(1080,870),200,2.4),
+      tag(T('10x20',0),(1080,1180) if False else (1700,640),"LOTE 10x20: NÃO CABE",46,WHITE,BLACK),
     ])
     D=Page(24.6,28.4,"APROVAÇÃO E REGULARIZAÇÃO",[
       icon(T('aprovação'),(700,540),"aprov",380),tag(T('aprovação'),(700,860),"APROVAÇÃO",70,WHITE,BLACK),
