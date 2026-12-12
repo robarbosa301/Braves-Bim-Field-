@@ -6,6 +6,11 @@ a=np.frombuffer(raw,np.float32); rms=np.array([np.sqrt(np.mean(a[i:i+320]**2)+1e
 floor=np.percentile(rms,10); THR=0.0015
 tr=json.load(open(D+"trans.json")); WORDS=[w for s in tr for w in s['w']]
 ne=json.load(open(D+"trans_ne.json")); NEW=[w for s in ne for w in s['w']]
+# gagueira: 'a norma NBR, a norma NBR' (289.4-290.6) -> manter só a segunda
+WORDS=[w for w in WORDS if not (289.5<=w['s']<=292.0 and w['w'].strip() in ('a','norma'))]
+WORDS+= [dict(w=' a',s=290.66,e=291.14),dict(w=' norma',s=291.14,e=291.82)]
+WORDS.sort(key=lambda w:w['s'])
+EXCL=[(289.12,290.62)]
 def norm(s): return unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode().strip(" ,.?!…-")
 FILL=[]
 for i,w in enumerate(NEW):
@@ -24,6 +29,8 @@ for rid,title,sect,trig,pieces in REELS:
         if not ws: continue
         s2=valley(ws[0]['s'],-0.05,0.02); e2=valley(ws[-1]['e'],-0.02,0.10)
         keep=np.zeros(int(e2*100)+2,bool); keep[int(s2*100):int(e2*100)]=True
+        for (xs,xe) in EXCL:
+            if xe>s2 and xs<e2: keep[max(0,int(xs*100)):int(xe*100)]=False
         for (fs,fe) in FILL:
             if fe>s2 and fs<e2: keep[max(0,int((fs-0.02)*100)):int((fe+0.03)*100)+1]=False
         j=int(s2*100); i1=int(e2*100)
