@@ -79,6 +79,8 @@ O que o cliente já disse e o que se deduz:
 - Discurso em vídeo longo: transcrever, mapear **setores/assuntos**, gerar Reels por assunto. Scripts: `reels.py` (cortes), `cortar.py`, `illust.py` (fundo de planta de zoneamento, ícones e cartões ilustrados), `montar_plen2.py`. Faixa "SETORES ABORDADOS" com ícone, cartão ilustrado quando o tema é citado, legenda com palavra falada em amarelo neon, placa do nome, logo Braves.
 - Cortar pausas (silêncio > 0,26 s) e fillers ("né", "é..."). Confirme nomes próprios com o cliente.
 
+- **Ilustração animada sincronizada (regra do cliente):** quando o orador sai da tela e fica só a narração, a ilustração não pode ser imagem parada: ela é **montada passo a passo**, cada elemento entra na palavra falada (`scenes.py` com `defs.py`), com **indicadores** (anéis pulsantes, setas, etiquetas, contadores) sobre o que está sendo dito. Evitar elementos soltos sem sentido (ex.: janela fora da casa).
+
 ## 3.1 Vídeos novos (reunião com o cliente) e versão estilo game
 - **Vídeo 3 "Projeto feito junto com o cliente":** `gera_reuniao.py` gera `montar_reuniao.py` (cortes sem a mulher, legenda estilo C, simulação da conversa com painel BIM). Áudio e capa: `mix_reuniao.py`, `capa_reuniao.py`, `intro_reuniao.py`.
 - **Vídeo 4 versão game:** `gera_game.py` gera `montar_game.py` a partir do vídeo 3 (HUD de objetivo, habilidades desbloqueadas, MISSÃO CUMPRIDA). Capa estilo GTA VI em `capa_game.py` (céu de pôr do sol, palmeiras, skyline, foto **natural**). É só inspiração visual: sem logo, nome ou arte do jogo (propriedade intelectual). Áudio: `mix_game.py`.

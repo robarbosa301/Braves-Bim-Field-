@@ -2,6 +2,8 @@ import json, subprocess, sys, unicodedata
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 import illust as I
+import defs as DEFS
+from scenes import mk as MK
 D="/tmp/claude-0/-home-user-Braves-Bim-Field-/3f640666-8982-5ee9-9c23-19b2a7448cf6/scratchpad/plenaria/"
 B="/tmp/claude-0/-home-user-Braves-Bim-Field-/3f640666-8982-5ee9-9c23-19b2a7448cf6/scratchpad/edit-ia-pro/"
 V=D+"plenaria.mp4"; W,H,FPS=1080,1920,30; k=2
@@ -73,6 +75,7 @@ def run(rid,R):
     gstart=[g[0]['s'] for g in GR]; gend=[(GR[i+1][0]['s'] if i+1<len(GR) else g[-1]['e']+0.15) for i,g in enumerate(GR)]
     gend=[min(e,gstart[i]+(g[-1]['e']-g[0]['s'])+0.5) for i,(e,g) in enumerate(zip(gend,GR))]
     cards=[]
+    sc=DEFS.SCENES[rid](MK(words)) if rid in DEFS.SCENES else None
     for ent in CARDS.get(rid,[]):
         trig,name,dur=ent[:3]; occ=ent[3] if len(ent)>3 else 0; dl=ent[4] if len(ent)>4 else 0.0
         ts_=[w['s'] for w in words if norm(w['w'])==norm(trig)]
@@ -113,7 +116,11 @@ def run(rid,R):
             off=int(t*14)%(2400-H); bg=MAP[off:off+H].astype(np.float32)
             out=(bg*0.40+np.array(BLACK,np.float32)*0.60).astype(np.uint8)
             out[700:700+607]=rgb
-            for (ct,cd,cim) in cards:
+            pg=sc.at(t) if sc else None
+            if pg is not None:
+                a_=max(0,min(1,(t-pg.t_in)/0.2,(pg.t_out-t)/0.2)); patch=pg.render(t).astype(np.float32)
+                out[700:700+607]=(out[700:700+607].astype(np.float32)*(1-a_)+patch*a_).astype(np.uint8)
+            for (ct,cd,cim) in ([] if sc else cards):
                 if ct<=t<ct+cd:
                     e=min(1,(t-ct)/0.25,(ct+cd-t)/0.25); e=max(0,e); sl=int((1-e)*140)
                     patch=cim[...,:3].astype(np.float32); a_=e
