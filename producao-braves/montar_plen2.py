@@ -82,7 +82,7 @@ def run(rid,R):
         ts_=[w['s'] for w in words if norm(w['w'])==norm(trig)]
         if len(ts_)>occ: cards.append((max(0.4,ts_[occ]-0.2+dl),dur,I.card(name)))
     def caption(out,t,y=1395):
-        if rid in SPLIT and sc and sc.at(t) is not None: y=1425
+        if rid in SPLIT and sc and sc.at(t) is not None: y=1370
         gi=next((i for i,g in enumerate(GR) if gstart[i]<=t<gend[i]),None)
         if gi is None: return
         g=GR[gi]; sp=22; ws=[CAPF.getlength(x['w'].upper()) for x in g]; tot=sum(ws)+sp*(len(g)-1)
@@ -134,12 +134,12 @@ def run(rid,R):
             if split:
                 # tela dividida: raciocínio em cima, orador embaixo
                 o2=base
-                face=cv2.resize(rgb,(1080,607))[40:360]
-                pill=cv2.resize(pg.render(t),(960,540),interpolation=cv2.INTER_AREA)
-                o2[1090:1090+320]=face; o2[580:580+540,60:60+960]=pill
-                cv2.rectangle(o2,(0,1086),(W,1090),NEON,-1); cv2.rectangle(o2,(0,1410),(W,1414),NEON,-1)
-                cv2.rectangle(o2,(56,576),(1024,580),NEON,-1)
-                blend(o2,TITLE,0,190,min(1,t/0.4)); blend(o2,SEC[secat(t)],0,340,1.0)
+                face=cv2.resize(rgb,(1080,607))[30:550]
+                pill=cv2.resize(pg.render(t),(836,470),interpolation=cv2.INTER_AREA)
+                o2[1000:1000+520]=face; o2[510:510+470,122:122+836]=pill
+                cv2.rectangle(o2,(0,996),(W,1000),NEON,-1); cv2.rectangle(o2,(0,1520),(W,1524),NEON,-1)
+                cv2.rectangle(o2,(118,506),(962,510),NEON,-1)
+                blend(o2,TITLE,0,100,min(1,t/0.4)); blend(o2,SEC[secat(t)],0,252,1.0)
                 out=(out.astype(np.float32)*(1-ea)+o2.astype(np.float32)*ea).astype(np.uint8)
             blend(out,PLATE,0,1530,1.0); blend(out,LOGO,W-LOGO.shape[1]-40,H-72-40,0.85)
             if BRASAO is not None: blend(out,BRASAO,(W-BRASAO.shape[1])//2,1722,1.0); caption(out,t)
