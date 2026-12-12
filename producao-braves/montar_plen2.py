@@ -69,6 +69,7 @@ def groups(words):
         while i+n<len(words) and n<3 and sum(CAPF.getlength(x['w'].upper()) for x in words[i:i+n+1])+22*n<=900: n+=1
         G.append(words[i:i+n]); i+=n
     return G
+SPLIT={'r02_tecnica'}
 def run(rid,R):
     subs=R['subs']; words=R['words']; TOTAL=subs[-1]['o1']; PLATE=layer_plate(); TITLE=layer_title(R['title'])
     SEC=[layer_sectors(R['sectors'],i) for i in range(len(R['sectors']))]; GR=groups(words)
@@ -81,6 +82,7 @@ def run(rid,R):
         ts_=[w['s'] for w in words if norm(w['w'])==norm(trig)]
         if len(ts_)>occ: cards.append((max(0.4,ts_[occ]-0.2+dl),dur,I.card(name)))
     def caption(out,t,y=1395):
+        if rid in SPLIT and sc and sc.at(t) is not None: y=1425
         gi=next((i for i,g in enumerate(GR) if gstart[i]<=t<gend[i]),None)
         if gi is None: return
         g=GR[gi]; sp=22; ws=[CAPF.getlength(x['w'].upper()) for x in g]; tot=sum(ws)+sp*(len(g)-1)
@@ -115,18 +117,31 @@ def run(rid,R):
             rgb=cv2.cvtColor(fr,cv2.COLOR_BGR2RGB); t=n/FPS
             off=int(t*14)%(2400-H); bg=MAP[off:off+H].astype(np.float32)
             out=(bg*0.40+np.array(BLACK,np.float32)*0.60).astype(np.uint8)
-            out[700:700+607]=rgb
             pg=sc.at(t) if sc else None
-            if pg is not None:
-                a_=max(0,min(1,(t-pg.t_in)/0.2,(pg.t_out-t)/0.2)); patch=pg.render(t).astype(np.float32)
-                out[700:700+607]=(out[700:700+607].astype(np.float32)*(1-a_)+patch*a_).astype(np.uint8)
+            ea=0.0
+            if pg is not None: ea=max(0,min(1,(t-pg.t_in)/0.25,(pg.t_out-t)/0.25))
+            split=(rid in SPLIT) and pg is not None and ea>0
+            base=out.copy()
+            # layout normal (orador em tela cheia / ilustração no lugar dele)
+            out[700:700+607]=rgb
+            if pg is not None and not split:
+                out[700:700+607]=(out[700:700+607].astype(np.float32)*(1-ea)+pg.render(t).astype(np.float32)*ea).astype(np.uint8)
             for (ct,cd,cim) in ([] if sc else cards):
                 if ct<=t<ct+cd:
-                    e=min(1,(t-ct)/0.25,(ct+cd-t)/0.25); e=max(0,e); sl=int((1-e)*140)
-                    patch=cim[...,:3].astype(np.float32); a_=e
-                    win=out[700:700+607].astype(np.float32); out[700:700+607]=(win*(1-a_)+patch*a_).astype(np.uint8)
+                    e=max(0,min(1,(t-ct)/0.25,(ct+cd-t)/0.25)); win=out[700:700+607].astype(np.float32); out[700:700+607]=(win*(1-e)+cim[...,:3].astype(np.float32)*e).astype(np.uint8)
             cv2.rectangle(out,(0,696),(W,700),NEON,-1); cv2.rectangle(out,(0,1307),(W,1311),NEON,-1)
-            blend(out,TITLE,0,236,min(1,t/0.4)); blend(out,SEC[secat(t)],0,386,1.0); blend(out,PLATE,0,1530,1.0); blend(out,LOGO,W-LOGO.shape[1]-40,H-72-40,0.85)
+            blend(out,TITLE,0,236,min(1,t/0.4)); blend(out,SEC[secat(t)],0,386,1.0)
+            if split:
+                # tela dividida: raciocínio em cima, orador embaixo
+                o2=base
+                face=cv2.resize(rgb,(1080,607))[40:360]
+                pill=cv2.resize(pg.render(t),(960,540),interpolation=cv2.INTER_AREA)
+                o2[1090:1090+320]=face; o2[580:580+540,60:60+960]=pill
+                cv2.rectangle(o2,(0,1086),(W,1090),NEON,-1); cv2.rectangle(o2,(0,1410),(W,1414),NEON,-1)
+                cv2.rectangle(o2,(56,576),(1024,580),NEON,-1)
+                blend(o2,TITLE,0,190,min(1,t/0.4)); blend(o2,SEC[secat(t)],0,340,1.0)
+                out=(out.astype(np.float32)*(1-ea)+o2.astype(np.float32)*ea).astype(np.uint8)
+            blend(out,PLATE,0,1530,1.0); blend(out,LOGO,W-LOGO.shape[1]-40,H-72-40,0.85)
             if BRASAO is not None: blend(out,BRASAO,(W-BRASAO.shape[1])//2,1722,1.0); caption(out,t)
             wr.stdin.write(out.tobytes()); n+=1
         rd.stdout.close(); rd.wait()
