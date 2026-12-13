@@ -14,7 +14,9 @@ def make(title,sub,out,tag=None):
     while f.getlength(title)>900*k: f=I.AN(f.size-6)
     bd.rounded_rectangle((60*k,30*k,1020*k,200*k),34*k,fill=NAVY+(255,)); bd.rounded_rectangle((60*k,10*k,1020*k,180*k),34*k,fill=WHITE+(255,))
     w=bd.textlength(title,font=f); bd.text(((W*k-w)/2,95*k),title,font=f,fill=NAVY+(255,),anchor="lm")
-    f2=I.AN(70*k); w2=bd.textlength(sub,font=f2); x0=(W*k-w2)/2-40*k
+    f2=I.AN(70*k)
+    while f2.getlength(sub)>880*k: f2=I.AN(f2.size-3)
+    w2=bd.textlength(sub,font=f2); x0=(W*k-w2)/2-40*k
     bd.rounded_rectangle((x0,216*k,x0+w2+80*k,316*k),26*k,fill=MAG+(255,)); bd.text(((W*k-w2)/2,266*k),sub,font=f2,fill=WHITE+(255,),anchor="lm")
     ph.alpha_composite(box.resize((W,330),Image.LANCZOS),(0,300))
     plate=Image.new("RGBA",(W*k,230*k),(0,0,0,0)); pd=ImageDraw.Draw(plate)
@@ -31,4 +33,4 @@ def make(title,sub,out,tag=None):
     ph.alpha_composite(pan,((W-pan.width)//2,1620))
     ic=Image.open(B+"logos/icon_white.png").convert("RGBA"); ic=ic.resize((int(ic.width*76/ic.height),76),Image.LANCZOS); ph.alpha_composite(ic,(W-ic.width-40,H-76-40))
     ph.convert("RGB").save(out)
-if __name__=="__main__": make("QUEM SOU EU","PLANO DIRETOR · AUDIÊNCIA PÚBLICA","Capa_r00_apresentacao.png")
+if __name__=="__main__": make("QUEM SOU EU","PLANO DIRETOR DE SÃO MIGUEL DO GUAMÁ","Capa_r00_apresentacao.png")

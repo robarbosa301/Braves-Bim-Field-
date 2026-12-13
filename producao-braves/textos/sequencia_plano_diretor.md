@@ -15,8 +15,8 @@ Horário: 18h (principal). Marcar localização (São Miguel do Guamá). Coment�
 | 9 | Torres (r07) | Torre e prédio ao lado de casas |
 
 ## Legenda do Reel de apresentação (r00)
-Instagram: Quem fala sobre o Plano Diretor? 🏗️
+Instagram: Quem fala sobre o Plano Diretor de São Miguel do Guamá? 🏗️
 Sou engenheiro civil da Secretaria Municipal de Infraestrutura e Urbanismo, no setor de projetos. Escrevi parte dos pontos do plano e peço que todos leiam com atenção: ele foi feito pelos técnicos pensando nos próximos 10 anos.
-Nos próximos dias vou explicar cada assunto aqui. Fica de olho! 👀
+Nos próximos dias vou explicar cada assunto do Plano Diretor do nosso município aqui. Fica de olho! 👀
 Ficou com dúvida? Chama no direct.
-TikTok: Engenheiro civil do setor de projetos da SEMIU. Nos próximos dias, explico o Plano Diretor aqui. 🏗️ Chama no direct!
+TikTok: Engenheiro civil do setor de projetos da SEMIU. Nos próximos dias, explico o Plano Diretor de São Miguel do Guamá aqui. 🏗️ Chama no direct!
