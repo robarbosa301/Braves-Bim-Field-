@@ -1,5 +1,7 @@
 # configuração dos Reels: (id, título/gancho, setores, gatilhos palavra->setor, peças [(ini, fim, setor_fixo|None)])
 REELS = [
+ ("r00_apresentacao", "QUEM SOU EU", ["APRESENTAÇÃO", "PLANO DIRETOR", "PRÓXIMOS 10 ANOS"],
+   {"peço": 1, "dez": 2}, [(0.0, 6.1, 0), (10.35, 11.76, 1), (13.0, 38.1, None)]),
  ("r01_crescimento", "3 MIL PESSOAS EM 10 ANOS", ["POPULAÇÃO", "MORADIA", "SANEAMENTO", "MOBILIDADE"],
    {"moradia": 1, "saneamento": 2, "mobilidade": 3}, [(38.9, 60.1, None), (60.4, 69.7, None)]),
  ("r02_tecnica", "NÃO DÁ PARA IGNORAR A TÉCNICA", ["TÉCNICA", "EMPIRISMO", "PLANO DIRETOR"],

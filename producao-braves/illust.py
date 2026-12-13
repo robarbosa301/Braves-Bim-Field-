@@ -91,7 +91,7 @@ def icon(name,S=200):
     elif name=="poco":
         E(44,70,100,126); E(112,70,168,126); d.ellipse((44*u,70*u,100*u,126*u),outline=w,width=int(7*u)); R(120,80,160,118,fill=n,r=8); L([(60,150),(150,150)],fill=n,wd=int(6*u))
     im=im.resize((S,S),Image.LANCZOS); return np.array(im)
-ICON_OF={"POPULAÇÃO":"pop","MORADIA":"casa","SANEAMENTO":"agua","MOBILIDADE":"via","TÉCNICA":"tecnica","EMPIRISMO":"tijolo","PLANO DIRETOR":"mapa",
+ICON_OF={"APRESENTAÇÃO":"pop","PRÓXIMOS 10 ANOS":"cresc","POPULAÇÃO":"pop","MORADIA":"casa","SANEAMENTO":"agua","MOBILIDADE":"via","TÉCNICA":"tecnica","EMPIRISMO":"tijolo","PLANO DIRETOR":"mapa",
  "LOTEAMENTO":"lotes","FOSSA":"fossa","ÁREA PERMEÁVEL":"folha","ZONEAMENTO":"zonas","INDÚSTRIA":"fabrica","CRESCIMENTO":"cresc","SETOR INDUSTRIAL":"fabrica",
  "QUALIDADE DO AR":"ar","FOSSA E POÇO":"poco","NORMA NBR":"norma","APROVAÇÃO":"aprov","TORRES DE TRANSMISSÃO":"torre","GRANDES OBRAS":"obra"}
 # ---------------- cartões ilustrados (1080x607)
