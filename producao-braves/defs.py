@@ -48,22 +48,52 @@ def r02(T):
       line(T('começou'),(760,500),(1380,500),WHITE,10,.9,head=True),text(T('começou'),(1070,430),"1º ➜ 2º",60,WHITE,anchor="mm"),
       text(T('primeiro'),(560,1040),"COMEÇOU PRIMEIRO",54,WHITE,anchor="mm"),
     ])
-    C=Page(12.0,28.6,"INTEGRAR A TÉCNICA",[
-      *[rect(T('nível',0,-.4+.25*i),(300+i*420,900-i*170,700+i*420,1100),fill=BLUE,fa=.9,line=WHITE,w=5,dur=.5) for i in range(4)],
+    C1=Page(11.9,16.0,"NÍVEL DE DESENVOLVIMENTO",[
+      *[rect(T('nível',0,-1.2+.35*i),(300+i*420,900-i*170,700+i*420,1100),fill=BLUE,fa=.9,line=WHITE,w=5,dur=.5) for i in range(4)],
       tag(T('nível'),(1080,300),"CHEGA UM CERTO NÍVEL DE DESENVOLVIMENTO",54,WHITE,BLACK),
-      icon(T('integre',0,-.3),(560,560),"tijolo",260),icon(T('integre',0,-.1),(1600,560),"tecnica",260),
-      text(T('integre'),(1080,560),"+",230,GRN,anchor="mm"),
-      tag(T('integre',0,.4),(1080,760),"INTEGRAR TÉCNICA E EMPIRISMO",58,WHITE,BLACK),
-      ring(T('empírico'),(560,560),190,1.8),
-      text(T('direção'),(1080,160),"MAIS DIREÇÃO",110,WHITE,anchor="mm"),
+      ring(T('desenvolvimento'),(1620,560),170,1.5),
     ])
-    D=Page(28.6,33.5,"PLANO DIRETOR",[
+    def merge(d,im,p,t):
+        age=max(0,t-T('integre')); k=ease(age/1.4)
+        for name,x0 in (("tijolo",420),("tecnica",1740)):
+            x=x0+(1080-x0)*k*0.78; ic=icon_img(name,300); im.paste(ic,(int(x-150),int(560-150)),ic.split()[3])
+        if k>0.95:
+            r=170+20*math.sin(t*8); d.ellipse((1080-r,560-r,1080+r,560+r),outline=col(GRN,1),width=10)
+    C2=Page(16.0,19.3,"INTEGRAR A TÉCNICA",[
+      custom(T('integre'),0.01,merge),
+      tag(T('integre',0,.6),(1080,960),"TÉCNICA + EMPIRISMO",64,WHITE,BLACK),
+      text(T('integre'),(420,760),"EMPIRISMO",56,WHITE,anchor="mm"),text(T('integre'),(1740,760),"TÉCNICA",56,WHITE,anchor="mm"),
+    ])
+    def compass(d,im,p,t):
+        cx,cy,R=1080,640,300; d.ellipse((cx-R,cy-R,cx+R,cy+R),outline=col(WHITE,1),width=10,fill=col(DK,.7))
+        for i in range(12):
+            a=i*math.pi/6; d.line((cx+(R-30)*math.cos(a),cy+(R-30)*math.sin(a),cx+R*math.cos(a),cy+R*math.sin(a)),fill=col(WHITE,1),width=6)
+        tk=T('direção'); ang=(t*2.2)%6.28 if t<tk else -math.pi/2+0.05*math.sin(t*9)
+        d.polygon([(cx+250*math.cos(ang),cy+250*math.sin(ang)),(cx+30*math.cos(ang+1.6),cy+30*math.sin(ang+1.6)),(cx-120*math.cos(ang),cy-120*math.sin(ang)),(cx+30*math.cos(ang-1.6),cy+30*math.sin(ang-1.6))],fill=col(MAG if t>=tk else WHITE,1))
+        d.ellipse((cx-22,cy-22,cx+22,cy+22),fill=col(WHITE,1))
+    C3=Page(19.3,25.0,"EVOLUIR E CRESCER COM DIREÇÃO",[
+      custom(T('evoluir',0,-.2),0.01,compass),
+      tag(T('evoluir'),(420,300),"EVOLUIR",60,WHITE,BLACK),tag(T('crescer'),(1740,300),"CRESCER",60,WHITE,BLACK),
+      tag(T('noção'),(420,1000),"MAIS NOÇÃO",60,WHITE,BLACK),tag(T('direção'),(1740,1000),"MAIS DIREÇÃO",60,GRN,WHITE),
+      ring(T('direção'),(1080,640),340,1.8),
+    ])
+    def gauge(d,im,p,t):
+        tp=T('profissional'); k=ease((t-tp)/1.6)
+        d.rounded_rectangle((300,600,1860,700),30,outline=col(WHITE,1),width=8,fill=col(DK,.7))
+        d.rounded_rectangle((310,610,310+1540*k,690),24,fill=col(GRN,1))
+        x=310+1540*k; d.polygon([(x,590),(x-26,545),(x+26,545)],fill=col(MAG,1))
+    C4=Page(25.0,28.8,"MAIS PROFISSIONAL NA TÉCNICA",[
+      text(T("seja"),(300,440),"EMPÍRICO",60,WHITE),text(T("seja"),(1860,440),"PROFISSIONAL",60,GRN,anchor="ra"),
+      custom(T('profissional'),0.01,gauge),
+      icon(T('utilização'),(1080,880),"tecnica",260),tag(T('técnica',1) if False else T('utilização'),(1080,1080),"USO DA TÉCNICA",56,WHITE,BLACK),
+    ])
+    D=Page(28.8,33.5,"PLANO DIRETOR",[
       icon(T('plano'),(560,520),"mapa",360),tag(T('diretor'),(560,820),"PLANO DIRETOR",66,WHITE,BLACK),ring(T('diretor'),(560,520),250,1.6),
       line(T('implementar'),(780,520),(1260,520),WHITE,10,.8,head=True),text(T('técnica',3,.0),(1080,430),"TÉCNICA",56,ICE,anchor="mm"),
       icon(T('mobilidade'),(1560,330),"via",240),tag(T('mobilidade'),(1560,520),"MOBILIDADE",58,WHITE,BLACK),
       icon(T('crescimento',1),(1560,740),"cresc",240),tag(T('crescimento',1),(1560,930),"CRESCIMENTO",58,WHITE,BLACK),
     ])
-    return Scene([A,B,C,D])
+    return Scene([A,B,C1,C2,C3,C4,D])
 def U(e,t): e.until=t; return e
 def r03(T):
     LOT=(1120,170,1480,890); NB=(760,170,1120,890); STRIP=(1120,780,1480,890)
