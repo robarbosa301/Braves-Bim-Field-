@@ -69,7 +69,7 @@ def groups(words):
         while i+n<len(words) and n<3 and sum(CAPF.getlength(x['w'].upper()) for x in words[i:i+n+1])+22*n<=900: n+=1
         G.append(words[i:i+n]); i+=n
     return G
-SPLIT={'r02_tecnica'}
+SPLIT={'r02_tecnica','r01_crescimento','r05_industria'}
 def run(rid,R):
     subs=R['subs']; words=R['words']; TOTAL=subs[-1]['o1']; PLATE=layer_plate(); TITLE=layer_title(R['title'])
     SEC=[layer_sectors(R['sectors'],i) for i in range(len(R['sectors']))]; GR=groups(words)
