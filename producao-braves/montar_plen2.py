@@ -73,7 +73,7 @@ def groups(words):
         G.append(words[i:i+n]); i+=n
     return G
 SPLIT={'r02_tecnica','r01_crescimento','r05_industria'}
-BIG={'r03_lote10x20'}
+BIG={'r03_lote10x20':(955,393,1766),'r00_apresentacao':(955,393,1766)}
 
 def layer_title_s(t):
     im=Image.new("RGBA",(W*k,200*k),(0,0,0,0)); d=ImageDraw.Draw(im)
@@ -102,7 +102,7 @@ def run(rid,R):
         ts_=[w['s'] for w in words if norm(w['w'])==norm(trig)]
         if len(ts_)>occ: cards.append((max(0.4,ts_[occ]-0.2+dl),dur,I.card(name)))
     def caption(out,t,y=1395):
-        if rid in BIG: y=1245
+        if rid in BIG: y=335+BIG[rid][0]+20
         elif rid in SPLIT and sc and sc.at(t) is not None: y=1370
         gi=next((i for i,g in enumerate(GR) if gstart[i]<=t<gend[i]),None)
         if gi is None: return
@@ -164,14 +164,15 @@ def run(rid,R):
                 out=(out.astype(np.float32)*(1-ea)+o2.astype(np.float32)*ea).astype(np.uint8)
             big=rid in BIG
             if big:
-                o3=base.copy(); SH=886; slot=np.zeros((SH,1080,3),np.uint8); spk=cv2.resize(rgb[:,170:910],(1080,SH),interpolation=cv2.INTER_CUBIC); slot[:]=spk
+                SH,cx0,cx1=BIG[rid]; o3=base.copy(); slot=np.zeros((SH,1080,3),np.uint8)
+                cw=int(607*1080/SH); sx=(1080-cw)//2; slot[:]=cv2.resize(rgb[:,sx:sx+cw],(1080,SH),interpolation=cv2.INTER_CUBIC)
                 if pg is not None:
-                    fa_=pg.render(t,full=True)
-                    ill=cv2.resize(fa_[:,480:1960],(1080,SH),interpolation=cv2.INTER_AREA)
+                    fa_=pg.render(t,full=True).copy(); fa_[40:175,390:1400]=BLACK
+                    ill=cv2.resize(fa_[:,cx0:cx1],(1080,SH),interpolation=cv2.INTER_AREA)
                     slot=(slot.astype(np.float32)*(1-ea)+ill.astype(np.float32)*ea).astype(np.uint8)
                 o3[335:335+SH]=slot; cv2.rectangle(o3,(0,331),(W,335),NEON,-1); cv2.rectangle(o3,(0,335+SH),(W,339+SH),NEON,-1)
                 blend(o3,TITLE_S,0,50,min(1,t/0.4)); blend(o3,CHIPS_S[secat(t)],0,254,1.0); out=o3
-            pyy=1405 if big else 1530; byy=1590 if big else 1722
+            pyy=(335+BIG[rid][0]+155) if big else 1530; byy=(335+BIG[rid][0]+330) if big else 1722
             blend(out,PLATE,0,pyy,1.0); blend(out,LOGO,W-LOGO.shape[1]-40,H-72-40,0.85)
             if BRASAO is not None: blend(out,BRASAO,(W-BRASAO.shape[1])//2,byy,1.0)
             caption(out,t)
