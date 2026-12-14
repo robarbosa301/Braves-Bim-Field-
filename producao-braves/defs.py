@@ -1,3 +1,4 @@
+from art import *
 import math
 from scenes import *
 MO=I.MO
@@ -107,34 +108,33 @@ def r03(T):
             d.rounded_rectangle((x0,y0,x0+w,y0+140),24,fill=col(WHITE,p)); d.text((x,y0+10),l1,font=f1,fill=col(BLACK,p),anchor="ma"); d.text((x,y0+60),l2,font=f2,fill=col(MAG,p),anchor="ma")
         return El(t0,.5,fn)
     def truck(d,im,p,t):
-        prog=min(1,max(0,(t-tf+.2)/1.8)); x=-300+(955-(-300))*ease(prog); y=1000
-        d.rounded_rectangle((x,y-130,x+330,y),14,fill=col(LB,1),outline=col(WHITE,1),width=6); d.rectangle((x+330,y-95,x+450,y),fill=col(WHITE,1)); d.polygon([(x+330,y-95),(x+400,y-95),(x+450,y-35),(x+330,y-35)],fill=col(ICE,1))
-        for cx in (x+70,x+250,x+390): d.ellipse((cx-36,y-26,cx+36,y+46),fill=col(BLACK,1),outline=col(WHITE,1),width=7)
-        if prog>=1: d.line((1405,895,1405,820),fill=col(WHITE,1),width=10); d.polygon([(1405,780),(1375,830),(1435,830)],fill=col(WHITE,1))
+        prog=min(1,max(0,(t-tf+.2)/1.8)); x=-460+(1000-(-460))*ease(prog); truck_top(d,x,950)
+        if prog>=1:
+            d.line((1405,895,1405,820),fill=col(WHITE,1),width=10); d.polygon([(1405,780),(1375,830),(1435,830)],fill=col(WHITE,1))
     def pulse_strip(d,im,p,t):
         age=t-tp
         if 0<=age<=3.2: d.rectangle(STRIP,outline=col(WHITE,.4+.6*(0.5+0.5*math.sin(age*8))),width=10)
     world=[
-      rect(T('lote'),LOT,fill=DK,fa=.8,line=WHITE,w=8,dur=.9),
-      *street(T('lote')+.2),
+      custom(T('lote'),0.01,lambda dd,im,p,t:(grass(dd,LOT,min(1,(t-T('lote'))/.8),True,3),dd.rectangle(LOT,outline=col(WHITE,1),width=8))),
+      custom(T('lote')+.2,0.01,lambda dd,im,p,t:asphalt(dd,(600,895,1940,1005),t,min(1,(t-T('lote')-.2)/.5))),text(T('lote')+.3,(1900,950),'RUA',44,WHITE,anchor='rm'),
       U(line(t10,(1120,120),(1480,120),WHITE,8,.6),tcut),U(text(t10+.3,(1300,62),"10 m (FRENTE)",64,WHITE,anchor="mm"),tcut),
       U(line(t10+.1,(1540,170),(1540,890),WHITE,8,.6),tcut),U(text(t10+.5,(1640,530),"20 m",84,WHITE,anchor="mm"),tcut),
       U(ring(t10,(1300,62),150,1.6),tcut),
       U(text(T('previ'),(1300,520),"200 m²",100,WHITE,anchor="mm"),t10b+.1),
-      rect(t10b+.2,HX,fill=WHITE,fa=.55,line=WHITE,w=6,dur=.9),text(t10b+.9,((HX[0]+HX[2])/2,(HX[1]+HX[3])/2),"CASA",60,BLACK,anchor="mm"),
+      custom(t10b+.2,0.01,lambda dd,im,p,t:house_top(dd,HX,(205,210,222),min(1,(t-t10b-.2)/.7),'CASA')),
       rect(t10b+1.3,(HX[0]+20,HX[1]-60,HX[2]-20,HX[1]),fill=WHITE,fa=.4,line=WHITE,w=5,dur=.6),text(t10b+1.6,(1280,HX[1]-30),"2º PAV.",38,WHITE,anchor="mm"),
-      rect(T('terreno',0),STRIP,fill=GRN,fa=.85,line=WHITE,w=6,dur=.8),
-      custom(tp,0.01,pulse_strip),text(tp+.4,(1300,835),"PARCELA PERMEÁVEL",46,BLACK,anchor="mm"),
+      custom(T('terreno',0),0.01,lambda dd,im,p,t:(grass(dd,STRIP,min(1,(t-T('terreno',0))/.6),False,7),[tree(dd,1160+i*90,835,40,min(1,(t-T('terreno',0)-.3-i*.1)/.3)) for i in range(4) if t>T('terreno',0)+.3+i*.1])),
+      custom(tp,0.01,pulse_strip),tag(tp+.4,(1800,835),"PARCELA PERMEÁVEL",44,WHITE,BLACK),
       drops(tp+.5,1140,1460,640,780,6),
       *[line(tp+1.0+i*.15,(1160+i*70,700),(1160+i*70,775),GRN,8,.5,head=True) for i in range(5)],
       rect(tj,NB,fill=LB,fa=.15,line=LB,w=6,dur=.8),text(tj+.3,(940,225),"VIZINHO",50,LB,anchor="mm"),
-      *house(tj+.2,HN,"CASA",LB,.7,44),
-      rect(T('casa',0),(1108,380,1132,450),fill=RED,line=None,dur=.3,wipe=False),rect(T('casa',0),(1108,490,1132,560),fill=RED,line=None,dur=.3,wipe=False),
+      custom(tj+.2,0.01,lambda dd,im,p,t:house_top(dd,HN,(150,175,215),min(1,(t-tj-.2)/.7),'CASA',I.AN(50))),
+      custom(T('casa',0),0.01,lambda dd,im,p,t:(window_v(dd,1120,380,450,1,RED),window_v(dd,1120,490,560,1,RED))),
       ring(T('casa',0,.3),(1120,470),120,2.6,RED),
       line(T('casa',0,.4),(1100,415),(1030,415),RED,10,.6,head=True),line(T('casa',0,.5),(1100,525),(1030,525),RED,10,.6,head=True),
       U(tag(T('outro'),(900,830),"JANELA PARA O TERRENO DO VIZINHO",42,WHITE,BLACK),tf-.2),
-      rect(T('fossa',0),(1350,700,1460,770),fill=LB,fa=.9,line=WHITE,w=5,dur=.4),ring(T('fossa',0),(1405,735),100,1.8),tag(T('fossa',0,.1),(1405,668),"FOSSA",38,WHITE,BLACK),
-      rect(T('terreno',1),(780,700,890,770),fill=LB,fa=.9,line=WHITE,w=5,dur=.4),tag(T('terreno',1),(835,668),"FOSSA",34,LB,BLACK),
+      custom(T('fossa',0),0.01,lambda dd,im,p,t:manhole(dd,1405,735,46,(150,152,160),min(1,(t-T('fossa',0))/.4))),ring(T('fossa',0),(1405,735),100,1.8),tag(T('fossa',0,.1),(1405,668),"FOSSA",38,WHITE,BLACK),
+      custom(T('terreno',1),0.01,lambda dd,im,p,t:manhole(dd,835,735,46,(150,152,160),min(1,(t-T('terreno',1))/.4))),tag(T('terreno',1),(835,668),"FOSSA",34,LB,BLACK),
       U(text(T('terreno',1,.7),(1120,735),"?",110,WHITE,anchor="mm"),tp-.1),
       U(custom(T('100',0,-.2),0.01,lambda dd,im,p,t:dd.rectangle(LOT,outline=col(RED,.4+.6*(0.5+0.5*math.sin(t*9))),width=12)),tp-.2),
       U(text(T('100'),(1850,300),"100%",120,WHITE,anchor="mm"),tp-.1),U(line(T('dele'),(1700,230),(2000,370),RED,16,.5),tp-.1),

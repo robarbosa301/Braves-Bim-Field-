@@ -1,5 +1,6 @@
 import math, random
 from scenes import *
+import illust as I
 SKIN=(240,190,150); BRICK=(196,88,66); BRICK2=(168,70,52); HAT=(255,255,255); VEST=GRN
 def A(c,a): return tuple(c)+(int(max(0,min(1,a))*255),)
 def person(d,x,y,s=1.0,t=0,pose="stand",hat=True,vest=VEST,alpha=1.0):
@@ -77,3 +78,40 @@ def car(d,x,y,s=1.0,col_=MAG,alpha=1.0):
     for cx in (x+55*s,x+185*s): d.ellipse((cx-28*s,y-28*s,cx+28*s,y+28*s),fill=A(BLACK,alpha),outline=A(WHITE,alpha),width=int(5*s))
 def flag(d,x,y,h,alpha=1.0,c=GRN):
     d.line((x,y,x,y-h),fill=A(WHITE,alpha),width=8); d.polygon([(x,y-h),(x+110,y-h+30),(x,y-h+60)],fill=A(c,alpha))
+
+def grass(d,box,alpha=1.0,dark=False,seed=1):
+    x0,y0,x1,y1=box; base=(30,104,70) if not dark else (22,72,54)
+    d.rectangle(box,fill=A(base,alpha)); rnd=random.Random(seed)
+    for _ in range(int((x1-x0)*(y1-y0)/2600)):
+        x=rnd.uniform(x0+6,x1-6); y=rnd.uniform(y0+6,y1-6); d.line((x,y,x-4,y-14),fill=A((60,150,95),alpha*.9),width=3); d.line((x,y,x+4,y-12),fill=A((60,150,95),alpha*.9),width=3)
+def tree(d,x,y,r=46,alpha=1.0):
+    d.ellipse((x-r*.75,y-r*.2,x+r*.9,y+r*.95),fill=A((10,40,28),alpha*.5)); d.ellipse((x-r,y-r,x+r,y+r),fill=A((24,140,80),alpha),outline=A((10,70,40),alpha),width=4)
+    d.ellipse((x-r*.55,y-r*.7,x+r*.1,y-r*.1),fill=A((60,190,110),alpha))
+def house_top(d,box,tint=(205,210,222),alpha=1.0,label=None,font=None):
+    x0,y0,x1,y1=box; mid=(y0+y1)/2
+    d.rectangle((x0+10,y0+12,x1+10,y1+12),fill=A((0,0,0),alpha*.35))
+    d.rectangle((x0,y0,x1,mid),fill=A(tint,alpha),outline=A(WHITE,alpha),width=5)
+    d.rectangle((x0,mid,x1,y1),fill=A(tuple(int(c*.72) for c in tint),alpha),outline=A(WHITE,alpha),width=5)
+    for k in range(1,6):
+        yy=y0+(mid-y0)*k/6; d.line((x0+4,yy,x1-4,yy),fill=A((120,130,150),alpha*.7),width=2)
+        yy=mid+(y1-mid)*k/6; d.line((x0+4,yy,x1-4,yy),fill=A((90,100,120),alpha*.7),width=2)
+    d.line((x0,mid,x1,mid),fill=A((255,255,255),alpha),width=7)
+    if label: d.text(((x0+x1)/2,(y0+y1)/2),label,font=font or I.AN(62),fill=A(NAVY2,alpha),anchor="mm")
+NAVY2=(5,20,48)
+def window_v(d,x,y0,y1,alpha=1.0,glow=None):
+    if glow: d.rectangle((x-20,y0-14,x+20,y1+14),fill=A(glow,alpha*.45))
+    d.rectangle((x-12,y0,x+12,y1),fill=A((180,225,255),alpha),outline=A(WHITE,alpha),width=4); d.line((x-12,y0+10,x+12,y0+30),fill=A(WHITE,alpha),width=4)
+def manhole(d,cx,cy,r=44,col_=(150,152,160),alpha=1.0,ring_=WHITE):
+    d.ellipse((cx-r-8,cy-r-8,cx+r+8,cy+r+8),fill=A((0,0,0),alpha*.4)); d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=A(col_,alpha),outline=A(ring_,alpha),width=6)
+    d.ellipse((cx-r*.6,cy-r*.6,cx+r*.6,cy+r*.6),outline=A((90,92,100),alpha),width=4); d.line((cx-r*.6,cy,cx+r*.6,cy),fill=A((90,92,100),alpha),width=4); d.line((cx,cy-r*.6,cx,cy+r*.6),fill=A((90,92,100),alpha),width=4)
+def asphalt(d,box,t=0,alpha=1.0):
+    x0,y0,x1,y1=box; d.rectangle(box,fill=A((46,48,60),alpha),outline=A((120,125,140),alpha),width=4)
+    off=int(t*160)%120
+    for x in range(int(x0-off),int(x1),120):
+        xa=max(x0,x); xb=min(x1,x+60)
+        if xb>xa: d.rectangle((xa,(y0+y1)/2-5,xb,(y0+y1)/2+5),fill=A(WHITE,alpha*.8))
+def truck_top(d,x,y,alpha=1.0):
+    d.rounded_rectangle((x,y-48,x+330,y+48),14,fill=A((235,238,245),alpha),outline=A(WHITE,alpha),width=4)
+    d.ellipse((x+30,y-36,x+250,y+36),fill=A((120,170,230),alpha),outline=A((60,100,170),alpha),width=5)
+    d.rounded_rectangle((x+330,y-44,x+430,y+44),16,fill=A(MAG,alpha),outline=A(WHITE,alpha),width=4); d.rectangle((x+390,y-34,x+420,y+34),fill=A(ICE,alpha))
+    for cx in (x+60,x+270,x+380): d.rectangle((cx-26,y-58,cx+26,y-48),fill=A((20,20,26),alpha)); d.rectangle((cx-26,y+48,cx+26,y+58),fill=A((20,20,26),alpha))
