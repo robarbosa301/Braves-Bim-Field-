@@ -7,6 +7,7 @@ from scenes import mk as MK
 D="/tmp/claude-0/-home-user-Braves-Bim-Field-/3f640666-8982-5ee9-9c23-19b2a7448cf6/scratchpad/plenaria/"
 B="/tmp/claude-0/-home-user-Braves-Bim-Field-/3f640666-8982-5ee9-9c23-19b2a7448cf6/scratchpad/edit-ia-pro/"
 V=D+"plenaria.mp4"; W,H,FPS=1080,1920,30; k=2
+MAG=(236,0,140); GRN=(34,197,94); NAVY=(5,20,48)
 BLACK,GREEN,NEON,SILVER,WHITE=I.BLACK,I.GREEN,I.NEON,I.SILVER,I.WHITE
 CARDS={"r01_crescimento":[("pessoas","pop",3.4)],"r02_tecnica":[("empirismo","tec",3.6)],"r03_lote10x20":[("10x20","indices",4.6,1,-0.3),("janelas","lote",5.3,0,0.35),("permeável","tp",4.6,0,-0.1)],
  "r04_zoneamento":[("zoneamento","zona",3.8)],"r05_industria":[("industrial","ind",4.0)],"r06_fossa_poco":[("15","fossa",4.2)],"r07_torres":[("torre","torre",4.0)]}
@@ -21,10 +22,12 @@ def blend(out,lay,x,y,a=1.0):
     r=out[y0:y1,x:x+w].astype(np.float32); l=lay[y0-y:y1-y]; al=l[...,3:4].astype(np.float32)/255*a
     out[y0:y1,x:x+w]=(r*(1-al)+l[...,:3]*al).astype(np.uint8)
 def layer_title(t):
-    im=Image.new("RGBA",(W*k,150*k),(0,0,0,0)); d=ImageDraw.Draw(im)
-    d.rounded_rectangle((70*k,24*k,1010*k,144*k),30*k,fill=GREEN+(255,)); d.rounded_rectangle((70*k,6*k,1010*k,126*k),30*k,fill=NEON+(255,))
-    f=fita(t,84*k,860*k); w=d.textlength(t,font=f); d.text(((W*k-w)/2,(66*k)-f.size*0.58),t,font=f,fill=BLACK+(255,))
-    return np.array(im.resize((W,150),Image.LANCZOS))
+    im=Image.new("RGBA",(W*k,230*k),(0,0,0,0)); d=ImageDraw.Draw(im)
+    d.rounded_rectangle((70*k,22*k,1010*k,142*k),30*k,fill=(MAG)+(255,)); d.rounded_rectangle((70*k,6*k,1010*k,126*k),30*k,fill=(255,255,255,255))
+    f=fita(t,84*k,860*k); w=d.textlength(t,font=f); d.text(((W*k-w)/2,(66*k)-f.size*0.58),t,font=f,fill=NAVY+(255,))
+    tg="PLANO DIRETOR DE SÃO MIGUEL DO GUAMÁ"; f2=fita(tg,50*k,820*k); w2=d.textlength(tg,font=f2)
+    x0=(W*k-w2)/2-34*k; d.rounded_rectangle((x0,150*k,x0+w2+68*k,214*k),22*k,fill=MAG+(255,)); d.text(((W*k-w2)/2,(182*k)-f2.size*0.58),tg,font=f2,fill=(255,255,255,255))
+    return np.array(im.resize((W,230),Image.LANCZOS))
 def layer_sectors(secs,active):
     im=Image.new("RGBA",(W*k,230*k),(0,0,0,0)); d=ImageDraw.Draw(im)
     ic=Image.fromarray(I.icon(I.ICON_OF.get(secs[active],"mapa"),200)).resize((190*k,190*k),Image.LANCZOS); im.alpha_composite(ic,(60*k,14*k))
@@ -48,7 +51,7 @@ def layer_plate():
     im=Image.new("RGBA",(W*k,170*k),(0,0,0,0)); d=ImageDraw.Draw(im)
     d.rounded_rectangle((90*k,6*k,990*k,162*k),28*k,fill=(5,20,48,244),outline=GREEN+(255,),width=5*k)
     f=fita("ROGÉRIO OTÁVIO",58*k,780*k); w=d.textlength("ROGÉRIO OTÁVIO",font=f); d.text(((W*k-w)/2,10*k),"ROGÉRIO OTÁVIO",font=f,fill=WHITE+(255,))
-    f2=I.MO(30*k,800); t2="ENGENHEIRO CIVIL · SETOR DE PROJETOS"; w2=d.textlength(t2,font=f2); d.text(((W*k-w2)/2,78*k),t2,font=f2,fill=NEON+(255,))
+    f2=I.MO(30*k,800); t2="ENGENHEIRO CIVIL · SETOR DE PROJETOS"; w2=d.textlength(t2,font=f2); d.text(((W*k-w2)/2,78*k),t2,font=f2,fill=GRN+(255,))
     t3="SEMIU · SECRETARIA MUNICIPAL DE INFRAESTRUTURA E URBANISMO"; f3=I.MO(24*k,700)
     while f3.getlength(t3)>840*k: f3=I.MO(f3.size-1,700)
     w3=d.textlength(t3,font=f3); d.text(((W*k-w3)/2,118*k),t3,font=f3,fill=SILVER+(255,))
@@ -130,16 +133,16 @@ def run(rid,R):
                 if ct<=t<ct+cd:
                     e=max(0,min(1,(t-ct)/0.25,(ct+cd-t)/0.25)); win=out[700:700+607].astype(np.float32); out[700:700+607]=(win*(1-e)+cim[...,:3].astype(np.float32)*e).astype(np.uint8)
             cv2.rectangle(out,(0,696),(W,700),NEON,-1); cv2.rectangle(out,(0,1307),(W,1311),NEON,-1)
-            blend(out,TITLE,0,236,min(1,t/0.4)); blend(out,SEC[secat(t)],0,386,1.0)
+            blend(out,TITLE,0,150,min(1,t/0.4)); blend(out,SEC[secat(t)],0,378,1.0)
             if split:
                 # tela dividida: raciocínio em cima, orador embaixo
                 o2=base
                 face=cv2.resize(rgb,(1080,607))[30:550]
-                pill=cv2.resize(pg.render(t),(836,470),interpolation=cv2.INTER_AREA)
-                o2[1000:1000+520]=face; o2[510:510+470,122:122+836]=pill
+                pill=cv2.resize(pg.render(t),(815,460),interpolation=cv2.INTER_AREA)
+                o2[1000:1000+520]=face; o2[520:520+460,132:132+815]=pill
                 cv2.rectangle(o2,(0,996),(W,1000),NEON,-1); cv2.rectangle(o2,(0,1520),(W,1524),NEON,-1)
-                cv2.rectangle(o2,(118,506),(962,510),NEON,-1)
-                blend(o2,TITLE,0,100,min(1,t/0.4)); blend(o2,SEC[secat(t)],0,252,1.0)
+                cv2.rectangle(o2,(128,516),(951,520),NEON,-1)
+                blend(o2,TITLE,0,60,min(1,t/0.4)); blend(o2,SEC[secat(t)],0,282,1.0)
                 out=(out.astype(np.float32)*(1-ea)+o2.astype(np.float32)*ea).astype(np.uint8)
             blend(out,PLATE,0,1530,1.0); blend(out,LOGO,W-LOGO.shape[1]-40,H-72-40,0.85)
             if BRASAO is not None: blend(out,BRASAO,(W-BRASAO.shape[1])//2,1722,1.0); caption(out,t)
