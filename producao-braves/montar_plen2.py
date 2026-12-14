@@ -43,7 +43,7 @@ def layer_sectors(secs,active):
         x=X0
         for (i,s_,pw) in r:
             on=(i==active)
-            d.rounded_rectangle((x,y,x+pw,y+64*k),22*k,fill=(GREEN if on else (5,20,48))+(255,) if on else (5,20,48,240),outline=(NEON if on else SILVER)+(255,),width=4*k)
+            d.rounded_rectangle((x,y,x+pw,y+64*k),22*k,fill=MAG+(255,) if on else (5,20,48,240),outline=(NEON if on else SILVER)+(255,),width=4*k)
             d.text((x+pads,y+8*k),s_,font=f,fill=WHITE+(255,)); x+=pw+gap
         y+=76*k
     return np.array(im.resize((W,230),Image.LANCZOS))

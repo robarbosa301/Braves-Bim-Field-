@@ -40,7 +40,9 @@ def tag(t0,xy,s,size=54,bg=WHITE,fg=BLACK,dur=.4,anchor="mm"):
     def fn(d,im,p,t):
         f=I.AN(fsz); tw=f.getlength(s); x,y=xy
         x0=x-tw/2 if anchor=="mm" else x
-        d.rounded_rectangle((x0-26,y-fsz*0.75-6+(1-p)*20,x0+tw+26,y+fsz*0.45+(1-p)*20+10),22,fill=col(bg,p))
+        yy=(1-p)*20; box=(x0-26,y-fsz*0.75-6+yy,x0+tw+26,y+fsz*0.45+yy+10)
+        if bg==WHITE: d.rounded_rectangle((box[0],box[1]+10,box[2],box[3]+10),22,fill=col(MAG,p))
+        d.rounded_rectangle(box,22,fill=col(bg,p))
         d.text((x0,y+(1-p)*20),s,font=f,fill=col(fg,p),anchor="lm")
     return El(t0,dur,fn)
 def line(t0,p0,p1,color=WHITE,w=8,dur=.6,head=False,dash=False):
@@ -89,7 +91,7 @@ class Page:
         for x in range(0,W2,80): d.line((x,0,x,H2),fill=I.GRID+(255,),width=2)
         for y in range(0,H2,80): d.line((0,y,W2,y),fill=I.GRID+(255,),width=2)
         d.rounded_rectangle((20,20,2140,1194),30,outline=LB+(255,),width=5)
-        f=I.AN(76); d.rectangle((60,50,60+int(f.getlength(title))+60,150),fill=WHITE+(255,)); d.text((90,56),title,font=f,fill=BLACK+(255,))
+        f=I.AN(76); tw=int(f.getlength(title)); d.rounded_rectangle((60,60,60+tw+60,160),18,fill=MAG+(255,)); d.rounded_rectangle((60,48,60+tw+60,148),18,fill=WHITE+(255,)); d.text((90,56),title,font=f,fill=BLACK+(255,))
         s.base=im
     def render(s,t):
         im=s.base.copy(); d=ImageDraw.Draw(im,"RGBA")
@@ -142,7 +144,7 @@ class CamPage:
         im2=Image.fromarray(arr); d2=ImageDraw.Draw(im2,"RGBA")
         d2.rounded_rectangle((20,20,2140,1194),30,outline=LB+(255,),width=5)
         ambient(d2,t)
-        f=I.AN(76); d2.rectangle((60,50,60+int(f.getlength(s.title))+60,150),fill=WHITE+(255,)); d2.text((90,56),s.title,font=f,fill=BLACK+(255,))
+        f=I.AN(76); tw=int(f.getlength(s.title)); d2.rounded_rectangle((60,60,60+tw+60,160),18,fill=MAG+(255,)); d2.rounded_rectangle((60,48,60+tw+60,148),18,fill=WHITE+(255,)); d2.text((90,56),s.title,font=f,fill=BLACK+(255,))
         for e in s.hud:
             if t<e.t0: continue
             p=ease((t-e.t0)/e.dur) if e.dur>0.02 else 1.0
