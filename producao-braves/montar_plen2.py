@@ -72,8 +72,9 @@ def groups(words):
         while i+n<len(words) and n<3 and sum(CAPF.getlength(x['w'].upper()) for x in words[i:i+n+1])+22*n<=900: n+=1
         G.append(words[i:i+n]); i+=n
     return G
-SPLIT={'r02_tecnica','r01_crescimento','r05_industria'}
-BIG={'r03_lote10x20':(955,393,1766),'r00_apresentacao':(955,393,1766)}
+SPLIT=set()
+BIG={'r03_lote10x20':(955,480,1960),'r00_apresentacao':(955,393,1766)}
+for _r in ('r01_crescimento','r02_tecnica','r04_zoneamento','r05_industria','r06_fossa_poco','r07_torres','r08_resumo'): BIG[_r]=(955,None,None)
 
 def layer_title_s(t):
     im=Image.new("RGBA",(W*k,200*k),(0,0,0,0)); d=ImageDraw.Draw(im)
@@ -83,12 +84,33 @@ def layer_title_s(t):
     d.rounded_rectangle((x0,118*k,x0+w2+56*k,172*k),20*k,fill=MAG+(255,)); d.text(((W*k-w2)/2,(146*k)-f2.size*0.58),tg,font=f2,fill=(255,255,255,255))
     return np.array(im.resize((W,200),Image.LANCZOS))
 def layer_chips_s(secs,active):
-    im=Image.new("RGBA",(W*k,70*k),(0,0,0,0)); d=ImageDraw.Draw(im); f=I.AN(34*k); pads=18*k; gap=10*k
-    ws=[d.textlength(s_,font=f)+2*pads for s_ in secs]; x=(W*k-(sum(ws)+gap*(len(ws)-1)))/2
+    im=Image.new("RGBA",(W*k,70*k),(0,0,0,0)); d=ImageDraw.Draw(im); fs=34*k; pads=18*k; gap=10*k
+    while True:
+        f=I.AN(fs); ws=[d.textlength(s_,font=f)+2*pads for s_ in secs]
+        if sum(ws)+gap*(len(ws)-1)<=1020*k or fs<20*k: break
+        fs-=2*k
+    x=(W*k-(sum(ws)+gap*(len(ws)-1)))/2
     for i,(s_,pw) in enumerate(zip(secs,ws)):
         on=i==active; d.rounded_rectangle((x,4*k,x+pw,64*k),22*k,fill=(MAG+(255,)) if on else (5,20,48,240),outline=((255,255,255) if on else SILVER)+(255,),width=3*k)
         d.text((x+pads,12*k),s_,font=f,fill=WHITE+(255,)); x+=pw+gap
     return np.array(im.resize((W,70),Image.LANCZOS))
+
+_CROP={}
+def auto_crop(rid,sc):
+    if rid in _CROP: return _CROP[rid]
+    import scenes as _S; _amb=_S.ambient; _S.ambient=lambda d,t:None
+    xs0,xs1=2160,0
+    for pg in sc.pages:
+        ts=np.linspace(pg.t_in+0.3,pg.t_out-0.05,9)
+        for t in ts:
+            a=pg.render(t,full=True).astype(np.int16); b=np.array(pg.base).astype(np.int16)
+            diff=(np.abs(a-b).sum(2)>60); diff[:200,:1500]=False; diff[:230,2000:]=False; diff[:,:60]=False; diff[:,2100:]=False
+            cols=np.where(diff.sum(0)>0)[0]
+            if len(cols): xs0=min(xs0,cols[0]); xs1=max(xs1,cols[-1])
+    _S.ambient=_amb
+    if xs1<=xs0: xs0,xs1=393,1766
+    xs0=max(0,xs0-50); xs1=min(2160,xs1+50); cw=min(1800,max(1373,xs1-xs0)); cx=(xs0+xs1)/2
+    x0=int(max(0,min(2160-cw,cx-cw/2))); _CROP[rid]=(x0,x0+cw); return _CROP[rid]
 def run(rid,R):
     subs=R['subs']; words=R['words']; TOTAL=subs[-1]['o1']; PLATE=layer_plate(); TITLE=layer_title(R['title'])
     SEC=[layer_sectors(R['sectors'],i) for i in range(len(R['sectors']))]; GR=groups(words)
@@ -164,11 +186,18 @@ def run(rid,R):
                 out=(out.astype(np.float32)*(1-ea)+o2.astype(np.float32)*ea).astype(np.uint8)
             big=rid in BIG
             if big:
-                SH,cx0,cx1=BIG[rid]; o3=base.copy(); slot=np.zeros((SH,1080,3),np.uint8)
+                SH,cx0,cx1=BIG[rid]
+                if cx0 is None and sc is not None: cx0,cx1=auto_crop(rid,sc)
+                o3=base.copy(); slot=np.zeros((SH,1080,3),np.uint8)
                 cw=int(607*1080/SH); sx=(1080-cw)//2; slot[:]=cv2.resize(rgb[:,sx:sx+cw],(1080,SH),interpolation=cv2.INTER_CUBIC)
                 if pg is not None:
-                    fa_=pg.render(t,full=True).copy(); fa_[40:175,390:1400]=BLACK
-                    ill=cv2.resize(fa_[:,cx0:cx1],(1080,SH),interpolation=cv2.INTER_AREA)
+                    fa_=pg.render(t,full=True).copy(); fa_[40:178,0:1500]=BLACK
+                    ch=int(round((cx1-cx0)*SH/1080)) if False else None
+                    wcrop=cx1-cx0; hh=int(round(1214*1080/wcrop))
+                    ill=cv2.resize(fa_[:,cx0:cx1],(1080,hh),interpolation=cv2.INTER_AREA)
+                    if hh>=SH: ill=ill[(hh-SH)//2:(hh-SH)//2+SH]
+                    else:
+                        pad=np.zeros((SH,1080,3),np.uint8); pad[:]=BLACK; pad[(SH-hh)//2:(SH-hh)//2+hh]=ill; ill=pad
                     slot=(slot.astype(np.float32)*(1-ea)+ill.astype(np.float32)*ea).astype(np.uint8)
                 o3[335:335+SH]=slot; cv2.rectangle(o3,(0,331),(W,335),NEON,-1); cv2.rectangle(o3,(0,335+SH),(W,339+SH),NEON,-1)
                 blend(o3,TITLE_S,0,50,min(1,t/0.4)); blend(o3,CHIPS_S[secat(t)],0,254,1.0); out=o3
