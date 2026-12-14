@@ -164,7 +164,7 @@ def run(rid,R):
                 out=(out.astype(np.float32)*(1-ea)+o2.astype(np.float32)*ea).astype(np.uint8)
             big=rid in BIG
             if big:
-                o3=base.copy(); SH=886; slot=np.zeros((SH,1080,3),np.uint8); slot[:]=NAVY; slot[(SH-607)//2:(SH-607)//2+607]=rgb
+                o3=base.copy(); SH=886; slot=np.zeros((SH,1080,3),np.uint8); spk=cv2.resize(rgb[:,170:910],(1080,SH),interpolation=cv2.INTER_CUBIC); slot[:]=spk
                 if pg is not None:
                     fa_=pg.render(t,full=True)
                     ill=cv2.resize(fa_[:,480:1960],(1080,SH),interpolation=cv2.INTER_AREA)
