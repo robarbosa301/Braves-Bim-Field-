@@ -93,13 +93,14 @@ class Page:
         d.rounded_rectangle((20,20,2140,1194),30,outline=LB+(255,),width=5)
         f=I.AN(76); tw=int(f.getlength(title)); d.rounded_rectangle((60,60,60+tw+60,160),18,fill=MAG+(255,)); d.rounded_rectangle((60,48,60+tw+60,148),18,fill=WHITE+(255,)); d.text((90,56),title,font=f,fill=BLACK+(255,))
         s.base=im
-    def render(s,t):
+    def render(s,t,full=False):
         im=s.base.copy(); d=ImageDraw.Draw(im,"RGBA")
         for e in s.els:
             if t<e.t0: continue
             p=ease((t-e.t0)/e.dur) if e.dur>0.02 else 1.0
             e.fn(d,im,p,t)
         ambient(d,t)
+        if full: return np.array(im)
         return np.array(im.resize((1080,607),Image.LANCZOS))
 class Scene:
     def __init__(s,pages): s.pages=pages
@@ -128,7 +129,7 @@ class CamPage:
             if a[0]<=t<=b[0]:
                 p=ease((t-a[0])/(b[0]-a[0])); return tuple(a[i]+(b[i]-a[i])*p for i in (1,2,3))
         return k[-1][1:]
-    def render(s,t):
+    def render(s,t,full=False):
         # mundo maior que a tela para a câmera poder afastar
         big=Image.new("RGB",(W2*3,H2*3),BLACK)
         im=s.base.copy()
@@ -149,4 +150,5 @@ class CamPage:
             if t<e.t0: continue
             p=ease((t-e.t0)/e.dur) if e.dur>0.02 else 1.0
             e.fn(d2,im2,p,t)
+        if full: return np.array(im2)
         return np.array(im2.resize((1080,607),Image.LANCZOS))

@@ -73,9 +73,26 @@ def groups(words):
         G.append(words[i:i+n]); i+=n
     return G
 SPLIT={'r02_tecnica','r01_crescimento','r05_industria'}
+BIG={'r03_lote10x20'}
+
+def layer_title_s(t):
+    im=Image.new("RGBA",(W*k,200*k),(0,0,0,0)); d=ImageDraw.Draw(im)
+    d.rounded_rectangle((70*k,16*k,1010*k,106*k),26*k,fill=MAG+(255,)); d.rounded_rectangle((70*k,4*k,1010*k,94*k),26*k,fill=(255,255,255,255))
+    f=fita(t,66*k,860*k); w=d.textlength(t,font=f); d.text(((W*k-w)/2,(49*k)-f.size*0.58),t,font=f,fill=NAVY+(255,))
+    tg="PLANO DIRETOR DE SÃO MIGUEL DO GUAMÁ"; f2=fita(tg,40*k,780*k); w2=d.textlength(tg,font=f2); x0=(W*k-w2)/2-28*k
+    d.rounded_rectangle((x0,118*k,x0+w2+56*k,172*k),20*k,fill=MAG+(255,)); d.text(((W*k-w2)/2,(146*k)-f2.size*0.58),tg,font=f2,fill=(255,255,255,255))
+    return np.array(im.resize((W,200),Image.LANCZOS))
+def layer_chips_s(secs,active):
+    im=Image.new("RGBA",(W*k,70*k),(0,0,0,0)); d=ImageDraw.Draw(im); f=I.AN(34*k); pads=18*k; gap=10*k
+    ws=[d.textlength(s_,font=f)+2*pads for s_ in secs]; x=(W*k-(sum(ws)+gap*(len(ws)-1)))/2
+    for i,(s_,pw) in enumerate(zip(secs,ws)):
+        on=i==active; d.rounded_rectangle((x,4*k,x+pw,64*k),22*k,fill=(MAG+(255,)) if on else (5,20,48,240),outline=((255,255,255) if on else SILVER)+(255,),width=3*k)
+        d.text((x+pads,12*k),s_,font=f,fill=WHITE+(255,)); x+=pw+gap
+    return np.array(im.resize((W,70),Image.LANCZOS))
 def run(rid,R):
     subs=R['subs']; words=R['words']; TOTAL=subs[-1]['o1']; PLATE=layer_plate(); TITLE=layer_title(R['title'])
     SEC=[layer_sectors(R['sectors'],i) for i in range(len(R['sectors']))]; GR=groups(words)
+    TITLE_S=layer_title_s(R['title']); CHIPS_S=[layer_chips_s(R['sectors'],i) for i in range(len(R['sectors']))]
     gstart=[g[0]['s'] for g in GR]; gend=[(GR[i+1][0]['s'] if i+1<len(GR) else g[-1]['e']+0.15) for i,g in enumerate(GR)]
     gend=[min(e,gstart[i]+(g[-1]['e']-g[0]['s'])+0.5) for i,(e,g) in enumerate(zip(gend,GR))]
     cards=[]
@@ -85,7 +102,8 @@ def run(rid,R):
         ts_=[w['s'] for w in words if norm(w['w'])==norm(trig)]
         if len(ts_)>occ: cards.append((max(0.4,ts_[occ]-0.2+dl),dur,I.card(name)))
     def caption(out,t,y=1395):
-        if rid in SPLIT and sc and sc.at(t) is not None: y=1370
+        if rid in BIG: y=1085
+        elif rid in SPLIT and sc and sc.at(t) is not None: y=1370
         gi=next((i for i,g in enumerate(GR) if gstart[i]<=t<gend[i]),None)
         if gi is None: return
         g=GR[gi]; sp=22; ws=[CAPF.getlength(x['w'].upper()) for x in g]; tot=sum(ws)+sp*(len(g)-1)
@@ -144,8 +162,19 @@ def run(rid,R):
                 cv2.rectangle(o2,(128,516),(951,520),NEON,-1)
                 blend(o2,TITLE,0,60,min(1,t/0.4)); blend(o2,SEC[secat(t)],0,282,1.0)
                 out=(out.astype(np.float32)*(1-ea)+o2.astype(np.float32)*ea).astype(np.uint8)
-            blend(out,PLATE,0,1530,1.0); blend(out,LOGO,W-LOGO.shape[1]-40,H-72-40,0.85)
-            if BRASAO is not None: blend(out,BRASAO,(W-BRASAO.shape[1])//2,1722,1.0); caption(out,t)
+            big=rid in BIG
+            if big:
+                o3=base.copy(); slot=np.zeros((728,1080,3),np.uint8); slot[:]=NAVY; slot[60:60+607]=rgb
+                if pg is not None:
+                    fa_=pg.render(t,full=True).copy(); fa_[40:175,300:600]=BLACK
+                    ill=cv2.resize(fa_[:,300:2100],(1080,728),interpolation=cv2.INTER_AREA)
+                    slot=(slot.astype(np.float32)*(1-ea)+ill.astype(np.float32)*ea).astype(np.uint8)
+                o3[335:1063]=slot; cv2.rectangle(o3,(0,331),(W,335),NEON,-1); cv2.rectangle(o3,(0,1063),(W,1067),NEON,-1)
+                blend(o3,TITLE_S,0,50,min(1,t/0.4)); blend(o3,CHIPS_S[secat(t)],0,254,1.0); out=o3
+            pyy=1260 if big else 1530; byy=1470 if big else 1722
+            blend(out,PLATE,0,pyy,1.0); blend(out,LOGO,W-LOGO.shape[1]-40,H-72-40,0.85)
+            if BRASAO is not None: blend(out,BRASAO,(W-BRASAO.shape[1])//2,byy,1.0)
+            caption(out,t)
             wr.stdin.write(out.tobytes()); n+=1
         rd.stdout.close(); rd.wait()
     wr.stdin.close(); wr.wait()
