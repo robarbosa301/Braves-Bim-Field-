@@ -90,6 +90,8 @@ O que o cliente já disse e o que se deduz:
 
 - **Padrão aprovado (Reel 2, técnica):** tela dividida (ilustração em cima, orador em baixo, 520 px) para assuntos menos visuais; ilustração em tela cheia para assuntos espaciais (lote, zoneamento, torres, fossa). Config: `SPLIT` em `montar_plen2.py`.
 
+- **Ilustrações intuitivas (pedido do cliente):** nada de só linhas e círculos. Usar metáforas desenhadas e animadas (`art.py`): cidade crescendo com guindaste, pedreiro empilhando tijolos, planta/projeto, escada com personagem subindo, peças de quebra-cabeça se encaixando, estrada com marco, capacete com estrelas, mapa com carro. Referência: `r02new.py`.
+
 ## 3.1 Vídeos novos (reunião com o cliente) e versão estilo game
 - **Vídeo 3 "Projeto feito junto com o cliente":** `gera_reuniao.py` gera `montar_reuniao.py` (cortes sem a mulher, legenda estilo C, simulação da conversa com painel BIM). Áudio e capa: `mix_reuniao.py`, `capa_reuniao.py`, `intro_reuniao.py`.
 - **Vídeo 4 versão game:** `gera_game.py` gera `montar_game.py` a partir do vídeo 3 (HUD de objetivo, habilidades desbloqueadas, MISSÃO CUMPRIDA). Capa estilo GTA VI em `capa_game.py` (céu de pôr do sol, palmeiras, skyline, foto **natural**). É só inspiração visual: sem logo, nome ou arte do jogo (propriedade intelectual). Áudio: `mix_game.py`.

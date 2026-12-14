@@ -278,3 +278,6 @@ def r00(T):
     B=Page(T('dez',0,-1.6),T('dez',0,3.2),"PLANO PARA OS PRÓXIMOS 10 ANOS",[custom(T('dez',0,-1.6),0.01,tl),tag(T('dez'),(1080,420),"ESCRITO PELOS TÉCNICOS",64,WHITE,BLACK)])
     return Scene([A,B])
 SCENES["r00_apresentacao"]=r00
+
+import r02new
+SCENES['r02_tecnica']=r02new.r02
