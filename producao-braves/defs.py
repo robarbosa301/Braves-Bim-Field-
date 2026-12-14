@@ -262,14 +262,14 @@ SCENES={"r01_crescimento":r01,"r02_tecnica":r02,"r03_lote10x20":r03,"r04_zoneame
 
 def r00(T):
     def badge(d,im,p,t):
-        t0=T('engenheiro'); k=ease((t-t0)/.6); 
+        t0=0.2; k=ease((t-t0)/.6); 
         if k<=0: return
         x0=420-int((1-k)*900); d.rounded_rectangle((x0,330,x0+1320,830),50,fill=col(DK,.95),outline=col(WHITE,1),width=8)
-        ic=icon_img("tecnica",260); im.paste(ic,(x0+60,470),ic.split()[3])
+        ic=icon_img("tecnica",260); im.paste(ic,(x0+60,480),ic.split()[3])
         f1=I.AN(110); f2=I.AN(62); f3=I.MO(38,800)
-        d.text((x0+370,430),"ROGÉRIO OTÁVIO",font=f1,fill=col(WHITE,1)); d.text((x0+370,570),"ENGENHEIRO CIVIL",font=f2,fill=col(GRN,1))
+        d.text((x0+370,380),"OLÁ, EU SOU",font=I.AN(52),fill=col(MAG,1)); d.text((x0+370,440),"ROGÉRIO OTÁVIO",font=f1,fill=col(WHITE,1)); d.text((x0+370,570),"ENGENHEIRO CIVIL",font=f2,fill=col(GRN,1))
         d.text((x0+370,660),"SETOR DE PROJETOS",font=f2,fill=col(WHITE,1)); d.text((x0+370,745),"SECRETARIA MUNICIPAL DE INFRAESTRUTURA E URBANISMO",font=f3,fill=col(LB,1))
-    A=Page(0.4,T('peço',0,-.5),"APRESENTAÇÃO",[custom(T('engenheiro'),0.01,badge),ring(T('projetos'),(1500,480),260,2.0)])
+    A=Page(0.4,T('peço',0,-.5),"APRESENTAÇÃO",[custom(0.2,0.01,badge),ring(T('projetos'),(1500,480),260,2.0)])
     def tl(d,im,p,t):
         t0=T('dez'); k=ease((t-t0+1.5)/2.0)
         d.line((260,700,260+1640*k,700),fill=col(WHITE,1),width=12)
