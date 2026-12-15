@@ -9,7 +9,7 @@ REELS = [
  ("r03_lote10x20", "LOTE 10x20: O QUE O PLANO PREVÊ", ["LOTEAMENTO", "FOSSA", "ÁREA PERMEÁVEL"],
    {"fossa": 1, "permeável": 2}, [(113.9, 163.8, None)]),
  ("r04_zoneamento", "ZONEAMENTO E TRÂNSITO", ["ZONEAMENTO", "MOBILIDADE"],
-   {"magalhães": 1}, [(164.0, 193.3, None)]),
+   {"magalhães": 1}, [(164.0, 193.3, None), (202.5, 207.3, None)]),
  ("r05_industria", "INDÚSTRIA PERTO DE BAIRROS", ["CRESCIMENTO", "SETOR INDUSTRIAL", "QUALIDADE DO AR"],
    {"industrial": 1, "respira": 2}, [(213.4, 238.4, None)]),
  ("r06_fossa_poco", "FOSSA E POÇO: 15 METROS", ["FOSSA E POÇO", "NORMA NBR", "APROVAÇÃO"],
