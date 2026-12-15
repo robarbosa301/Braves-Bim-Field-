@@ -10,6 +10,8 @@ GOOD=('PERMEÁVEL','PERMEABILIDADE','APROVAÇÃO','REGULARIZAÇÃO','INFILTRA','
 ICE=(205,228,255)
 def norm(s): return unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode().strip(" ,.?!…-'")
 def ease(p): p=max(0.0,min(1.0,p)); return 1-(1-p)**3
+def bk(p):
+    p=max(0.0,min(1.0,p)); c1=2.2; return 1+(c1+1)*(p-1)**3+c1*(p-1)**2
 _ic={}
 def icon_img(name,size):
     k=(name,size)
@@ -38,6 +40,7 @@ def tag(t0,xy,s,size=54,bg=WHITE,fg=BLACK,dur=.4,anchor="mm"):
         elif any(k in s for k in GOOD): bg,fg=GRN,WHITE
     fsz=int(size*1.3)
     def fn(d,im,p,t):
+        p=min(1.0,bk((t-t0)/dur)) if False else p
         f=I.AN(fsz); tw=f.getlength(s); x,y=xy
         x0=x-tw/2 if anchor=="mm" else x
         yy=(1-p)*20; box=(x0-26,y-fsz*0.75-6+yy,x0+tw+26,y+fsz*0.45+yy+10)
@@ -64,7 +67,7 @@ def ring(t0,c,r,hold=2.0,color=None):
     return El(t0,0.01,fn)
 def icon(t0,xy,name,size=200,dur=.45):
     def fn(d,im,p,t):
-        s=int(size*(0.5+0.5*p)); ic=icon_img(name,max(8,s)); im.paste(ic,(int(xy[0]-s/2),int(xy[1]-s/2)),ic.split()[3].point(lambda v:int(v*min(1,p*1.6))))
+        p=bk((t-t0)/dur); s=int(size*(0.3+0.7*p)); ic=icon_img(name,max(8,s)); im.paste(ic,(int(xy[0]-s/2),int(xy[1]-s/2)),ic.split()[3].point(lambda v:int(v*min(1,p*1.6))))
     return El(t0,dur,fn)
 def counter(t0,xy,a,b,fmt,size=110,color=WHITE,dur=1.0,anchor="la"):
     if color==WHITE: color=MAG

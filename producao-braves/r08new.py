@@ -7,18 +7,18 @@ def r08(T):
         t0=T('populacional',0,-.3)
         d.line((520,1020,1640,1020),fill=A(WHITE,1),width=8)
         for i,h in enumerate((130,210,300,400)):
-            k=ease((t-t0-i*.35)/.5)
+            k=bk((t-t0-i*.3)/.6)
             if k>0:
                 x0=560+i*260; d.rectangle((x0,1020-h*k,x0+190,1020),fill=A(GRN if i==3 else (34,78,150),1),outline=A(WHITE,1),width=5)
         tp=T('pessoas'); k=ease((t-tp+.3)/.5)
         for i in range(8):
             ks=ease((t-tp-i*.12)/.3)
-            if ks>0: person(d,600+i*135,620,0.45*ks,t,"stand",True,[GRN,MAG,BLUE,WHITE][i%4])
+            if ks>0: person(d,600+i*135+ (1-ks)*(-400),620,0.45*ks,t,"walk" if ks<.98 else "stand",True,[GRN,MAG,BLUE,WHITE][i%4])
     A_=Page(0.1,12.0,"CRESCIMENTO DA CIDADE",[custom(0,0.01,popA),
         counter(T('três'),(1080,270),0,3000,"+{:,.0f}",150,MAG,1.2,anchor="mm"),tag(T('pessoas'),(1080,390),"PESSOAS EM 10 ANOS",58,WHITE,BLACK),
         tag(T('dez'),(1100,1110),"PRÓXIMOS 10 ANOS",50,WHITE,BLACK)])
     def tecB(d,im,p,t):
-        tt=T('técnica'); k=ease((t-tt+.8)/.7); hardhat(d,1080,520,1.45*k if k>0 else 0.01,alpha=min(1,k))
+        tt=T('técnica'); k=ease((t-tt+.8)/.7); kb2=bk((t-tt+.8)/.8); hardhat(d,1080,520-(1-kb2)*420,1.45*max(kb2,.01),alpha=min(1,k))
         kb=ease((t-tt)/.6); 
         if kb>0: blueprint(d,1460-(1-kb)*500,720,420,280,alpha=kb)
         ti=T('ignorar'); 
@@ -29,8 +29,9 @@ def r08(T):
         for (b,c,w,l,ic) in zs:
             k=ease((t-T(w,0,-.3))/.5)
             if k<=0: continue
-            d.rectangle(b,fill=A(c,.55*k),outline=A(WHITE,k),width=6)
-            icn=icon_img(ic,150); im.paste(icn,(int(b[0]+30),int(b[1]+30)),icn.split()[3].point(lambda v:int(v*k)))
+            sh=int((1-bk((t-T(w,0,-.3))/.6))*600*(-1 if b[0]<800 else 1))
+            d.rectangle((b[0]+sh,b[1],b[2]+sh,b[3]),fill=A(c,.55*k),outline=A(WHITE,k),width=6)
+            icn=icon_img(ic,150); im.paste(icn,(int(b[0]+30+sh),int(b[1]+30)),icn.split()[3].point(lambda v:int(v*k)))
         tz=T('zoneamento',1)
         if t>=tz-.2:
             k=ease((t-tz+.2)/.5); d.line((1070,250,1070,640),fill=A(WHITE,k),width=14); d.line((460,640,1700,640),fill=A(WHITE,k),width=14)
@@ -42,7 +43,8 @@ def r08(T):
                 bx=470+i*150; d.polygon([(bx,560),(bx+60,490),(bx+120,560)],fill=A(GRN,k),outline=A(WHITE,k)); d.rectangle((bx+10,560,bx+110,680),fill=A((20,100,60),k),outline=A(WHITE,k),width=3)
         ks=ease((t-T('serrarias',0,-.3))/.5)
         if ks>0:
-            d.rectangle((1200,520,1700,700),fill=A(LB,ks),outline=A(WHITE,ks),width=5)
+            sh2=int((1-bk((t-T('serrarias',0,-.3))/.6))*500)
+            d.rectangle((1200+sh2,520,1700+sh2,700),fill=A(LB,ks),outline=A(WHITE,ks),width=5)
             for x in (1260,1400,1540): d.rectangle((x,380,x+60,520),fill=A((120,125,140),ks))
         tc=T('conectar')
         if t>=tc-.2:

@@ -1,4 +1,4 @@
-import json, subprocess, sys, unicodedata
+import json, subprocess, math, sys, unicodedata
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 import illust as I
@@ -202,11 +202,17 @@ def run(rid,R):
                     slot=(slot.astype(np.float32)*(1-ea)+ill.astype(np.float32)*ea).astype(np.uint8)
                 if rid in CIRC and pg is not None:
                     u=max(0,min(1,(t-pg.t_in)/max(0.1,pg.t_out-pg.t_in))); pi_=sc.pages.index(pg); dirn=1 if pi_%2==0 else -1
-                    s_=1.0+0.10*u; wcrop=cx1-cx0; ww=wcrop/s_; ccx=(cx0+cx1)/2+dirn*50*u; hh2=1214/s_
+                    bts=[e.t0 for e in pg.els if e.dur>0.02 and e.t0<=t]
+                    pulse=max([0.045*math.exp(-(t-b)*7) for b in bts] or [0.0])
+                    s_=1.0+0.08*u+pulse; wcrop=cx1-cx0; ww=wcrop/s_; ccx=(cx0+cx1)/2+dirn*40*u+6*math.sin(t*2.1); hh2=1214/s_
                     x0_=int(max(0,min(2160-ww,ccx-ww/2))); y0_=int(max(0,min(1214-hh2,(1214-hh2)/2+dirn*20*u)))
                     win=fa_[y0_:y0_+int(hh2),x0_:x0_+int(ww)]; hhh=int(round(win.shape[0]*1080/win.shape[1]))
                     ill=cv2.resize(win,(1080,hhh),interpolation=cv2.INTER_AREA)
                     if hhh>=SH: ill=ill[(hhh-SH)//2:(hhh-SH)//2+SH]
+                    ang=1.3*math.sin(t*0.9+pi_); Mr=cv2.getRotationMatrix2D((540,ill.shape[0]/2),ang,1.05); ill=cv2.warpAffine(ill,Mr,(1080,ill.shape[0]),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+                    for q in range(14):
+                        px=(q*173+t*(30+q*6))%1180-50; py=(SH-((q*97+t*(60+q*9))%(SH+80)))
+                        cv2.drawMarker(ill,(int(px),int(py)),(236,0,140) if q%3==0 else (255,255,255),cv2.MARKER_CROSS,18+q%3*8,3)
                     else:
                         pad=np.zeros((SH,1080,3),np.uint8); pad[:]=BLACK; pad[(SH-hhh)//2:(SH-hhh)//2+hhh]=ill; ill=pad
                     slot=(slot.astype(np.float32)*(1-ea)+ill.astype(np.float32)*ea).astype(np.uint8)
