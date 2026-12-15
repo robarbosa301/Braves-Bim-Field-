@@ -84,7 +84,7 @@ add('furn_old',[B(5.2,19.95,7.1,20.6,0,.9,kitOld,{edge:edge.dark}),B(4.0,24.0,9.
 const fm=fadeMat(0xc9d1d9),fm2=fadeMat(0x7d8896);
 add('furn_T',[B(7.4,10.9,10.8,11.9,0,.7,fm,{edge:edge.dark}),B(8.0,12.6,10.2,13.9,0,.45,fm2,{edge:edge.dark}),B(4.2,15.4,6.5,17.6,0,.5,fm,{edge:edge.dark}),B(8.0,20.5,10.8,21.7,.0,.75,fm2,{edge:edge.dark}),B(10.1,23.8,11.8,24.9,0,.9,fm,{edge:edge.dark})]);
 // ilha da cozinha única
-const isl=fadeMat(0xF2B632,1,{emissive:0x4a3405});
+const isl=fadeMat(0x35E07A,1,{emissive:0x0c4a22});
 add('furn_k',[B(4.6,21.4,6.6,22.4,0,.9,isl,{edge:edge.gold}),B(4.0,19.95,7.1,20.5,0,.9,isl,{edge:edge.gold}),B(4.0,25.2,8.0,25.9,0,.9,isl,{edge:edge.gold}),B(8.35,23.4,9.7,23.6,0,2.0,isl,{edge:edge.gold}),B(8.35,27.2,9.7,27.35,0,2.0,isl,{edge:edge.gold})]);
 
 /* ---------- ÁREA GOURMET (nova) ---------- */
@@ -97,7 +97,7 @@ add('G_walls',gW);
 // muros laterais elevados até a laje
 add('G_muros',[B(-.09,36,.09,40,2,Z1-.2,mat.muro),B(13.91,36,14.09,40,2,Z1-.2,mat.muro),B(0,39.91,14,40.09,2,Z1-.2,mat.muro)]);
 add('G_floor',[B(0,36,14,40,0,.04,M(0x8a8478),{edge:null,cast:false})]);
-const woodF=fadeMat(0x9a6b3c,1),chair=fadeMat(0x3a3a3a,1),tvM=fadeMat(0x111111,1),bbq=fadeMat(0xF2B632,1,{emissive:0x4a3405});
+const woodF=fadeMat(0x9a6b3c,1),chair=fadeMat(0x3a3a3a,1),tvM=fadeMat(0x111111,1),bbq=fadeMat(0x35E07A,1,{emissive:0x0c4a22});
 const gf=[B(5.5,37.5,9.7,38.6,.0,.78,woodF,{edge:edge.dark}),B(4.34,37.2,4.42,38.8,1.0,2.0,tvM,{edge:null})];
 for(let i=0;i<6;i++){const x=5.55+i*.7;gf.push(B(x,36.95,x+.45,37.4,0,.5,chair,{edge:null}),B(x,38.7,x+.45,39.15,0,.5,chair,{edge:null}));}
 gf.push(B(13.1,36.4,14,40,0,.92,bbq,{edge:edge.gold}),B(10.9,39.3,14,40,0,.92,bbq,{edge:edge.gold}),B(13.3,39.2,14,40,.92,3.0,bbq,{edge:edge.gold}),B(10.9,39.7,13.2,40,1.5,2.2,bbq,{edge:edge.gold}));
@@ -106,11 +106,11 @@ add('G_furn',gf);
 const sub=new THREE.MeshBasicMaterial({color:0xDEC28D,transparent:true,opacity:.14,depthWrite:false,depthTest:false});sub.userData.max=.14;
 export const subBox=(()=>{const [ax,az]=W(0,31),[bx,bz]=W(7.7,40);const m=new THREE.Mesh(new THREE.BoxGeometry(7.7,3.2,9),sub);m.position.set((ax+bx)/2,-1.6,(az+bz)/2);m.renderOrder=20;
  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0xDEC28D,transparent:true,opacity:.9,depthTest:false})));m.children[0].renderOrder=21;m.visible=false;scene.add(m);return m;})();
-const stM=fadeMat(0x9B6BFF,1,{emissive:0x24124d});
+const stM=fadeMat(0x35E07A,1,{emissive:0x0c4a22});
 const st=[B(.25,36.3,1.55,39.8,.0,.05,fadeMat(0x050505),{edge:null})];
 for(let i=0;i<9;i++)st.push(B(.25,36.4+i*.36,1.55,36.4+i*.36+.34,-.02-i*.0,.02,stM,{edge:edge.gold,cast:false}));
 add('G_stair',st);
-const gym=fadeMat(0xF2B632,.9,{emissive:0x4a3405});
+const gym=fadeMat(0x35E07A,.9,{emissive:0x0c4a22});
 add('G_gym',[B(1.0,33,2.6,34.2,-3.1,-2.5,gym),B(3.2,33.5,4.6,34.1,-3.1,-2.2,gym),B(5.4,32,6.8,35,-3.1,-2.9,gym),B(1.0,37,2.4,38.4,-3.1,-2.6,gym)]);
 
 /* ---------- 1º PAVIMENTO ---------- */
@@ -149,11 +149,11 @@ add('U_keep',U.keep);
 add('roof',[B(3.4,10.2,12.3,25.4,Z1+H2+.1,Z1+H2+.3,mat.roof),B(10.4,17.0,11.8,18.4,Z1+H2+.3,Z1+H2+1.5,fadeMat(0x4a6fa5),{edge:edge.dark})]);
 add('roofN',[B(2.5,19.8,3.4,27.2,Z1+H2+.1,Z1+H2+.3,mat.gold,{edge:edge.gold})]);
 // mobiliário 1º pav
-const bed=fadeMat(0xc9d1d9),bedN=fadeMat(0xF2B632,1,{emissive:0x4a3405});
+const bed=fadeMat(0xc9d1d9),bedN=fadeMat(0x35E07A,1,{emissive:0x0c4a22});
 add('furn_U',[B(9.3,21.6,11.3,23.6,Z1,Z1+.55,bed,{edge:edge.dark}),B(4.4,21.4,6.4,23.6,Z1,Z1+.55,bedN,{edge:edge.gold}),B(4.1,10.9,7.4,11.9,Z1,Z1+.7,bedN,{edge:edge.gold}),B(4.0,15.3,6.0,15.9,Z1,Z1+.75,bedN,{edge:edge.gold})]);
 
 /* ---------- pisos coloridos (planta nova) ---------- */
-const tileMat={};const TC={teal:0x1FB5A5,blue:0x4DA3FF,orange:0xFF9F43,pink:0xFF6FB5,green:0x3ED67A,brown:0xB5835A,gray:0x9a9a9a,red:0xFF5A5A,vio:0x9B6BFF,gold:0xF2B632};
+const tileMat={};const TC={teal:0x1FB5A5,blue:0x4DA3FF,orange:0xFF9F43,pink:0xFF6FB5,green:0xA3B18A,brown:0xB5835A,gray:0x9a9a9a,red:0xFF5A5A,vio:0x35E07A,gold:0x35E07A};
 export function tile(name,x0,y0,x1,y1,zz,c){const m=fadeMat(TC[c],.62,{roughness:.7,depthWrite:false});const k=B(x0+.05,y0+.05,x1-.05,y1-.05,zz,zz+.02,m,{edge:null,cast:false});k.userData.tile=name;add(name,[k]);return k;}
 tile('t_cozinha1',3.8,19.9,7.2,23.2,.04,'gold');tile('t_cozinha2',3.8,23.2,8.2,27.4,.04,'gold');
 tile('t_despensa',8.2,23.2,9.8,27.4,.04,'vio');tile('t_garagem',1.5,5.2,1.9,10.6,.04,'gold');

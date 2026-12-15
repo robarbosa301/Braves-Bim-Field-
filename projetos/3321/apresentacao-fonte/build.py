@@ -42,7 +42,7 @@ html='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 #outro{position:fixed;right:28px;bottom:96px;z-index:3;text-align:right;opacity:0;pointer-events:none}
 #outro b{font:700 30px var(--fd);text-transform:uppercase;display:block}#outro span{font:500 11px var(--fm);letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
-#note{position:fixed;left:28px;bottom:68px;font:400 10px var(--fm);color:#7d7d7d;z-index:3;letter-spacing:.04em}
+#lgd{position:fixed;right:28px;top:96px;display:flex;align-items:center;gap:8px;font:500 11px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:#d6d6d6;background:rgba(23,23,23,.82);border:1px solid #2a2a2a;border-radius:99px;padding:8px 14px;z-index:5}#lgd i{width:11px;height:11px;border-radius:3px;display:inline-block}#lgd i:not(:first-child){margin-left:10px}#note{position:fixed;left:28px;bottom:68px;font:400 10px var(--fm);color:#7d7d7d;z-index:3;letter-spacing:.04em}
 body.noui #ctl,body.noui #cap,body.noui #proj,body.noui #note{display:none}
 @media(max-width:700px){#proj{display:none}#cap{bottom:92px;padding:14px 16px}#cht{font-size:26px}}
 </style></head><body>
@@ -52,6 +52,7 @@ body.noui #ctl,body.noui #cap,body.noui #proj,body.noui #note{display:none}
 <div id="intro"><img src="data:image/png;base64,'''+logo+'''" alt="Braves Engenharia"><div class="k">Braves Engenharia · apresenta</div><h1>Da planta<br>à casa</h1><p>Projeto 3321 · Residência Marivaldo Valentim</p></div>
 <div id="outro"><span>Braves Engenharia</span><b>BIM · Compatibilização · Quantitativos</b></div>
 <div id="cap"><div><span id="chn"></span><span id="chp"></span></div><div id="cht"></div><div id="chs"></div></div>
+<div id="lgd"><i style="background:#FF5A5A"></i>Demolir<i style="background:#35E07A"></i>Construir<i style="background:#c9d1d9"></i>Existente</div>
 <div id="note">Ilustração esquemática · medidas aproximadas · sujeito a projeto executivo</div>
 <div id="ctl"><button id="prev" title="Capítulo anterior">⏮</button><button id="play" title="Pausar / reproduzir">❚❚</button><button id="next" title="Próximo capítulo">⏭</button><div id="bar"><div id="fill"></div></div><div id="ba"><button id="antes">ANTES</button><button id="depois">DEPOIS</button></div></div>
 <script>'''+js+'''</script></body></html>'''

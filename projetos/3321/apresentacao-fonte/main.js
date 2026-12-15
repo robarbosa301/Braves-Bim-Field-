@@ -17,7 +17,7 @@ sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-34;sc.righ
 scene.add(sun);
 const cam=new THREE.OrthographicCamera(-10,10,10,-10,-300,600);
 const K=[ // t, az, el, zoom, tx,ty,tz
- [0,0,89.5,64,0,0,0],[7,0,89.5,58,0,0,0],[10.5,-36,38,54,0,0,-1],[19,-40,36,50,0,0,-1],[22,0,89.5,27,0,0,4],[27.5,0,89.5,27,0,0,4],
+ [0,0,89.5,64,0,0,0],[7,0,89.5,58,0,0,0],[10.5,-36,38,54,0,0,-1],[19,-40,36,50,0,0,-1],[22,90,89.5,32,0,0,0],[27.5,90,89.5,32,0,0,0],
  [36,-42,36,36,0,1,0],[54,-20,33,34,0,1,0],
  [58,-36,50,36,0,0,-1],[61,-34,52,22,0,0,-3.5],[66,-30,52,22,-2,0,-3.5],[67,-40,50,22,-3,0,12],[70,-40,50,22,-3,0,12],
  [71,-24,44,26,0,0,-17],[78,-22,46,24,0,-1,-17],[83,-22,46,24,0,-1,-17],[86.5,-36,50,34,0,3,-1],[88.5,-36,52,26,-2,3,1],[92,-42,48,26,-2,3,-2],[96,-30,46,26,0,3,-5],[100,-34,48,28,0,3,-2],[104,-38,40,36,0,2,-2],[108,-38,40,36,0,2,-2],
@@ -98,7 +98,7 @@ const CAP=[
  [19,28,'A planta de hoje','Assim o projeto está desenhado','Os ambientes do térreo, como na planta original.'],
  [28,36,'A planta ganha volume','Da planta para a casa','As paredes sobem sobre o desenho.'],
  [36,54,'A casa como está','Os dois pavimentos do projeto original','Laje, paredes e cobertura, como estão no projeto hoje.'],
- [54,61,'Térreo · o que muda','Cortamos a casa na altura do térreo','Em dourado e violeta, o que foi alterado ou criado.'],
+ [54,61,'Térreo · o que muda','Cortamos a casa na altura do térreo','Em vermelho, o que será demolido. Em verde, o que será construído.'],
  [61,64.5,'Cozinha única','Cozinha e antiga despensa viram um só ambiente','A divisória sai e a cozinha cresce sobre a antiga área gourmet.'],
  [64.5,67,'Despensa nova','Ao lado da lavanderia','Vai até a parede dos fundos, com porta pela cozinha.'],
  [67,71,'Garagem ampliada','Cresce para a esquerda','Até o recuo lateral de 1,5 m. Com 14 m de frente, a folga é pequena.'],
@@ -109,7 +109,7 @@ const CAP=[
  [93,98,'Quarto principal ampliado','A suíte cresce para a esquerda','Ganha cerca de 1,1 m e fica do mesmo tamanho da suíte 01.'],
  [98,104,'Sacada nos fundos','Na largura toda da casa','Do corredor e dos quartos se vê a área gourmet.'],
  [104,112,'O resultado','1º pavimento com as modificações','Cada cor é um ambiente do andar de cima, na nova distribuição.'],
- [112,122,'O resultado','Projeto com as modificações','Em dourado e violeta, o que mudou. Arraste para girar e use Antes e Depois para comparar.']
+ [112,122,'O resultado','Projeto com as modificações','Em verde, o que foi construído. Arraste para girar e use Antes e Depois para comparar.']
 ];
 
 /* ---------- UI ---------- */
