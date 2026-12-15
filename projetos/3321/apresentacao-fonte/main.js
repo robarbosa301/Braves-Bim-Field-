@@ -155,3 +155,15 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+/* ---------- plantas (antes / depois) ---------- */
+(()=>{const IMG=window.__PL||{};let pav='ter',mod='ab',was=true;const pv=$('#plv'),body=$('#pbody');
+ function draw(){const ks=mod==='ab'?['antes','depois']:[mod==='a'?'antes':'depois'];body.innerHTML=ks.map(k=>'<figure><figcaption>'+(k==='antes'?'Antes · projeto original':'Depois · com as modificações')+'</figcaption><img alt="" src="data:image/jpeg;base64,'+IMG[pav+'_'+k]+'"></figure>').join('');
+  document.querySelectorAll('#ptab button').forEach(b=>b.classList.toggle('on',b.dataset.p===pav));document.querySelectorAll('#pmod button').forEach(b=>b.classList.toggle('on',b.dataset.m===mod));}
+ const open=()=>{was=playing;playing=false;$('#play').textContent='▶';pv.classList.add('on');draw();};
+ const close=()=>{pv.classList.remove('on');if(was){playing=true;$('#play').textContent='❚❚';}};
+ $('#pl').onclick=()=>pv.classList.contains('on')?close():open();$('#pclose').onclick=close;
+ document.querySelectorAll('#ptab button').forEach(b=>b.onclick=()=>{pav=b.dataset.p;draw();});document.querySelectorAll('#pmod button').forEach(b=>b.onclick=()=>{mod=b.dataset.m;draw();});
+ addEventListener('keydown',e=>{if(e.code==='Escape'&&pv.classList.contains('on'))close();if(e.code==='KeyP')$('#pl').click();});
+ if(new URLSearchParams(location.search).has('plantas'))open();
+})();

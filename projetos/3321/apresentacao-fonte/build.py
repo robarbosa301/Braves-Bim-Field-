@@ -1,7 +1,9 @@
+import json
 import subprocess,base64,sys
 D="/tmp/claude-0/s/195186018990/scratchpad/ap/"
 r=subprocess.run(["npx","esbuild","src/main.js","--bundle","--minify","--format=iife","--outfile=out.js"],cwd=D,capture_output=True,text=True);print(r.stderr[-600:])
 js=open(D+"out.js",encoding="utf-8").read().replace("</script","<\\/script")
+PL={k:base64.b64encode(open('/tmp/claude-0/s/195186018990/scratchpad/ap/plantas/%s.jpg'%k,'rb').read()).decode() for k in ('ter_antes','ter_depois','sup_antes','sup_depois')}
 logo=base64.b64encode(open("/home/user/Braves-Bim-Field-/marca/logo.png","rb").read()).decode()
 html='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projeto 3321 | Da planta à casa | Braves Engenharia</title>
@@ -42,7 +44,7 @@ html='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 #outro{position:fixed;right:28px;bottom:96px;z-index:3;text-align:right;opacity:0;pointer-events:none}
 #outro b{font:700 30px var(--fd);text-transform:uppercase;display:block}#outro span{font:500 11px var(--fm);letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
-#lgd{position:fixed;right:28px;top:96px;display:flex;align-items:center;gap:8px;font:500 11px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:#d6d6d6;background:rgba(23,23,23,.82);border:1px solid #2a2a2a;border-radius:99px;padding:8px 14px;z-index:5}#lgd i{width:11px;height:11px;border-radius:3px;display:inline-block}#lgd i:not(:first-child){margin-left:10px}#note{position:fixed;left:28px;bottom:68px;font:400 10px var(--fm);color:#7d7d7d;z-index:3;letter-spacing:.04em}
+#lgd{position:fixed;right:28px;top:96px;display:flex;align-items:center;gap:8px;font:500 11px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:#d6d6d6;background:rgba(23,23,23,.82);border:1px solid #2a2a2a;border-radius:99px;padding:8px 14px;z-index:5}#lgd i{width:11px;height:11px;border-radius:3px;display:inline-block}#lgd i:not(:first-child){margin-left:10px}#plv{position:fixed;inset:0;background:rgba(8,8,8,.96);z-index:30;display:none;flex-direction:column;padding:20px 28px}#plv.on{display:flex}#plv .ph{display:flex;align-items:center;gap:18px;flex-wrap:wrap}#plv .ph b{font:700 26px var(--fd);text-transform:uppercase;letter-spacing:.02em;color:#fff;margin-right:auto}#plv .tabs{display:flex;gap:4px;background:#171717;border:1px solid #2a2a2a;border-radius:99px;padding:3px}#plv .tabs button{background:none;border:0;color:#bbb;font:500 11px var(--fm);letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:99px;cursor:pointer}#plv .tabs button.on{background:var(--gold);color:#080808}#pclose{background:#171717;border:1px solid #2a2a2a;color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:15px}#pclose:hover{border-color:var(--gold);color:var(--gold)}#plv .pb{flex:1;min-height:0;display:flex;justify-content:center;gap:22px;padding:16px 0 8px;overflow:auto}#plv .pb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0}#plv .pb figcaption{font:500 11px var(--fm);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}#plv .pb img{max-height:calc(100vh - 190px);max-width:100%;width:auto;border-radius:8px;background:#fff;object-fit:contain}#plv .pn{font:500 10px var(--fm);letter-spacing:.14em;color:#777;text-transform:uppercase;text-align:center}#pl{border-right:1px solid #333}#note{position:fixed;left:28px;bottom:68px;font:400 10px var(--fm);color:#7d7d7d;z-index:3;letter-spacing:.04em}
 body.noui #ctl,body.noui #cap,body.noui #proj,body.noui #note{display:none}
 @media(max-width:700px){#proj{display:none}#cap{bottom:92px;padding:14px 16px}#cht{font-size:26px}}
 </style></head><body>
@@ -53,7 +55,8 @@ body.noui #ctl,body.noui #cap,body.noui #proj,body.noui #note{display:none}
 <div id="outro"><span>Braves Engenharia</span><b>BIM · Compatibilização · Quantitativos</b></div>
 <div id="cap"><div><span id="chn"></span><span id="chp"></span></div><div id="cht"></div><div id="chs"></div></div>
 <div id="lgd"><i style="background:#FF5A5A"></i>Demolir<i style="background:#35E07A"></i>Construir<i style="background:#c9d1d9"></i>Existente</div>
+<div id="plv"><div class="ph"><b>Plantas do projeto</b><div class="tabs" id="ptab"><button data-p="ter" class="on">Térreo</button><button data-p="sup">1º Pavimento</button></div><div class="tabs" id="pmod"><button data-m="ab">Antes · Depois</button><button data-m="a">Antes</button><button data-m="d">Depois</button></div><button id="pclose" title="Fechar (Esc)">✕</button></div><div class="pb" id="pbody"></div><div class="pn">Esquema ilustrativo · medidas aproximadas · sujeito a projeto executivo</div></div>
 <div id="note">Ilustração esquemática · medidas aproximadas · sujeito a projeto executivo</div>
-<div id="ctl"><button id="prev" title="Capítulo anterior">⏮</button><button id="play" title="Pausar / reproduzir">❚❚</button><button id="next" title="Próximo capítulo">⏭</button><div id="bar"><div id="fill"></div></div><div id="ba"><button id="antes">ANTES</button><button id="depois">DEPOIS</button></div></div>
-<script>'''+js+'''</script></body></html>'''
+<div id="ctl"><button id="prev" title="Capítulo anterior">⏮</button><button id="play" title="Pausar / reproduzir">❚❚</button><button id="next" title="Próximo capítulo">⏭</button><div id="bar"><div id="fill"></div></div><div id="ba"><button id="pl">PLANTAS</button><button id="antes">ANTES</button><button id="depois">DEPOIS</button></div></div>
+<script>window.__PL='''+json.dumps(PL)+''';'''+js+'''</script></body></html>'''
 open("/home/user/Braves-Bim-Field-/projetos/3321/apresentacao-cliente.html","w",encoding="utf-8").write(html);print(len(html))
