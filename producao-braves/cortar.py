@@ -10,6 +10,7 @@ ne=json.load(open(D+"trans_ne.json")); NEW=[w for s in ne for w in s['w']]
 WORDS=[w for w in WORDS if not (289.5<=w['s']<=292.0 and w['w'].strip() in ('a','norma'))]
 WORDS+= [dict(w=' a',s=290.66,e=291.14),dict(w=' norma',s=291.14,e=291.82)]
 WORDS.sort(key=lambda w:w['s'])
+EXCL4=[(172.93,173.3),(173.73,174.2),(180.78,181.02),(184.25,184.52),(191.33,191.57),(191.60,192.16)]
 EXCL8=[(172.93,173.22),(173.73,174.2)]
 EXCL=[(289.12,290.62),(141.84,142.96),(143.48,145.22),(74.10,76.86)]
 WORDS=[w for w in WORDS if not any(x<=(w['s']+w['e'])/2<=y for x,y in EXCL)]
@@ -33,7 +34,7 @@ for rid,title,sect,trig,pieces in REELS:
         if not ws: continue
         s2=valley(ws[0]['s'],-0.05,0.02); e2=valley(ws[-1]['e'],-0.02,0.10)
         keep=np.zeros(int(e2*100)+2,bool); keep[int(s2*100):int(e2*100)]=True
-        for (xs,xe) in (EXCL+EXCL8 if rid=='r08_resumo' else EXCL):
+        for (xs,xe) in (EXCL+EXCL8 if rid=='r08_resumo' else (EXCL+EXCL4 if rid=='r04_zoneamento' else EXCL)):
             xs=valley(xs,-0.05,0.05); xe=valley(xe,-0.05,0.05)
             if xe>s2 and xs<e2: keep[max(0,int(xs*100)):int(xe*100)]=False
         for (fs,fe) in FILL:
@@ -43,8 +44,8 @@ for rid,title,sect,trig,pieces in REELS:
             if rms[j]<THR:
                 k=j
                 while k<i1 and rms[k]<THR: k+=1
-                PAD=8 if rid=='r08_resumo' else 7
-                if (k-j)/100.0>(0.22 if rid=='r08_resumo' else MINP):
+                PAD=8 if rid in ('r08_resumo','r04_zoneamento') else 7
+                if (k-j)/100.0>(0.22 if rid in ('r08_resumo','r04_zoneamento') else MINP):
                     keep[j+PAD:max(j+PAD,k-PAD)]=False
                 j=k
             else: j+=1
@@ -61,6 +62,7 @@ for rid,title,sect,trig,pieces in REELS:
         first=len(subs)-len(runs)
         runs_sub=subs[first:]
         if rid=='r08_resumo': ws=[w for w in ws if not any(x<=(w['s']+w['e'])/2<=y for x,y in EXCL8)]
+        if rid=='r04_zoneamento': ws=[w for w in ws if not any(x<=(w['s']+w['e'])/2<=y for x,y in EXCL4)]
         for w in ws:
             mid=(w['s']+w['e'])/2
             best=min(runs_sub,key=lambda sb:0 if sb['s']<=mid<=sb['e'] else min(abs(mid-sb['s']),abs(mid-sb['e'])))
