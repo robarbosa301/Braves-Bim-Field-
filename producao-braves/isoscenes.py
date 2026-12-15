@@ -26,8 +26,8 @@ def scene_fossa(T,t0=36.2,t1=51.4):
         tp=T('poço',1)
         kp=bk((t-tp)/.7)
         if kp>0:
-            I_.cyl(d,11.2,15,.9,0,1.0*kp,(120,170,230,255),(60,110,180,255))
-            ax,ay=I_.P(8.6,15,1.2); bx,by=I_.P(11.2,15,1.2)
+            I_.box(d,10.2,14.0,0,12.2,16.0,0.6*kp,(150,110,70,255),(120,86,54,255),(96,68,42,255)); I_.cyl(d,11.2,15,.9,0.6*kp,0.6*kp+1.0*kp,(120,170,230,255),(60,110,180,255))
+            ax,ay=I_.P(8.6,15,1.2); bx,by=I_.P(11.2,15,1.8)
             kk=ease((t-tp-.4)/.5)
             if kk>0:
                 d.line((ax,ay,ax+(bx-ax)*kk,ay+(by-ay)*kk),fill=(239,45,66,255),width=10)
@@ -66,9 +66,10 @@ def labels_fossa(T):
     p=I_.P(8.6,15,1.2); q=I_.P(11.2,15,1.2)
     L.append(tag(T('fossa',0,.1),(p[0]-190,p[1]+90),"FOSSA",46,WHITE,BLACK))
     L.append(tag(T('poço',1,.1),(q[0]+210,q[1]+95),"POÇO / CAIXA D'ÁGUA",44,WHITE,BLACK))
-    L.append(tag(T('NBR'),(1080,230),"NORMA ABNT NBR · SANEAMENTO",52,WHITE,BLACK))
-    L.append(tag(T('metros',0,.2),(1700,980),"MÍNIMO 15 m",58,GRN,WHITE))
-    L.append(tag(T('vizinho'),(1080,1110),"POÇO A ~2 m DA FOSSA DO VIZINHO",50,RED,WHITE))
+    L.append(tag(T('NBR'),(1080,230),"ABNT NBR 17076:2024",54,WHITE,BLACK))
+    L.append(tag(T('metros',0,.2),(1700,980),"DISTÂNCIA MÍNIMA: 15 m",52,GRN,WHITE))
+    L.append(tag(T('vizinho'),(1000,1130),"POÇO A ~2 m DA FOSSA DO VIZINHO",46,RED,WHITE))
+    L.append(tag(T('vizinho',0,.3),(1500,1040),"POÇO EM COTA MAIS ALTA QUE A FOSSA",36,GRN,WHITE))
     return L
 def labels_zon(T):
     I_=ZON; L=[]

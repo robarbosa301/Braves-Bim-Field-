@@ -206,12 +206,12 @@ def r06(T):
     A=Page(0.2,5.2,"FOSSA × NORMA NBR",[
       *lots(T('fossa',0),.6),
       rect(T('fossa',0,.5),FOS,fill=LB,fa=.9,line=WHITE,w=5,dur=.4),tag(T('fossa',0,.5),(1045,725),"FOSSA",38,WHITE,BLACK),ring(T('frente'),(1045,795),110,1.6),
-      icon(T('norma'),(1780,480),"norma",260),tag(T('NBR'),(1780,720),"NORMA NBR",50,WHITE,BLACK),ring(T('NBR'),(1780,480),190,2.0),
+      icon(T('norma'),(1780,480),"norma",260),tag(T('NBR'),(1780,720),"NBR 17076:2024",46,WHITE,BLACK),ring(T('NBR'),(1780,480),190,2.0),
     ])
     B=Page(5.2,14.2,"15 METROS DE DISTÂNCIA",[
       *static(),rect(0,FOS,fill=LB,fa=.9,line=WHITE,w=5,dur=.1),tag(0,(930,725),"FOSSA",38,WHITE,BLACK),
       custom(T('15',0),1.0,lambda d,im,p,t:d.ellipse((1045-540*p,795-540*p,1045+540*p,795+540*p),outline=col(GRN,1),width=10)),
-      tag(T('metros',0,.2),(1800,170),"MÍNIMO 15 m (NBR)",50,WHITE,BLACK),
+      tag(T('metros',0,.2),(1800,170),"MÍNIMO 15 m (NBR 17076)",44,WHITE,BLACK),
       icon(T('poço',0),(1195,795),"poco",100),tag(T('poço',0),(1380,720),"POÇO / CAIXA D'ÁGUA",36,WHITE,BLACK),
     ])
     C=Page(14.2,24.0,"FOSSA AO LADO DO POÇO",[
