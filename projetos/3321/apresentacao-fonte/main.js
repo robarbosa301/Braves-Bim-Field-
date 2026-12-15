@@ -20,7 +20,7 @@ const K=[ // t, az, el, zoom, tx,ty,tz
  [0,0,89.5,64,0,0,0],[7,0,89.5,58,0,0,0],[10.5,-36,38,54,0,0,-1],[19,-40,36,50,0,0,-1],[22,0,89.5,27,0,0,4],[27.5,0,89.5,27,0,0,4],
  [36,-42,36,36,0,1,0],[54,-20,33,34,0,1,0],
  [58,-36,50,36,0,0,-1],[61,-34,52,22,0,0,-3.5],[66,-30,52,22,-2,0,-3.5],[67,-40,50,22,-3,0,12],[70,-40,50,22,-3,0,12],
- [71,-24,44,26,0,0,-17],[78,-22,46,24,0,-1,-17],[83,-22,46,24,0,-1,-17],[86.5,-36,50,36,0,3,-1],[88.5,-36,52,28,-2,3,1],[92,-42,48,28,-2,3,-2],[96,-30,46,28,0,3,-5],[100,-34,48,30,0,3,-2],[104,-38,40,36,0,2,-2],
+ [71,-24,44,26,0,0,-17],[78,-22,46,24,0,-1,-17],[83,-22,46,24,0,-1,-17],[86.5,-36,56,32,0,3,1],[88.5,-34,58,22,-1.5,3.5,3.5],[92,-40,57,20,-2,3.5,-1],[96,-32,56,22,0,3.5,-4],[100,-34,57,26,0,3.5,0],[104,-38,48,34,0,3,1],[108,-38,40,36,0,2,-2],
  [122,320,30,42,0,1.5,-3]];
 let dAz=0,dEl=0,zMul=1;
 function camAt(t){let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1];const p=ease(clamp((t-a[0])/(b[0]-a[0])));return a.map((v,j)=>j===0?t:lerp(v,b[j],p));}
@@ -45,7 +45,7 @@ const flat=(ms,pv)=>ms.forEach(k=>{k.visible=pv>.01;k.scale.y=Math.max(.001,.09*
 an(t=>{const pv=track(0,[[20.5,23,1]])(t),rv=track(0,[[28,36,1]])(t),gv=track(1,[[58.5,61.5,0]])(t);
   if(rv<=0){flat(G.T_keep,pv);flat(G.T_go,pv);}else{rise(G.T_keep,rv,.55);rise(G.T_go,rv*gv,.55);}});
 an(t=>{const v=track(0,[[32,35,1]])(t);fade(G.furn_T,v);fade(G.cars,track(0,[[33,36,1]])(t));fade(G.furn_old,Math.min(track(0,[[34,36.5,1]])(t),track(1,[[58.5,60.5,0]])(t)));});
-an(t=>drop(G.garR,track(0,[[34,38,1]])(t),6,.4));
+an(t=>drop(G.garR,track(0,[[34,38,1],[84,86.5,0],[112,115,1]])(t),6,.4));
 // 1º pavimento (construção)
 an(t=>drop(G.U_slab,track(0,[[37,41,1]])(t),9,.3));
 an(t=>{const rv=track(0,[[41,48,1]])(t);rise(G.U_keep,rv,.55);
@@ -53,12 +53,12 @@ an(t=>{const rv=track(0,[[41,48,1]])(t);rise(G.U_keep,rv,.55);
 an(t=>drop(G.roof,track(0,[[48,52,1]])(t),8,.4));
 an(t=>fade(G.furn_U,track(0,[[49,52,1]])(t)));
 // corte horizontal (planta aberta)
-an(t=>{clip.constant=track(100,[[54,58,2.99],[83.5,86.5,6.25],[112,115.5,100]])(t);});
+an(t=>{clip.constant=track(100,[[54,58,2.99],[83.5,86.5,4.65],[104,107,6.25],[112,115.5,100]])(t);});
 // térreo: o que muda
 an(t=>{const v=track(0,[[61,63.5,1],[112,115,0]])(t);fade(G.t_cozinha1,v);fade(G.t_cozinha2,v);});
 an(t=>fade(G.furn_k,track(0,[[63,65.5,1]])(t)));
 an(t=>{rise(G.T_new,track(0,[[64,67,1]])(t),.4);const v=track(0,[[66,68,1],[112,115,0]])(t);fade(G.t_despensa,v);});
-an(t=>{drop(G.garN,track(0,[[67.5,70,1]])(t),5,.4);fade(G.t_garagem,track(0,[[69,71,1],[112,115,0]])(t));});
+an(t=>{drop(G.garN,track(0,[[67.5,70,1],[84,86.5,0],[112,115,1]])(t),5,.4);fade(G.t_garagem,track(0,[[69,71,1],[112,115,0]])(t));});
 an(t=>{rise(G.G_floor,track(0,[[71,72.5,1]])(t),0);rise(G.G_walls,track(0,[[72,75,1]])(t),.5);rise(G.G_muros,track(0,[[73,75.5,1]])(t),.3);});
 an(t=>{fade(G.G_furn,track(0,[[75,78,1]])(t));const v=track(0,[[77,79,1],[112,115,0]])(t);['t_gourmet','t_banheiroG','t_depositoG','t_escada'].forEach(n=>fade(G[n],v));});
 an(t=>{const v=track(0,[[78,80.5,1]])(t);fade(G.G_stair,v);const vs=v*track(1,[[84,86,0]])(t);fade(G.G_gym,track(0,[[80,83,1],[84,86,0]])(t));subBox.visible=vs>.01;subBox.material.opacity=.14*vs;subBox.children[0].material.opacity=.9*vs;});
@@ -72,6 +72,8 @@ an(t=>fade(G.u_livre,track(0,[[101.5,103.5,1],[112,115,0]])(t)));
 an(t=>drop(G.roofN,track(0,[[112,115.5,1]])(t),6,0));
 an(t=>{const e=ground.grid.material;e.opacity=.45*(t<7?1:lerp(1,.55,clamp((t-7)/4)));});
 
+const tint=(ms,on)=>ms.forEach(k=>{if(!k.userData.m0)k.userData.m0=k.material;k.material=on?mat.red:k.userData.m0;});
+an(t=>{tint(G.T_go,t>=57.4&&t<62);tint(G.U_goCol,t>=84.2&&t<89);tint(G.U_goExt,t>=90&&t<95);tint(G.U_goDemi,t>=95.2&&t<100);tint(G.U_goSala,t>=98.2&&t<103);});
 /* ---------- rótulos ---------- */
 const labs=[];const L=$('#labels');
 function lab(t0,t1,x,y,z,n,txt,c='#DEC28D',cls=''){const el=document.createElement('div');el.className='lb '+cls;el.innerHTML=(n?`<b style="background:${c}">${n}</b>`:'')+`<span>${txt}</span>`;L.appendChild(el);const [wx,wz]=W(x,y);labs.push({t0,t1,el,p:new THREE.Vector3(wx,z,wz)});}
@@ -84,7 +86,7 @@ lab(12.5,19,11,5.2,0,'','recuo frontal 5 m','#85DFA3','sm');
 lab(61.5,70,5.5,23.6,1.2,'1','Cozinha única','#E8B923');lab(65,70.5,9,25.3,1.2,'2','Despensa nova','#B77CFF');lab(67.5,73,1.5,8,1.4,'3','Garagem · até o recuo de 1,5 m','#E8B923');
 lab(73,80,9,38,1.6,'4','Nova área gourmet · 14 × 4 m','#E8B923');lab(75,80,3.3,38,3.0,'5','Banheiro e depósito','#B77CFF');lab(79,86,.9,38,.3,'6','Escada do subsolo · academia','#B77CFF');
 // 1º pavimento
-lab(90,98,5.8,22.5,Z(),'1','Quarto principal','#1FB5A5');lab(100,106,6.5,26,Z(),'2','Sacada · largura toda','#B77CFF');lab(99,106,7.3,22.5,Z(),'3','Corredor','#4DA3FF');
+lab(90,98,4.6,22.5,Z(),'1','Quarto principal','#1FB5A5');lab(100,106,6.5,26,Z(),'2','Sacada · largura toda','#B77CFF');lab(99,106,7.3,22.5,Z(),'3','Corredor','#4DA3FF');
 lab(90,98,5.8,19.2,Z(),'4','Closet e banheiro da suíte','#FF9F43');lab(91,99,5.8,15.9,Z(),'5','Escritório e banheiro social','#3ED67A');lab(91,99,5.8,12.1,Z(),'6','Nova sala · vidro','#9a9a9a');lab(102,106,10.8,17.7,Z(),'7','Espaço livre','#FF5A5A');
 function Z(){return 3.9;}
 
@@ -104,7 +106,7 @@ const CAP=[
  [78.5,86,'Subsolo','Escada para uma possível academia','Estudo inicial. A profundidade e a estrutura ainda serão definidas.'],
  [86,89,'1º pavimento · o que muda','Agora subimos para o 1º pavimento','Os dois quartos ficam como estão.'],
  [89,93,'Da suíte à sala','Closet, banheiro, escritório, banheiro social e sala','Do fundo para a frente, ao longo da lateral esquerda.'],
- [93,98,'Quarto principal ampliado','A suíte cresce para a esquerda','A laje avança até alinhar com a garagem.'],
+ [93,98,'Quarto principal ampliado','A suíte cresce para a esquerda','Ganha cerca de 1,1 m e fica do mesmo tamanho da suíte 01.'],
  [98,104,'Sacada nos fundos','Na largura toda da casa','Do corredor e dos quartos se vê a área gourmet.'],
  [104,112,'O resultado','1º pavimento com as modificações','Cada cor é um ambiente do andar de cima, na nova distribuição.'],
  [112,122,'O resultado','Projeto com as modificações','Em dourado e violeta, o que mudou. Arraste para girar e use Antes e Depois para comparar.']

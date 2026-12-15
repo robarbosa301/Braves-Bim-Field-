@@ -9,13 +9,13 @@ const planes=[clip];
 export function M(c,o={}){return new THREE.MeshStandardMaterial({color:c,roughness:.92,metalness:0,side:THREE.DoubleSide,clippingPlanes:planes,clipShadows:true,...o});}
 export function E(c,op=.35){return new THREE.LineBasicMaterial({color:c,transparent:true,opacity:op,clippingPlanes:planes});}
 export const mat={
-  wall:M(0xe6e1d5), slab:M(0xb9b4a7), roof:M(0x8f8a7e),
-  gold:M(0xDEC28D,{emissive:0x3b2f12,roughness:.6}), vio:M(0xB77CFF,{emissive:0x2a1747,roughness:.6}),
+  wall:M(0xe1e5ea), slab:M(0xaab2bb), roof:M(0x5f6a76), red:M(0xFF5A5A,{emissive:0x4a1010,roughness:.5}),
+  gold:M(0xF2B632,{emissive:0x4a3405,roughness:.55}), vio:M(0x9B6BFF,{emissive:0x24124d,roughness:.55}),
   glass:M(0x9fd4e8,{transparent:true,opacity:.38,roughness:.1,depthWrite:false}),
-  glassG:M(0xDEC28D,{transparent:true,opacity:.35,roughness:.1,depthWrite:false}),
-  muro:M(0xd8d2c4), dark:M(0x2b2b2b), wood:M(0x9a6b3c), car:M(0x23262b), stone:M(0x6b6b6b)
+  glassG:M(0xF2B632,{transparent:true,opacity:.35,roughness:.1,depthWrite:false}),
+  muro:M(0xd3d9df), dark:M(0x2b2b2b), wood:M(0x9a6b3c), car:M(0x23262b), stone:M(0x6b6b6b)
 };
-export const edge={dark:E(0x000000,.28),gold:E(0x8a6a1f,.7)};
+export const edge={dark:E(0x000000,.28),gold:E(0x7a4f00,.8)};
 const UB=new THREE.BoxGeometry(1,1,1); UB.translate(0,.5,0);
 const UE=new THREE.EdgesGeometry(UB);
 export function B(x0,y0,x1,y1,z0,z1,m,o={}){
