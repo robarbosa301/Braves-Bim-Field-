@@ -78,7 +78,7 @@ an(t=>{tint(G.T_go,t>=57.4&&t<62);tint(G.U_goCol,t>=84.2&&t<89);tint(G.U_goExt,t
 const labs=[];const L=$('#labels');
 function lab(t0,t1,x,y,z,n,txt,c='#DEC28D',cls=''){const el=document.createElement('div');el.className='lb '+cls;el.innerHTML=(n?`<b style="background:${c}">${n}</b>`:'')+`<span>${txt}</span>`;L.appendChild(el);const [wx,wz]=W(x,y);labs.push({t0,t1,el,p:new THREE.Vector3(wx,z,wz)});}
 // planta de hoje (nomes simples)
-[['Garagem',4.4,8],['Sala de estar',9.4,12.7],['Dormitório',5.4,16.6],['Banheiro',5.4,19.1],['Circulação',7.85,17],['Escada',10.3,17.4],['Cozinha',6.2,20.6],['Despensa',4.4,22.6],['Sala de jantar',9.6,21.5],['Área gourmet',6.4,25.3],['Lavanderia',10.9,24.4],['Banheiro',10.9,26.5]].forEach(([n,x,y])=>lab(21.5,27.8,x,y,.1,'',n,'#fff','sm'));
+[['Garagem',4.4,8],['Sala de estar',9.4,12.7],['Dormitório',5.4,16.6],['Banheiro',5.4,19.1],['Circulação',7.85,17],['Escada',10.1,17.8],['Cozinha',6.2,20.6],['Despensa',4.4,22.6],['Sala de jantar',9.6,21.5],['Área gourmet',6.4,25.3],['Lavanderia',10.9,24.4],['Banheiro',10.9,26.5]].forEach(([n,x,y])=>lab(21.5,27.8,x,y,.1,'',n,'#fff','sm'));
 lab(14.5,19,7,38,3.6,'','Laje já existente nos fundos','#85DFA3','tag');
 lab(9.5,19,7,0,.2,'','14,00 m de frente','#DEC28D','dim');lab(10.5,19,14,20,.2,'','40,00 m de fundo','#DEC28D','dim');
 lab(12.5,19,11,5.2,0,'','recuo frontal 5 m','#85DFA3','sm');

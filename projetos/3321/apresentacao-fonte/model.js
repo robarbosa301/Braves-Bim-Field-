@@ -51,17 +51,18 @@ T.keep.push(...S(11.9,10.6,11.9,27.4,TE,0,H,mat.wall,[[12.5,1.6,.9,2.2,true],[21
 T.keep.push(...S(3.8,27.4,11.9,27.4,TE,0,H,mat.wall,[[5.6,1.8,0,2.2,true],[10.8,.9,0,2.1]],opt()));
 // interiores que permanecem
 T.keep.push(...S(3.8,14.9,7.0,14.9,TH,0,H,mat.wall));
-T.keep.push(...S(8.7,14.9,11.9,14.9,TH,0,H,mat.wall));
 T.keep.push(...S(7.0,14.9,7.0,19.9,TH,0,H,mat.wall,[[16.3,.9],[19.1,.8]]));
 T.keep.push(...S(3.8,18.2,7.0,18.2,TH,0,H,mat.wall));
-T.keep.push(...S(8.7,14.9,8.7,19.9,TH,0,H,mat.wall));
-T.keep.push(...S(3.8,19.9,11.9,19.9,TH,0,H,mat.wall,[[7.85,1.7],[10.3,.9]]));
+T.keep.push(...S(3.8,19.9,7.0,19.9,TH,0,H,mat.wall));
 T.keep.push(...S(7.2,19.9,7.2,23.2,TH,0,H,mat.wall,[[21.5,1.3]]));
 T.keep.push(...S(8.2,23.2,11.9,23.2,TH,0,H,mat.wall,[[10.8,.9]]));
 T.keep.push(...S(9.8,23.2,9.8,27.4,TH,0,H,mat.wall,[[24.4,.8]]));
 T.keep.push(...S(9.8,25.7,11.9,25.7,TH,0,H,mat.wall,[[10.8,.8]]));
-// degraus da escada (x8.7–11.9; sobem em y)
-for(let i=0;i<14;i++){const y0=15.0+i*.34;T.keep.push(B(8.85,y0,11.8,y0+.34,0,.2+i*.2,mat.wall,{cast:false}));}
+// escada em U (19 degraus, esp. 17,5 / piso 28): lance 1 (1-9) segue em +x, patamar à direita, lance 2 (10-19) volta em -x
+const RS=3.2/19,SX0=8.45,SXL=SX0+9*.28;
+for(let i=1;i<=9;i++){const x=SX0+(i-1)*.28;T.keep.push(B(x,16.7,x+.28,17.8,0,i*RS,mat.wall,{cast:false}));}
+T.keep.push(B(SXL,16.7,11.9,18.95,0,9*RS,mat.wall,{cast:false}));
+for(let i=10;i<=19;i++){const x=SXL-(i-9)*.28;T.keep.push(B(x,17.85,x+.28,18.95,0,i*RS,mat.wall,{cast:false}));}
 // removidos na planta nova (cozinha/despensa/gourmet antiga)
 T.go.push(...S(5.0,19.9,5.0,23.2,TH,0,H,mat.wall,[[21.2,.8]]));
 T.go.push(...S(3.8,23.2,8.2,23.2,TH,0,H,mat.wall,[[4.4,.8],[6.4,1.0]]));
@@ -117,10 +118,10 @@ add('G_gym',[B(1.0,33,2.6,34.2,-3.1,-2.5,gym),B(3.2,33.5,4.6,34.1,-3.1,-2.2,gym)
 const U={keep:[],go:[],neu:[]},z=Z1,h=H2;
 const uo=(e={})=>({glass:G._g,...e});
 // lajes
-add('U_slab',[B(3.8,10.6,7.7,27.4,Z1-.2,Z1,mat.slab),B(7.7,15.5,11.9,27.4,Z1-.2,Z1,mat.slab)]);
+add('U_slab',[B(3.8,10.6,7.7,27.4,Z1-.2,Z1,mat.slab),B(7.7,15.5,8.35,27.4,Z1-.2,Z1,mat.slab),B(8.35,18.95,11.9,27.4,Z1-.2,Z1,mat.slab)]);
 add('U_slabQ',[B(2.7,20,3.8,25,Z1-.2,Z1,mat.gold,{edge:edge.gold})]);add('U_slabS',[B(2.7,25,11.9,27.0,Z1-.2,Z1,mat.gold,{edge:edge.gold})]);
 // guarda-corpo do vazio sobre a sala de estar
-U.keep.push(...S(7.7,15.5,11.9,15.5,.06,z,1.1,mat.glass,[],{edge:null,cast:false}));
+U.keep.push(...S(8.35,15.5,8.35,18.95,.06,z,1.1,mat.glass,[],{edge:null,cast:false}),...S(8.35,18.95,11.9,18.95,.06,z,1.1,mat.glass,[],{edge:null,cast:false}));
 // fachada e laterais
 U.keep.push(...S(3.8,10.6,11.9,10.6,TE,z,h,mat.wall,[[5.7,2.2,1.0,2.3,true],[10.1,1.8,1.0,2.3,true]],uo()));
 U.keep.push(...S(3.8,10.6,3.8,20.0,TE,z,h,mat.wall,[[12.2,1.4,1.0,2.3,true],[15.9,.7,1.6,2.3,true],[17.7,.7,1.6,2.3,true],[19.2,.7,1.4,2.3,true]],uo()));
