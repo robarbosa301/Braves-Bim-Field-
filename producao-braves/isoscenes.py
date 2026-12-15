@@ -42,7 +42,7 @@ def scene_zon(T,t0=14.0):
         I_.tile(d,12,0,16,20,(46,48,60,255),0.02,(120,125,140,255),2); I_.tile(d,16,9,30,11,(46,48,60,255),0.02,(120,125,140,255),2)
         tr=T('residências',0,-.3); ti=T('indústrias',0,-.3); tc=T('comercial',0,-.4)
         # zonas
-        kr=ease((t-tr)/.6); ki=ease((t-ti)/.6); kc=ease((t-tc)/.6)
+        kr=ease((t-tr)/.6); ki=ease((t-ti)/.6); kc=ease((t-tc)/.6); kf=bk((t-T('fábricas',0,-.2))/.7)
         if kr>0: I_.tile(d,0,0,12,20,(30,120,80,int(255*kr)),0.03,(255,255,255,255),4)
         if ki>0: I_.tile(d,16,0,30,9,(110,116,134,int(255*ki)),0.03,(255,255,255,255),4)
         if kc>0: I_.tile(d,16,11,30,20,(236,170,40,int(255*kc)),0.03,(255,255,255,255),4)
@@ -51,13 +51,15 @@ def scene_zon(T,t0=14.0):
             for i in range(3):
                 for j in range(3): items.append((i*4+j*4, 'h',(1+i*3.8,1.2+j*6.2,3.4+i*3.8,3.4+j*6.2)))
             for (x,y) in ((11,1),(11,8),(11,15)): items.append((x+y,'t',(x,y)))
-        if ki>0: items+= [(16+1.5+ 4,'f',(17,1,23,6)),(25,'f',(24.5,2.5,29,8))]
+        if ki>0: items+= [(16+1.5+ 4,'f',(17,1,23,6))]
+        if kf>0: items+= [(25,'g',(24.5,2.5,29,8))]
         if kc>0: items+= [(16+13+2,'b',(17.5,12,20.5,15,5.5)),(24+16+1,'b',(21.5,16,24.5,19,8.5)),(40,'b',(26,12,29,15,4.5))]
         items.sort(key=lambda a:a[0]+ (a[2][0]+a[2][1] if a[1] in 'hfb' else 0)*.001)
         for _,kind,g in sorted(items,key=lambda a:(a[2][0]+a[2][2]*0 if len(a[2])>2 else a[2][0])+(a[2][1])):
             if kind=='h': I_.house(d,*g,k=kr)
             elif kind=='t': I_.tree(d,*g,k=kr)
             elif kind=='f': I_.factory(d,*g,k=ki,t=t)
+            elif kind=='g': I_.factory(d,*g,k=kf,t=t)
             elif kind=='b': I_.tower(d,*g[:4],g[4],k=kc,tint=(196,206,226),t=t)
     return custom(0,0.01,fn)
 
@@ -78,6 +80,7 @@ def labels_zon(T):
     L.append(tag(T('residências'),(r[0]-40,r[1]+250),"RESIDENCIAL",50,WHITE,BLACK))
     L.append(tag(T('indústrias'),(i[0]+40,i[1]+330),"INDUSTRIAL",50,WHITE,BLACK))
     L.append(tag(T('comercial'),(c[0]+120,c[1]+250),"COMERCIAL",50,WHITE,BLACK))
+    L.append(tag(T('fábricas',0,.0),(i[0]+170,i[1]+20),"FÁBRICAS",46,WHITE,BLACK))
     return L
 
 MAG_=Iso(34,1050,300)
