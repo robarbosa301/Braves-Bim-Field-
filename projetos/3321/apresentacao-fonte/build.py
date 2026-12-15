@@ -7,6 +7,7 @@ PL={k:base64.b64encode(open('/tmp/claude-0/s/195186018990/scratchpad/ap/plantas/
 logo=base64.b64encode(open("/home/user/Braves-Bim-Field-/marca/logo.png","rb").read()).decode()
 html='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projeto 3321 | Da planta à casa | Braves Engenharia</title>
+<meta name="claude:search" content="Apresentação animada em 3D de uma reforma residencial: a planta vira maquete isométrica e mostra o que será demolido (vermelho) e construído (verde). Há três modos: animação por capítulos, exploração livre da maquete e plantas de antes e depois. Estilo escuro com detalhes dourados, da Braves Engenharia.">
 <link rel="icon" href="data:image/png;base64,'''+logo+'''">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
