@@ -79,3 +79,42 @@ def labels_zon(T):
     L.append(tag(T('indústrias'),(i[0]+40,i[1]+330),"INDUSTRIAL",50,WHITE,BLACK))
     L.append(tag(T('comercial'),(c[0]+120,c[1]+250),"COMERCIAL",50,WHITE,BLACK))
     return L
+
+MAG_=Iso(34,1050,300)
+def carbox(I_,d,x,y,L=3.2,Wd=1.7,col=(236,0,140),k=1.0):
+    c=tuple(col); l=tuple(int(v*.85) for v in c)+(255,); r=tuple(int(v*.65) for v in c)+(255,)
+    I_.box(d,x,y,0,x+L,y+Wd,.7*k,c+(255,),l,r); 
+    if k>.6: I_.box(d,x+.7,y+.12,.7*k,x+L-.7,y+Wd-.12,1.2*k,(190,225,255,255),(160,205,240,255),(120,170,210,255))
+def scene_mag(T,t0):
+    I_=MAG_
+    def fn(d,im,p,t):
+        I_.tile(d,0,0,26,5,(30,104,70,255),0); I_.tile(d,0,13,26,18,(30,104,70,255),0)
+        I_.tile(d,0,5,26,13,(46,48,60,255),0.01,(150,155,170,255),3)
+        for i in range(0,26,4): I_.tile(d,i,8.85,i+2,9.15,(255,255,255,235),0.02,(0,0,0,0),0)
+        for (x0,y0,x1,y1) in ((1,1,7,4),(9,1,15,4),(17,1,23,4)): I_.house(d,x0,y0,x1,y1,k=ease((t-t0-.3)/.6),wall=(215,225,240,255))
+        for (x0,y0,x1,y1) in ((1,14,7,17),(9,14,15,17),(17,14,23,17)): I_.house(d,x0,y0,x1,y1,k=ease((t-t0-.5)/.6),wall=(228,232,242,255))
+        te=T('estacionar',0,-.4); cols=[(60,150,230),(240,240,245),(34,197,94),(255,196,0),(120,120,140),(236,0,140)]
+        for i in range(6):
+            k=bk((t-te-i*.18)/.5)
+            if k>0: carbox(I_,d,1.5+i*4,5.2,k=k,col=cols[i%6]); 
+        for i in range(5):
+            k=bk((t-te-.2-i*.18)/.5)
+            if k>0: carbox(I_,d,2+i*4.2,11.0,k=k,col=cols[(i+2)%6])
+        tc=T('caminhão',0)
+        if t>=tc-.3:
+            kx=ease((t-tc+.3)/1.0); x=-5+kx*14
+            I_.box(d,x,9.2,0,x+6.5,11.0,2.2,(235,238,245,255),(220,224,236,255),(170,176,196,255)); I_.box(d,x+6.5,9.4,0,x+8,10.9,1.4,(236,0,140,255),(200,0,120,255),(150,0,100,255))
+        ti=T('impossível')
+        if t>=ti-.3:
+            kk=ease((t-ti+.3)/.6)
+            for i in range(4): 
+                xx=14.5+i*3.4; carbox(I_,d,xx,9.35+0,k=1.0,col=[(255,196,0),(60,150,230),(240,240,245),(34,197,94)][i])
+            sx,sy=I_.P(11.5,10,3.2); d.ellipse((sx-34,sy-34,sx+34,sy+34),fill=(239,45,66,int(255*kk)),outline=(255,255,255,255),width=5); d.line((sx-18,sy,sx+18,sy),fill=(255,255,255,255),width=9)
+    return custom(0,0.01,fn)
+def labels_mag(T):
+    I_=MAG_; L=[]
+    L.append(tag(T('Magalhães'),(900,240),"AV. MAGALHÃES BARATA",50,WHITE,BLACK))
+    L.append(tag(T('estacionar',0,.1),(1100,1010),"NÃO TEM ONDE ESTACIONAR",50,RED,WHITE))
+    L.append(tag(T('caminhão',0,.3),(1180,330),"CAMINHÃO DESCARREGANDO",42,WHITE,BLACK))
+    L.append(tag(T('impossível',0,.2),(1100,1110),"TRÂNSITO IMPOSSÍVEL",56,RED,WHITE))
+    return L
