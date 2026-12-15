@@ -55,8 +55,8 @@ body.noui #ctl,body.noui #cap,body.noui #proj,body.noui #note{display:none}
 </style></head><body>
 <canvas id="cv"></canvas><div id="labels"></div>
 <div id="logo"><img src="data:image/png;base64,'''+logo+'''" alt="Braves"><div>Braves Engenharia<b>BIM FIELD</b></div></div>
-<div id="proj"><b>Projeto 3321</b><br>Residência Marivaldo Valentim<br>Irituia/PA</div>
-<div id="intro"><img src="data:image/png;base64,'''+logo+'''" alt="Braves Engenharia"><div class="k">Braves Engenharia · apresenta</div><h1>Da planta<br>à casa</h1><p>Projeto 3321 · Residência Marivaldo Valentim</p></div>
+<div id="proj"><b>Projeto 3321</b><br>Residência Valentim Marivaldo<br>Irituia</div>
+<div id="intro"><img src="data:image/png;base64,'''+logo+'''" alt="Braves Engenharia"><div class="k">Braves Engenharia · apresenta</div><h1>Da planta<br>à casa</h1><p>Projeto 3321 · Residência Valentim Marivaldo</p></div>
 <div id="outro"><span>Braves Engenharia</span><b>BIM · Compatibilização · Quantitativos</b></div>
 <div id="cap"><div><span id="chn"></span><span id="chp"></span></div><div id="cht"></div><div id="chs"></div></div>
 <div id="lgd"><i style="background:#FF5A5A"></i>Demolir<i style="background:#35E07A"></i>Construir<i style="background:#c9d1d9"></i>Existente</div>
