@@ -109,7 +109,7 @@ const CAP=[
  [93,98,'Quarto principal ampliado','A suíte cresce para a esquerda','Ganha cerca de 1,1 m e fica do mesmo tamanho da suíte 01.'],
  [98,104,'Sacada nos fundos','Na largura toda da casa','Do corredor e dos quartos se vê a área gourmet.'],
  [104,112,'O resultado','1º pavimento com as modificações','Cada cor é um ambiente do andar de cima, na nova distribuição.'],
- [112,122,'O resultado','Projeto com as modificações','Em verde, o que foi construído. Arraste para girar e use Antes e Depois para comparar.']
+ [112,122,'O resultado','Projeto com as modificações','Em verde, o que foi construído. Use «Explorar em 3D» para girar a maquete e comparar o original com as modificações.']
 ];
 
 /* ---------- UI ---------- */

@@ -147,7 +147,7 @@ add('U_rail',[...S(2.7,25,2.7,27,.06,z,1.1,mat.glassG,[],{edge:null,cast:false})
 add('U_salaGl',[...S(3.8,10.6,7.7,10.6,.08,z,h,mat.glassG,[],{edge:edge.gold,cast:false})]);
 add('U_keep',U.keep);
 // cobertura
-add('roof',[B(3.4,10.2,12.3,25.4,Z1+H2+.1,Z1+H2+.3,mat.roof),B(10.4,17.0,11.8,18.4,Z1+H2+.3,Z1+H2+1.5,fadeMat(0x4a6fa5),{edge:edge.dark})]);
+add('roof',[B(3.4,10.2,12.3,25.4,Z1+H2+.1,Z1+H2+.3,mat.roof),B(10.2,19.3,11.7,20.8,Z1+H2+.3,Z1+H2+1.5,fadeMat(0x4a6fa5),{edge:edge.dark})]);
 add('roofN',[B(2.5,19.8,3.4,27.2,Z1+H2+.1,Z1+H2+.3,mat.gold,{edge:edge.gold})]);
 // mobiliário 1º pav
 const bed=fadeMat(0xc9d1d9),bedN=fadeMat(0x35E07A,1,{emissive:0x0c4a22});
