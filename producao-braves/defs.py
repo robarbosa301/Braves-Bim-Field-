@@ -281,3 +281,6 @@ SCENES["r00_apresentacao"]=r00
 
 import r02new
 SCENES['r02_tecnica']=r02new.r02
+
+import r08new
+SCENES['r08_resumo']=r08new.r08
