@@ -33,11 +33,12 @@ export function S(x0,y0,x1,y1,th,z0,h,m,gaps=[],o={}){
   const hor=Math.abs(y1-y0)<1e-6, a0=hor?x0:y0, a1=hor?x1:y1, c=hor?y0:x0, out=[];
   const mk=(s,e,zz0,hh,lint)=>{ if(e-s<.03||hh<.03)return; const k=hor?B(s,c-th/2,e,c+th/2,zz0,zz0+hh,m,o):B(c-th/2,s,c+th/2,e,zz0,zz0+hh,m,o); k.userData.lint=lint; out.push(k); return k;};
   let cur=a0; const gs=[...gaps].sort((p,q)=>p[0]-q[0]);
+  const pane=(ct,w,sill,top)=>{const t2=th+.05;const k=hor?B(ct-w/2,c-t2/2,ct+w/2,c+t2/2,z0+sill,z0+top,o.glassMat||mat.glass,{edge:null,cast:false}):B(c-t2/2,ct-w/2,c+t2/2,ct+w/2,z0+sill,z0+top,o.glassMat||mat.glass,{edge:null,cast:false});k.userData.glass=true;k.userData.lint=true;out.push(k);};
   for(const g of gs){ const [ct,w,sill=0,top=2.1,gl=false]=g;
+    if(sill>0){ pane(ct,w,sill,top); continue; }   // janela: parede contínua, vidro por cima
     mk(cur,ct-w/2,z0,h,false);
-    if(sill>0) mk(ct-w/2,ct+w/2,z0,sill,false);
-    mk(ct-w/2,ct+w/2,z0+top,h-top,true);
-    if(gl){ const k=hor?B(ct-w/2,c-.03,ct+w/2,c+.03,z0+sill,z0+top,o.glassMat||mat.glass,{edge:null,cast:false}):B(c-.03,ct-w/2,c+.03,ct+w/2,z0+sill,z0+top,o.glassMat||mat.glass,{edge:null,cast:false}); k.userData.glass=true; k.userData.lint=true; out.push(k);}
+    const lt=mk(ct-w/2,ct+w/2,z0+top,h-top,true); if(lt&&lt.children[0])lt.remove(lt.children[0]);
+    if(gl) pane(ct,w,0,top);
     cur=ct+w/2;}
   mk(cur,a1,z0,h,false); return out;
 }
