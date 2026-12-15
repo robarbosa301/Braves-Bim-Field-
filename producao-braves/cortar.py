@@ -10,7 +10,7 @@ ne=json.load(open(D+"trans_ne.json")); NEW=[w for s in ne for w in s['w']]
 WORDS=[w for w in WORDS if not (289.5<=w['s']<=292.0 and w['w'].strip() in ('a','norma'))]
 WORDS+= [dict(w=' a',s=290.66,e=291.14),dict(w=' norma',s=291.14,e=291.82)]
 WORDS.sort(key=lambda w:w['s'])
-EXTRA={'r01_crescimento':[(52.74,53.04)],'r03_lote10x20':[(138.44,138.72)]}
+EXTRA={'r00_apresentacao':[(2.14,2.36),(17.36,18.14)],'r01_crescimento':[(52.74,53.04)],'r03_lote10x20':[(138.44,138.72)]}
 EXCL4=[(172.93,173.3),(173.73,174.2),(180.78,181.02),(184.25,184.52),(191.33,191.57),(191.60,192.16)]
 EXCL8=[(172.93,173.22),(173.73,174.2)]
 EXCL=[(289.12,290.62),(141.84,142.96),(143.48,145.22),(74.10,76.86)]
