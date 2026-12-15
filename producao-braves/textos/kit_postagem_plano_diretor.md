@@ -60,10 +60,10 @@ Ficou com dúvida? Chama no direct.
 
 ## Dia 8 · 21/12 · Fossa e poço
 **Instagram:** Fossa e poço a menos de 15 metros? ⚠️
-A norma NBR de saneamento pede pelo menos 15 metros de distância entre a fossa e o poço ou caixa d'água. Em lotes de 10x20 isso não dá, e quem sofre é o vizinho. Por isso é necessário um setor de aprovação e regularização.
+Pela ABNT NBR 17076:2024, a distância mínima entre o sistema de esgoto (fossa) e um poço é de 15 metros. Em lotes de 10x20 isso é difícil, e quem sofre é o vizinho. Além disso, o poço deve ficar em cota mais alta que a fossa. A distância não dispensa a análise do solo e das regras do município. Por isso é necessário um setor de aprovação e regularização.
 Setores: fossa e poço · norma NBR · aprovação.
 Ficou com dúvida? Chama no direct.
-**TikTok:** A norma pede 15 m entre fossa e poço. Em lote 10x20 não dá. Por isso o plano prevê aprovação e regularização. ⚠️
+**TikTok:** Pela NBR 17076:2024, são 15 m entre fossa e poço. Em lote 10x20 é difícil. Por isso o plano prevê aprovação e regularização. ⚠️
 
 ## Dia 9 · 22/12 · Torres
 **Instagram:** Torre de transmissão e prédio ao lado de casas? 🏗️
@@ -74,6 +74,6 @@ Ficou com dúvida? Chama no direct.
 
 ---
 ## Conferir antes de postar
-- Números e normas falados: 3 mil pessoas, 15 metros (NBR), 10 anos.
+- Números e normas: 3 mil pessoas, 10 anos e 15 m pela ABNT NBR 17076:2024 (conferido só em fontes secundárias; confirme no texto da norma).
 - No Reel do lote, os 60%, 1,2 e 20% são exemplo, e isso aparece na tela.
 - Ouvir cada vídeo com som antes de postar (a legenda é automática).

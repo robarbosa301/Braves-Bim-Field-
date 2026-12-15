@@ -284,3 +284,6 @@ SCENES['r02_tecnica']=r02new.r02
 
 import r08new
 SCENES['r08_resumo']=r08new.r08
+
+import r06new
+SCENES['r06_fossa_poco']=r06new.r06
