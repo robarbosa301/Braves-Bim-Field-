@@ -73,6 +73,7 @@ def groups(words):
         G.append(words[i:i+n]); i+=n
     return G
 SPLIT=set()
+CIRC={'r08_resumo'}
 BIG={'r03_lote10x20':(955,480,1960),'r00_apresentacao':(955,393,1766)}
 for _r in ('r01_crescimento','r02_tecnica','r04_zoneamento','r05_industria','r06_fossa_poco','r07_torres','r08_resumo'): BIG[_r]=(955,None,None)
 
@@ -199,6 +200,27 @@ def run(rid,R):
                     else:
                         pad=np.zeros((SH,1080,3),np.uint8); pad[:]=BLACK; pad[(SH-hh)//2:(SH-hh)//2+hh]=ill; ill=pad
                     slot=(slot.astype(np.float32)*(1-ea)+ill.astype(np.float32)*ea).astype(np.uint8)
+                if rid in CIRC and pg is not None:
+                    u=max(0,min(1,(t-pg.t_in)/max(0.1,pg.t_out-pg.t_in))); pi_=sc.pages.index(pg); dirn=1 if pi_%2==0 else -1
+                    s_=1.0+0.10*u; wcrop=cx1-cx0; ww=wcrop/s_; ccx=(cx0+cx1)/2+dirn*50*u; hh2=1214/s_
+                    x0_=int(max(0,min(2160-ww,ccx-ww/2))); y0_=int(max(0,min(1214-hh2,(1214-hh2)/2+dirn*20*u)))
+                    win=fa_[y0_:y0_+int(hh2),x0_:x0_+int(ww)]; hhh=int(round(win.shape[0]*1080/win.shape[1]))
+                    ill=cv2.resize(win,(1080,hhh),interpolation=cv2.INTER_AREA)
+                    if hhh>=SH: ill=ill[(hhh-SH)//2:(hhh-SH)//2+SH]
+                    else:
+                        pad=np.zeros((SH,1080,3),np.uint8); pad[:]=BLACK; pad[(SH-hhh)//2:(SH-hhh)//2+hhh]=ill; ill=pad
+                    slot=(slot.astype(np.float32)*(1-ea)+ill.astype(np.float32)*ea).astype(np.uint8)
+                    # varredura magenta na troca de assunto
+                    kw=(t-pg.t_in)/0.45
+                    if 0<=kw<1: 
+                        xb=int(-200+1480*kw); cv2.rectangle(slot,(max(0,xb),0),(min(1080,xb+120),SH),(236,0,140),-1)
+                    # orador em círculo no canto superior direito
+                    zz=1.08 if (int(t*1.0)//3)%2 else 1.0; DD=330
+                    ch_=int(540/zz); fx=(1080-ch_)//2; face=rgb[20:20+ch_,fx:fx+ch_]; face=cv2.resize(face,(DD,DD),interpolation=cv2.INTER_CUBIC)
+                    yy,xx=np.mgrid[0:DD,0:DD]; mk_=((xx-DD/2)**2+(yy-DD/2)**2)<=(DD/2-6)**2
+                    cy_,cx_=190,1080-DD-30
+                    reg=slot[cy_:cy_+DD,cx_:cx_+DD]; reg[mk_]=face[mk_]
+                    cv2.circle(slot,(cx_+DD//2,cy_+DD//2),DD//2-3,(255,255,255),8,cv2.LINE_AA); cv2.circle(slot,(cx_+DD//2,cy_+DD//2),DD//2+6,(236,0,140),8,cv2.LINE_AA)
                 o3[335:335+SH]=slot; cv2.rectangle(o3,(0,331),(W,335),NEON,-1); cv2.rectangle(o3,(0,335+SH),(W,339+SH),NEON,-1)
                 blend(o3,TITLE_S,0,50,min(1,t/0.4)); blend(o3,CHIPS_S[secat(t)],0,254,1.0); out=o3
             pyy=(335+BIG[rid][0]+155) if big else 1530; byy=(335+BIG[rid][0]+330) if big else 1722

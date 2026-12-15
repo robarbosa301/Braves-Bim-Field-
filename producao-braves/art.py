@@ -6,6 +6,7 @@ def A(c,a): return tuple(c)+(int(max(0,min(1,a))*255),)
 def person(d,x,y,s=1.0,t=0,pose="stand",hat=True,vest=VEST,alpha=1.0):
     """x,y = pés. altura ~ 330*s"""
     sw=math.sin(t*6) if pose=="walk" else 0
+    if pose=="stand": y=y-abs(math.sin(t*4+x*0.013))*10*s
     def L(p,q,w,c): d.line((x+p[0]*s,y+p[1]*s,x+q[0]*s,y+q[1]*s),fill=A(c,alpha),width=int(w*s))
     # pernas
     L((-14,-130),(-14+34*sw,0),30,(30,50,100)); L((14,-130),(14-34*sw,0),30,(30,50,100))

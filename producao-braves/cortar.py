@@ -42,8 +42,9 @@ for rid,title,sect,trig,pieces in REELS:
             if rms[j]<THR:
                 k=j
                 while k<i1 and rms[k]<THR: k+=1
-                if (k-j)/100.0>MINP:
-                    keep[j+7:max(j+7,k-7)]=False
+                PAD=11 if rid=='r08_resumo' else 7
+                if (k-j)/100.0>(0.32 if rid=='r08_resumo' else MINP):
+                    keep[j+PAD:max(j+PAD,k-PAD)]=False
                 j=k
             else: j+=1
         runs=[]; j=int(s2*100)

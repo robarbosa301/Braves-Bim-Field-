@@ -67,7 +67,7 @@ def r08(T):
             icn=icon_img("poco",90); im.paste(icn,(1155,685),icn.split()[3])
         tn=T('nbr',0) if False else T('NBR')
         if t>=tn: 
-            icn=icon_img("norma",200); im.paste(icn,(1560,250),icn.split()[3])
+            icn=icon_img("norma",200); im.paste(icn,(560,250),icn.split()[3])
     E_=Page(35.0,49.9,"FOSSA × NORMA NBR",[custom(0,0.01,san),text(T('fossa',0),(930,150),"LOTE 1",44,LB,anchor="mm"),text(T('fossa',0),(1230,150),"LOTE 2",44,LB,anchor="mm"),
-        tag(T('NBR'),(1660,500),"NORMA NBR",48,WHITE,BLACK),tag(T('metros'),(1500,1000),"MÍNIMO 15 m",56,GRN,WHITE),tag(T('vizinho'),(930,990),"FOSSA DO VIZINHO ≈ MEU POÇO",44,RED,WHITE) if False else tag(T('vizinho'),(1100,1090),"POÇO PERTO DA FOSSA DO VIZINHO",46,RED,WHITE)])
+        tag(T('NBR'),(660,500),"NORMA NBR",48,WHITE,BLACK),tag(T('metros'),(1500,1000),"MÍNIMO 15 m",56,GRN,WHITE),tag(T('vizinho'),(930,990),"FOSSA DO VIZINHO ≈ MEU POÇO",44,RED,WHITE) if False else tag(T('vizinho'),(1100,1090),"POÇO PERTO DA FOSSA DO VIZINHO",46,RED,WHITE)])
     return Scene([A_,B_,C_,D_,E_])
