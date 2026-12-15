@@ -22,10 +22,10 @@ html='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name
 #logo img{width:46px;height:46px;border-radius:11px}
 #logo div{font:600 11px var(--fm);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);line-height:1.5}#logo div b{display:block;color:#fff;font:700 19px var(--fd);letter-spacing:.08em}
 #proj{position:fixed;right:28px;top:26px;text-align:right;font:500 11px var(--fm);letter-spacing:.16em;text-transform:uppercase;color:#a9a9a9;z-index:3;line-height:1.6}#proj b{color:#fff;font-weight:500}
-#cap{position:fixed;left:28px;bottom:96px;max-width:min(520px,60vw);background:linear-gradient(180deg,rgba(23,23,23,.9),rgba(14,14,14,.92));border:1px solid rgba(222,194,141,.32);border-radius:18px;padding:18px 22px;z-index:3;display:none;backdrop-filter:blur(8px)}
+#cap{position:fixed;left:28px;bottom:88px;max-width:min(340px,46vw);background:linear-gradient(180deg,rgba(23,23,23,.9),rgba(14,14,14,.92));border:1px solid rgba(222,194,141,.32);border-radius:18px;padding:14px 18px;z-index:3;display:none;backdrop-filter:blur(8px)}
 #cap.in{animation:cap .7s cubic-bezier(.2,.8,.2,1)}@keyframes cap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 #chn{font:500 11px var(--fm);letter-spacing:.2em;color:var(--gold)}#chp{font:500 11px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:#a9a9a9;margin-left:10px}
-#cht{font:700 34px/1.05 var(--fd);text-transform:uppercase;margin:6px 0 6px}#chs{font-size:15px;color:#cfcfcf;line-height:1.45}
+#cht{font:700 27px/1.05 var(--fd);text-transform:uppercase;margin:5px 0 5px}#chs{font-size:13.5px;color:#cfcfcf;line-height:1.4}
 #ctl{position:fixed;left:28px;right:28px;bottom:26px;display:flex;align-items:center;gap:12px;z-index:3}
 #ctl button{background:var(--card);color:#fff;border:1px solid rgba(222,194,141,.35);border-radius:99px;height:38px;min-width:38px;padding:0 14px;font:500 12px var(--fm);letter-spacing:.08em;cursor:pointer}
 #ctl button:hover{border-color:var(--gold);color:var(--gold)}
@@ -42,7 +42,7 @@ html='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 #outro{position:fixed;right:28px;bottom:96px;z-index:3;text-align:right;opacity:0;pointer-events:none}
 #outro b{font:700 30px var(--fd);text-transform:uppercase;display:block}#outro span{font:500 11px var(--fm);letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
-#note{position:fixed;right:28px;bottom:70px;font:400 10px var(--fm);color:#7d7d7d;z-index:3;letter-spacing:.04em}
+#note{position:fixed;left:28px;bottom:68px;font:400 10px var(--fm);color:#7d7d7d;z-index:3;letter-spacing:.04em}
 body.noui #ctl,body.noui #cap,body.noui #proj,body.noui #note{display:none}
 @media(max-width:700px){#proj{display:none}#cap{bottom:92px;padding:14px 16px}#cht{font-size:26px}}
 </style></head><body>

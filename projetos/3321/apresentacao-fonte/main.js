@@ -25,7 +25,7 @@ const K=[ // t, az, el, zoom, tx,ty,tz
 let dAz=0,dEl=0,zMul=1;
 function camAt(t){let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1];const p=ease(clamp((t-a[0])/(b[0]-a[0])));return a.map((v,j)=>j===0?t:lerp(v,b[j],p));}
 function place(t){const [,az,el,zm,tx,ty,tz]=camAt(t);const A=rad(az+dAz),Ee=rad(clamp(el+dEl,12,89.5));
- const asp=cv.clientWidth/cv.clientHeight,hh=zm*zMul/2;cam.left=-hh*asp;cam.right=hh*asp;cam.top=hh;cam.bottom=-hh;cam.updateProjectionMatrix();
+ const asp=cv.clientWidth/cv.clientHeight,hh=zm*zMul/2,wide=cv.clientWidth>900,fx=wide?.62:.5,fy=wide?.58:.66;cam.left=-2*hh*asp*fx;cam.right=2*hh*asp*(1-fx);cam.top=2*hh*(1-fy);cam.bottom=-2*hh*fy;cam.updateProjectionMatrix();
  cam.position.set(tx+Math.sin(A)*Math.cos(Ee)*200,ty+Math.sin(Ee)*200,tz+Math.cos(A)*Math.cos(Ee)*200);cam.up.set(0,1,0);cam.lookAt(tx,ty,tz);}
 const rad=d=>d*Math.PI/180;
 
