@@ -119,39 +119,40 @@ const U={keep:[],go:[],neu:[]},z=Z1,h=H2;
 const uo=(e={})=>({glass:G._g,...e});
 // lajes
 add('U_slab',[B(3.8,10.6,7.7,27.4,Z1-.2,Z1,mat.slab),B(7.7,15.5,8.35,27.4,Z1-.2,Z1,mat.slab),B(8.35,18.95,11.9,27.4,Z1-.2,Z1,mat.slab)]);
-add('U_slabQ',[B(2.7,20,3.8,25,Z1-.2,Z1,mat.gold,{edge:edge.gold})]);add('U_slabS',[B(2.7,25,11.9,27.0,Z1-.2,Z1,mat.gold,{edge:edge.gold})]);
+add('U_slabQ',[B(1.5,18.5,3.8,25,Z1-.2,Z1,mat.gold,{edge:edge.gold})]);add('U_slabS',[B(1.5,25,11.9,27.0,Z1-.2,Z1,mat.gold,{edge:edge.gold})]);
 // guarda-corpo do vazio sobre a sala de estar
 U.keep.push(...S(8.35,15.5,8.35,18.95,.06,z,1.1,mat.glass,[],{edge:null,cast:false}),...S(8.35,18.95,11.9,18.95,.06,z,1.1,mat.glass,[],{edge:null,cast:false}));
 // fachada e laterais
-U.keep.push(...S(3.8,10.6,11.9,10.6,TE,z,h,mat.wall,[[5.7,2.2,1.0,2.3,true],[10.1,1.8,1.0,2.3,true]],uo()));
-U.keep.push(...S(3.8,10.6,3.8,20.0,TE,z,h,mat.wall,[[12.2,1.4,1.0,2.3,true],[15.9,.7,1.6,2.3,true],[17.7,.7,1.6,2.3,true],[19.2,.7,1.4,2.3,true]],uo()));
+U.keep.push(...S(7.7,10.6,11.9,10.6,TE,z,h,mat.wall,[[10.1,1.8,1.0,2.3,true]],uo()));
+U.keep.push(...S(3.8,13.6,3.8,20.0,TE,z,h,mat.wall,[[15.9,.7,1.6,2.3,true],[17.7,.7,1.6,2.3,true],[19.2,.9]],uo()));
+U.keep.push(...S(3.8,20,3.8,25,TH,z,h,mat.wall));
 U.keep.push(...S(11.9,10.6,11.9,25,TE,z,h,mat.wall,[[13,1.4,1.0,2.3,true],[22.5,1.6,1.0,2.3,true]],uo()));
-U.keep.push(...S(3.8,20,6.5,20,TH,z,h,mat.wall,[[5.2,.9]],uo()));
+U.keep.push(...S(3.8,20,6.5,20,TH,z,h,mat.wall));
 U.keep.push(...S(6.5,20,7.7,20,TH,z,h,mat.wall));
 U.keep.push(...S(8.1,20,11.9,20,TH,z,h,mat.wall,[[9.0,.9]]));
 U.keep.push(...S(6.5,20,6.5,25,TH,z,h,mat.wall,[[21.2,.9]]));
 U.keep.push(...S(8.1,20,8.1,25,TH,z,h,mat.wall,[[21.2,.9]]));
 U.keep.push(...S(7.7,10.6,7.7,20,TH,z,h,mat.wall,[[12.1,.9],[14.3,.9],[16.5,.9],[18.7,.9]]));
 // antes (somem)
-const goExt=[...S(3.8,20,3.8,25,TE,z,h,mat.wall,[[22.5,1.6,1.0,2.3,true]],uo()),...S(3.8,25,11.9,25,TE,z,h,mat.wall,[[4.9,1.4,1.0,2.3,true],[7.3,.7,1.6,2.3,true],[10.0,1.6,1.0,2.3,true]],uo())];
-const goCol=[...S(3.8,14.0,7.7,14.0,TH,z,h,mat.wall),...S(3.8,15.9,7.7,15.9,TH,z,h,mat.wall),...S(3.8,17.5,7.7,17.5,TH,z,h,mat.wall)];
+const goExt=[...S(3.8,25,11.9,25,TE,z,h,mat.wall,[[4.9,1.4,1.0,2.3,true],[7.3,.7,1.6,2.3,true],[10.0,1.6,1.0,2.3,true]],uo())];
+const goCol=[...S(3.8,10.6,7.7,10.6,TE,z,h,mat.wall,[[5.7,2.2,1.0,2.3,true]],uo()),...S(3.8,10.6,3.8,13.6,TE,z,h,mat.wall,[[12.2,1.4,1.0,2.3,true]],uo()),...S(3.8,14.0,7.7,14.0,TH,z,h,mat.wall),...S(3.8,15.9,7.7,15.9,TH,z,h,mat.wall),...S(3.8,17.5,7.7,17.5,TH,z,h,mat.wall)];
 const goDemi=[...S(6.5,22.6,8.1,22.6,TH,z,h,mat.wall,[[7.3,.7]])];
 const goSala=[...S(9.7,15.5,9.7,20,TH,z,h,mat.wall,[[17.8,.9]]),...S(9.7,15.5,11.9,15.5,TH,z,h,mat.wall)];
 add('U_goExt',goExt);add('U_goCol',goCol);add('U_goDemi',goDemi);add('U_goSala',goSala);
 // novos (dourados)
 const ne=e=>({edge:edge.gold,glass:G._g,glassMat:mat.glassG,...e});
-add('U_newQ',[...S(2.7,20,2.7,25,TE,z,h,mat.gold,[[22.5,1.6,1.0,2.3,true]],ne()),...S(2.7,20,3.8,20,TH,z,h,mat.gold,[],ne())]);
-add('U_newRear',[...S(2.7,25,11.9,25,TE,z,h,mat.gold,[[4.6,2.0,0,2.3,true],[7.3,1.35,0,2.3,true],[10.0,2.5,0,2.3,true]],ne())]);
-add('U_newCol',[...S(3.8,13.6,7.7,13.6,TH,z,h,mat.gold,[],ne()),...S(3.8,15.0,7.7,15.0,TH,z,h,mat.gold,[],ne()),...S(3.8,16.9,7.7,16.9,TH,z,h,mat.gold,[],ne()),...S(3.8,18.5,7.7,18.5,TH,z,h,mat.gold,[],ne())]);
-add('U_rail',[...S(2.7,25,2.7,27,.06,z,1.1,mat.glassG,[],{edge:null,cast:false}),...S(2.7,27,11.9,27,.06,z,1.1,mat.glassG,[],{edge:null,cast:false}),...S(11.9,25,11.9,27,.06,z,1.1,mat.glassG,[],{edge:null,cast:false})]);
-add('U_salaGl',[...S(3.8,10.6,7.7,10.6,.08,z,h,mat.glassG,[],{edge:edge.gold,cast:false})]);
+add('U_newQ',[...S(1.5,18.5,1.5,25,TE,z,h,mat.gold,[[22.4,1.4,1.0,2.3,true]],ne()),...S(1.5,18.5,3.8,18.5,TH,z,h,mat.gold,[],ne())]);
+add('U_newRear',[...S(1.5,25,11.9,25,TE,z,h,mat.gold,[[2.65,1.4,0,2.3,true],[5.2,1.8,0,2.3,true],[7.3,1.35,0,2.3,true],[10.0,2.5,0,2.3,true]],ne())]);
+add('U_newCol',[...S(3.8,13.6,7.7,13.6,TH,z,h,mat.gold,[],ne()),...S(3.8,15.0,7.7,15.0,TH,z,h,mat.gold,[],ne()),...S(3.8,16.9,7.7,16.9,TH,z,h,mat.gold,[],ne()),...S(3.8,18.5,7.7,18.5,TH,z,h,mat.gold,[[5.0,.8]],ne())]);
+add('U_rail',[...S(1.5,25,1.5,27,.06,z,1.1,mat.glassG,[],{edge:null,cast:false}),...S(1.5,27,11.9,27,.06,z,1.1,mat.glassG,[],{edge:null,cast:false}),...S(11.9,25,11.9,27,.06,z,1.1,mat.glassG,[],{edge:null,cast:false})]);
+add('U_salaGl',[...S(3.8,10.6,7.7,10.6,.08,z,h,mat.glassG,[],{edge:edge.gold,cast:false}),...S(3.8,10.6,3.8,13.6,.08,z,h,mat.glassG,[],{edge:edge.gold,cast:false})]);
 add('U_keep',U.keep);
 // cobertura
 add('roof',[B(3.4,10.2,12.3,25.4,Z1+H2+.1,Z1+H2+.3,mat.roof),B(10.2,19.3,11.7,20.8,Z1+H2+.3,Z1+H2+1.5,fadeMat(0x4a6fa5),{edge:edge.dark})]);
-add('roofN',[B(2.5,19.8,3.4,27.2,Z1+H2+.1,Z1+H2+.3,mat.gold,{edge:edge.gold})]);
+add('roofN',[B(1.3,18.3,3.4,27.2,Z1+H2+.1,Z1+H2+.3,mat.gold,{edge:edge.gold})]);
 // mobiliário 1º pav
 const bed=fadeMat(0xc9d1d9),bedN=fadeMat(0x35E07A,1,{emissive:0x0c4a22});
-add('furn_U',[B(9.3,21.6,11.3,23.6,Z1,Z1+.55,bed,{edge:edge.dark}),B(4.4,21.4,6.4,23.6,Z1,Z1+.55,bedN,{edge:edge.gold}),B(4.1,10.9,7.4,11.9,Z1,Z1+.7,bedN,{edge:edge.gold}),B(4.0,15.3,6.0,15.9,Z1,Z1+.75,bedN,{edge:edge.gold})]);
+add('furn_U',[B(9.3,21.6,11.3,23.6,Z1,Z1+.55,bed,{edge:edge.dark}),B(4.4,21.4,6.4,23.6,Z1,Z1+.55,bed,{edge:edge.dark}),B(1.85,21.7,3.45,23.9,Z1,Z1+.55,bedN,{edge:edge.gold}),B(4.1,10.9,7.4,11.9,Z1,Z1+.7,bedN,{edge:edge.gold}),B(4.0,15.3,6.0,15.9,Z1,Z1+.75,bedN,{edge:edge.gold})]);
 
 /* ---------- pisos coloridos (planta nova) ---------- */
 const tileMat={};const TC={teal:0x1FB5A5,blue:0x4DA3FF,orange:0xFF9F43,pink:0xFF6FB5,green:0xA3B18A,brown:0xB5835A,gray:0x9a9a9a,red:0xFF5A5A,vio:0x35E07A,gold:0x35E07A};
@@ -159,5 +160,5 @@ export function tile(name,x0,y0,x1,y1,zz,c){const m=fadeMat(TC[c],.62,{roughness
 tile('t_cozinha1',3.8,19.9,7.2,23.2,.04,'gold');tile('t_cozinha2',3.8,23.2,8.2,27.4,.04,'gold');
 tile('t_despensa',8.2,23.2,9.8,27.4,.04,'vio');tile('t_garagem',1.5,5.2,1.9,10.6,.04,'gold');
 tile('t_gourmet',4.3,36,14,40,.05,'gold');tile('t_banheiroG',2.3,36,4.3,38,.05,'vio');tile('t_depositoG',2.3,38,4.3,40,.05,'vio');tile('t_escada',0,36,1.6,40,.05,'vio');
-tile('u_quarto',2.7,20,6.5,25,Z1+.01,'teal');tile('u_corredor',6.5,20,8.1,25,Z1+.01,'blue');tile('u_closet',3.8,18.5,7.7,20,Z1+.01,'orange');tile('u_banho',3.8,16.9,7.7,18.5,Z1+.01,'pink');
-tile('u_escrit',3.8,15,7.7,16.9,Z1+.01,'green');tile('u_banhoS',3.8,13.6,7.7,15,Z1+.01,'brown');tile('u_sala',3.8,10.6,7.7,13.6,Z1+.01,'gray');tile('u_livre',9.7,15.5,11.9,20,Z1+.01,'red');tile('u_sacada',2.7,25,11.9,27,Z1+.01,'vio');
+tile('u_quarto',1.5,18.5,3.8,25,Z1+.01,'teal');tile('u_corredor',6.5,20,8.1,25,Z1+.01,'blue');tile('u_closet',3.8,18.5,7.7,20,Z1+.01,'orange');tile('u_banho',3.8,16.9,7.7,18.5,Z1+.01,'pink');
+tile('u_escrit',3.8,15,7.7,16.9,Z1+.01,'green');tile('u_banhoS',3.8,13.6,7.7,15,Z1+.01,'brown');tile('u_sala',3.8,10.6,7.7,13.6,Z1+.01,'gray');tile('u_livre',9.7,15.5,11.9,20,Z1+.01,'red');tile('u_sacada',1.5,25,11.9,27,Z1+.01,'vio');

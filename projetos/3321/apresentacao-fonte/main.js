@@ -86,7 +86,7 @@ lab(12.5,19,11,5.2,0,'','recuo frontal 5 m','#85DFA3','sm');
 lab(61.5,70,5.5,23.6,1.2,'1','Cozinha única','#E8B923');lab(65,70.5,9,25.3,1.2,'2','Despensa nova','#B77CFF');lab(67.5,73,1.5,8,1.4,'3','Garagem · até o recuo de 1,5 m','#E8B923');
 lab(73,80,9,38,1.6,'4','Nova área gourmet · 14 × 4 m','#E8B923');lab(75,80,3.3,38,3.0,'5','Banheiro e depósito','#B77CFF');lab(79,86,.9,38,.3,'6','Escada do subsolo · academia','#B77CFF');
 // 1º pavimento
-lab(90,98,4.6,22.5,Z(),'1','Quarto principal','#1FB5A5');lab(100,106,6.5,26,Z(),'2','Sacada · largura toda','#B77CFF');lab(99,106,7.3,22.5,Z(),'3','Corredor','#4DA3FF');
+lab(90,98,2.65,23.6,Z(),'1','Suíte nova · ampliação','#1FB5A5');lab(100,106,6.5,26,Z(),'2','Sacada · largura toda','#B77CFF');lab(99,106,7.3,22.5,Z(),'3','Corredor','#4DA3FF');
 lab(90,98,5.8,19.2,Z(),'4','Closet e banheiro da suíte','#FF9F43');lab(91,99,5.8,15.9,Z(),'5','Escritório e banheiro social','#3ED67A');lab(91,99,5.8,12.1,Z(),'6','Nova sala · vidro','#9a9a9a');lab(102,106,10.8,17.7,Z(),'7','Espaço livre','#FF5A5A');
 function Z(){return 3.9;}
 
@@ -104,9 +104,9 @@ const CAP=[
  [67,71,'Garagem ampliada','Cresce para a esquerda','Até o recuo lateral de 1,5 m. Com 14 m de frente, a folga é pequena.'],
  [71,78.5,'Nova área gourmet','Sobre a laje que já existe','Largura toda do lote: mesa para 12 lugares, TV, churrasqueira, banheiro e depósito.'],
  [78.5,86,'Subsolo','Escada para uma possível academia','Estudo inicial. A profundidade e a estrutura ainda serão definidas.'],
- [86,89,'1º pavimento · o que muda','Agora subimos para o 1º pavimento','Os dois quartos ficam como estão.'],
- [89,93,'Da suíte à sala','Closet, banheiro, escritório, banheiro social e sala','Do fundo para a frente, ao longo da lateral esquerda.'],
- [93,98,'Quarto principal ampliado','A suíte cresce para a esquerda','Ganha cerca de 1,1 m e fica do mesmo tamanho da suíte 01.'],
+ [86,89,'1º pavimento · o que muda','Agora subimos para o 1º pavimento','Os dois quartos (suíte 02 e suíte 01) ficam como estão.'],
+ [89,93,'Da suíte à sala','Closet, banheiro, escritório, banheiro social e sala em vidro','Da suíte à sala, a sala da frente fechada em vidro.'],
+ [93,98,'Suíte nova na ampliação','A laje cresce para a esquerda','A suíte nasce na ampliação, ao lado da suíte 02, que continua como quarto.'],
  [98,104,'Sacada nos fundos','Na largura toda da casa','Do corredor e dos quartos se vê a área gourmet.'],
  [104,112,'O resultado','1º pavimento com as modificações','Cada cor é um ambiente do andar de cima, na nova distribuição.'],
  [112,122,'O resultado','Projeto com as modificações','Em verde, o que foi construído. Use «Explorar em 3D» para girar a maquete e comparar o original com as modificações.']
