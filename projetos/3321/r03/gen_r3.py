@@ -92,6 +92,10 @@ sup_dep+=f'<line x1="740" y1="1405" x2="740" y2="1685" stroke="#2f8fd0" stroke-w
 for (y0,h,n) in ((565,267,"QUARTO 02"),(832,284,"QUARTO 01")):
     sup_dep+=R(1320,y0,85,h,"#35E07A",.35)+W(1320,y0,85,10)+W(1320,y0+h-10,85,10)+W(1395,y0,10,h)
     sup_dep+=T(1362,y0+h/2-8,"BANHEIRO",11)+T(1362,y0+h/2+6,"1,20 m",10,False,"#333")+T(1362,y0+h/2+19,"(todo o comprimento do quarto)",8,False,"#333")
+# portas dos quartos para os banheiros (0,80 m, abrindo para dentro do quarto)
+for (y1,tag_) in ((690,"P10"),(1010,"P11")):
+    sup_dep+=E(1303,y1,17,57)+f'<line x1="1308" y1="{y1}" x2="1251" y2="{y1}" stroke="{BLK}" stroke-width="2.5"/><path d="M1251 {y1} A57 57 0 0 0 1308 {y1+57}" fill="none" stroke="{BLK}" stroke-width="1.2"/>'
+    sup_dep+=f'<rect x="1262" y="{y1+22}" width="30" height="14" rx="7" fill="#fff" stroke="#1d5fa8" stroke-width="1.4"/>'+T(1277,y1+32,tag_,9,True,"#1d5fa8")+T(1215,y1+30,"0,80 × 2,10",9,False,"#1d5fa8")
 sup_dep+=dimh(1135,1320,1405,"1,20")
 sup_dep+=T(1362,1155,"recuo lateral cai para ≈ 0,55 m",10,True,RED)
 sup_dep+=rd(561,638,955,876,"5,56","3,36",hy=652,vx=575)+dimh(905,548,746,"2,6 (ampliação)")
