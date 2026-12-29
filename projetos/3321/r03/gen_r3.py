@@ -1,0 +1,93 @@
+import base64
+S="/tmp/claude-0/s/195186018990/scratchpad/r3/"
+def b64(f): return "data:image/png;base64,"+base64.b64encode(open(S+f,"rb").read()).decode()
+RED="#e0242c"; GR="#1f9d55"; BLK="#111"; PM=70.8  # px por metro
+def R(x,y,w,h,f,op=1,st="none",sw=0,extra=""): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{f}" fill-opacity="{op}" stroke="{st}" stroke-width="{sw}" {extra}/>'
+def W(x,y,w,h): return R(x,y,w,h,BLK)                      # parede nova
+def E(x,y,w,h): return R(x,y,w,h,"#fff")                   # apaga
+def D(x,y,w,h): return R(x,y,w,h,RED,.45,RED,1.5)          # demolir
+def N(x,y,w,h): return R(x,y,w,h,"#35E07A",.28)            # ambiente novo/ampliado
+def T(x,y,t,sz=13,b=True,c=BLK,rot=None,anc="middle"):
+    r=f' transform="rotate({rot} {x} {y})"' if rot else ''
+    return f'<text x="{x}" y="{y}" text-anchor="{anc}" font-size="{sz}" font-weight="{700 if b else 400}" fill="{c}" font-family="Arial,Helvetica,sans-serif"{r}>{t}</text>'
+def room(x,y,n,a=None,sz=13): return T(x,y,n,sz)+(T(x,y+sz+1,a,sz-2,False,"#444") if a else "")
+def dimv(x,y1,y2,l):  # cota vertical
+    return f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" stroke="{RED}" stroke-width="1.5"/><line x1="{x-5}" y1="{y1}" x2="{x+5}" y2="{y1}" stroke="{RED}" stroke-width="1.5"/><line x1="{x-5}" y1="{y2}" x2="{x+5}" y2="{y2}" stroke="{RED}" stroke-width="1.5"/>'+T(x-5,(y1+y2)/2,l,12,True,RED,-90)
+def dimh(y,x1,x2,l):
+    return f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="{RED}" stroke-width="1.5"/><line x1="{x1}" y1="{y-5}" x2="{x1}" y2="{y+5}" stroke="{RED}" stroke-width="1.5"/><line x1="{x2}" y1="{y-5}" x2="{x2}" y2="{y+5}" stroke="{RED}" stroke-width="1.5"/>'+T((x1+x2)/2,y-5,l,12,True,RED)
+def door(x,y,w,h,vert=True): # abertura (apaga parede) + folha
+    s=E(x,y,w,h)
+    if vert: s+=f'<line x1="{x}" y1="{y}" x2="{x+h*1.0}" y2="{y}" stroke="{BLK}" stroke-width="0"/>'
+    return s
+def svg(vb,body,w=640):
+    x,y,ww,hh=vb; return f'<svg viewBox="{x} {y} {ww} {hh}" width="{w}" xmlns="http://www.w3.org/2000/svg">{body}</svg>'
+def base(img,w,h): return f'<image href="{b64(img)}" x="0" y="0" width="{w}" height="{h}"/>'
+
+# ================= TÉRREO (coordenadas da imagem base, 90 dpi, 70,8 px/m) =================
+VBT=(440,540,1040,1230)
+tb=base("ter.png",1500,2270)
+lotcut=R(45,520,427,1700,"#999",.25)+f'<line x1="472" y1="520" x2="472" y2="2000" stroke="{RED}" stroke-width="4" stroke-dasharray="14 8"/>'+T(458,640,"divisa nova do lote (14 m de frente)",13,True,RED,-90)
+# ANTES: o que sai (vermelho)
+ter_ant=tb+lotcut
+ter_ant+=D(748,820,404,22)+T(950,812,"parede da varanda: sai e vai 1,00 m para os fundos",12,True,RED)
+ter_ant+=D(748,1163,224,16)+D(740,1388,236,18)+T(860,1530,"fundos do dormitório avançam 0,50 m",12,True,RED)
+# DEPOIS
+ter_dep=tb+lotcut
+# apagar o que sai (inclui rótulos antigos)
+ter_dep+=E(748,822,404,22)+E(748,1163,224,18)+E(740,1386,240,22)
+ter_dep+=E(800,915,110,40)+E(880,675,160,40)+E(800,1110,160,40)+E(790,1330,170,50)+E(760,1262,160,40)+E(800,1190,130,50)
+# novas paredes
+ter_dep+=W(735,755,13,90)+W(748,755,404,12)                              # nova parede da cozinha (1,00 m para os fundos), com porta P05
+ter_dep+=E(985,755,170,12)+f'<line x1="985" y1="761" x2="1150" y2="761" stroke="#2f8fd0" stroke-width="4"/>'+T(1068,748,"P05 · 2,45 × 2,10 (correr)",11,False,"#2f8fd0")
+ter_dep+=W(748,1153,224,11)                                              # fundo do banheiro (1,30 m)
+ter_dep+=W(960,1163,12,74)+E(960,1170,12,57)                              # parede dir. da despensa + porta
+ter_dep+=W(748,1237,224,11)                                              # fundo da despensa / frente do dormitório
+ter_dep+=W(735,1403,13,35)+W(960,1403,12,35)+W(735,1425,237,13)           # dormitório +0,50 m para a frente
+ter_dep+=E(960,1290,12,57)                                                # porta nova do dormitório
+# ambientes novos
+ter_dep+=N(750,767,210,282)+N(750,1163,210,74)+N(750,1248,210,177)+N(750,1061,210,92)
+ter_dep+=room(850,900,"COZINHA","4,00 m de compr.",15)+room(855,1108,"BANHEIRO","1,30 m",12)+room(855,1204,"DESPENSA","1,05 m",12)+room(855,1340,"DORMITÓRIO","2,50 m",13)
+ter_dep+=room(945,690,"VARANDA","≈ 1,80 m de prof.",13)
+ter_dep+=dimv(716,767,1049,"4,00")+dimv(716,1061,1153,"1,30")+dimv(716,1163,1237,"1,05")+dimv(716,1248,1425,"2,50")
+# laje existente (azul) – área gourmet
+ter_dep+=f'<rect x="1077" y="140" width="250" height="370" fill="none" stroke="#1f5fc0" stroke-width="5" stroke-dasharray="14 8"/>'
+ter_dep+=T(1202,330,"ÁREA GOURMET",13,True,"#1f5fc0")+T(1202,346,"(laje existente · ver nota)",11,False,"#1f5fc0")
+# ================= 1º PAVIMENTO =================
+VBS=(470,470,1010,1290)
+sb=base("sup.png",1500,2270)
+sup_ant=sb
+sup_ant+=D(955,625,12,262)+D(561,625,185,262)
+sup_ant+=D(746,986,225,12)+T(860,992,"",1)
+sup_ant+=T(860,760,"sala íntima vira SUÍTE",13,True,RED)+T(860,1055,"banheiro social + escritório viram CLOSET",12,True,RED)
+sup_dep=sb
+sup_dep+=E(752,640,198,230)+E(752,892,198,215)+E(752,1118,198,106)+E(752,1240,198,152)+E(752,1410,198,260)  # rótulos antigos
+sup_dep+=E(752,975,198,30)                                                  # tira a parede entre banheiro social e escritório
+sup_dep+=W(953,888,12,504)+E(953,1305,12,57)   # parede direita da coluna esquerda; porta do escritório para o corredor
+sup_dep+=E(800,876,57,12)+E(790,1112,57,14)   # portas: suíte→closet, closet→banheiro da suíte
+# ampliação da suíte à esquerda
+sup_dep+=W(548,626,13,262)+W(548,626,198,12)+W(548,876,200,12)               # novas paredes da suíte
+sup_dep+=E(733,640,15,230)                                                  # abre a parede esquerda antiga
+sup_dep+=W(955,626,12,262)+E(955,660,12,57)                                  # parede suíte|corredor (+ porta)
+# sacada nos fundos
+sup_dep+=T(905,598,"SACADA (como está)",13,True,"#7c3fd6")
+# ambientes novos
+sup_dep+=N(561,638,394,238)+N(746,888,205,214)+N(746,1127,205,97)+N(746,1237,205,155)
+sup_dep+=R(746,1402,150,93,"#FF9F43",.30)+R(746,1402,317,278,"#aaa",.18)
+sup_dep+=room(745,745,"SUÍTE","≈ 19 m²",16)+room(850,985,"CLOSET","≈ 9 m²",14)+room(850,1165,"BANHEIRO DA SUÍTE","≈ 4,8 m²",11)+room(850,1322,"ESCRITÓRIO","≈ 6,3 m²",13)
+sup_dep+=room(820,1445,"LAVABO","≈ 3 m²",12)+room(985,1565,"SALA DE ESTAR","em vidro",14)
+sup_dep+=W(746,1402,150,12)+W(884,1402,12,93)+W(746,1483,150,12)+E(884,1425,12,57)
+sup_dep+=f'<line x1="740" y1="1405" x2="740" y2="1685" stroke="#2f8fd0" stroke-width="5" stroke-dasharray="4 3"/><line x1="746" y1="1688" x2="1060" y2="1688" stroke="#2f8fd0" stroke-width="5" stroke-dasharray="4 3"/>'
+# banheiros novos dos quartos (1,20 m para fora, lado direito)
+for (y0,n) in ((640,"BANHEIRO\nQUARTO 02"),(905,"BANHEIRO\nQUARTO 01")):
+    sup_dep+=R(1320,y0,85,127,"#35E07A",.35)+W(1320,y0,85,10)+W(1320,y0+117,85,10)+W(1395,y0,10,127)
+    sup_dep+=T(1362,y0+60,"BANHEIRO",11)+T(1362,y0+74,"1,20 m",10,False,"#333")
+sup_dep+=dimh(1180,1320,1405,"1,20")
+sup_dep+=T(1362,1200,"recuo lateral cai para ≈ 0,55 m",10,True,RED)
+sup_dep+=dimh(790,561,955,"5,56")+dimv(530,638,876,"3,36")+dimh(905,548,746,"2,6 (ampliação)")
+OUT=f'''<!doctype html><meta charset=utf-8><body style="margin:0;background:#fff;font-family:Arial">
+<div style="display:grid;grid-template-columns:640px 640px;gap:14px;padding:14px;width:1300px">
+<div><h3 style="margin:4px">TÉRREO · ANTES (projeto 123, R03) · em vermelho o que sai</h3>{svg(VBT,ter_ant)}</div>
+<div><h3 style="margin:4px">TÉRREO · DEPOIS · em verde o que muda</h3>{svg(VBT,ter_dep)}</div>
+<div><h3 style="margin:4px">1º PAVIMENTO · ANTES (projeto 123, R03)</h3>{svg(VBS,sup_ant)}</div>
+<div><h3 style="margin:4px">1º PAVIMENTO · DEPOIS · em verde o que muda</h3>{svg(VBS,sup_dep)}</div></div></body>'''
+open(S+"r3.html","w",encoding="utf-8").write(OUT)
