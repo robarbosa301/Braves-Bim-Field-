@@ -102,6 +102,8 @@ sup_dep+=f'<rect x="590" y="1012" width="150" height="34" rx="8" fill="#fff" str
 def pill(x,y,t,w): return f'<rect x="{x-w/2}" y="{y-9}" width="{w}" height="18" rx="9" fill="#fff" stroke="{GL}" stroke-width="1.6"/>'+T(x,y+4,t,11,True,GL)
 sup_dep+=pill(640,1450,"VIDRO piso a teto",120)+pill(640,1580,"VIDRO piso a teto",120)+pill(820,1768,"VIDRO piso a teto · fachada da frente",230)
 sup_dep+=f'<line x1="602" y1="1450" x2="572" y2="1450" stroke="{GL}" stroke-width="2"/><polygon points="572,1450 581,1445 581,1455" fill="{GL}"/><line x1="602" y1="1580" x2="572" y2="1580" stroke="{GL}" stroke-width="2"/><polygon points="572,1580 581,1575 581,1585" fill="{GL}"/>'
+# vidro também no lado de cima da sacada (marcação do cliente em ciano)
+sup_dep+=f'<line x1="570" y1="1402" x2="746" y2="1402" stroke="{GL}" stroke-width="6" stroke-dasharray="5 3"/>'+pill(660,1388,"VIDRO piso a teto",120)
 # legenda
 sup_dep+=f'<rect x="478" y="478" width="250" height="52" rx="6" fill="#fff" stroke="#999"/><line x1="490" y1="496" x2="530" y2="496" stroke="{GL}" stroke-width="6" stroke-dasharray="5 3"/>'+T(540,500,"vidro de piso a teto",11,True,BLK,anc="start")+f'<rect x="490" y="510" width="40" height="10" fill="#35E07A" fill-opacity=".4"/>'+T(540,519,"ambiente novo ou ampliado",11,True,BLK,anc="start")
 # banheiros novos dos quartos (1,20 m para fora, lado direito)
