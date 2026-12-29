@@ -76,7 +76,7 @@ sup_dep+=E(752,975,198,30)                                                  # ti
 sup_dep+=W(953,888,12,504)+E(953,1305,12,57)   # parede direita da coluna esquerda; porta do escritório para o corredor
 sup_dep+=E(800,876,57,12)+E(790,1112,57,14)   # portas: suíte→closet, closet→banheiro da suíte
 # ampliação da suíte à esquerda
-sup_dep+=W(548,626,13,262)+W(548,626,198,12)+W(548,876,200,12)               # novas paredes da suíte
+sup_dep+=W(565,626,13,262)+W(565,626,181,12)+W(565,876,183,12)               # novas paredes da suíte
 sup_dep+=E(733,640,15,230)                                                  # abre a parede esquerda antiga
 sup_dep+=W(955,626,12,262)+E(955,795,12,57)
 # porta da suíte para o corredor: mais para baixo (livra o acesso do corredor à sacada), abrindo para dentro da suíte
@@ -85,18 +85,25 @@ sup_dep+=f'<rect x="915" y="817" width="30" height="14" rx="7" fill="#fff" strok
 # sacada nos fundos
 sup_dep+=T(905,598,"SACADA (como está)",13,True,"#7c3fd6")
 # ambientes novos
-sup_dep+=N(561,638,394,238)+N(746,888,205,214)+N(746,1127,205,97)+N(746,1237,205,155)
+sup_dep+=N(578,638,377,238)+N(746,888,205,214)+N(746,1127,205,97)+N(746,1237,205,155)
 # piso uniforme da sala + sacada (mesma textura em toda a área)
 for (fx,fy,fw,fh) in ((575,1402,171,360),(746,1502,312,260),(896,1402,162,100)):
     sup_dep+=R(fx,fy,fw,fh,"url(#pu)")
 sup_dep+=R(746,1402,150,100,"#FF9F43",.30)
-sup_dep+=room(745,745,"SUÍTE","≈ 19 m²",16)+room(850,985,"CLOSET","≈ 9 m²",14)+room(850,1165,"BANHEIRO DA SUÍTE","≈ 4,8 m²",11)+room(850,1322,"ESCRITÓRIO","≈ 6,3 m²",13)
+sup_dep+=room(745,745,"SUÍTE","≈ 18 m²",16)+room(850,985,"CLOSET","≈ 9 m²",14)+room(850,1165,"BANHEIRO DA SUÍTE","≈ 4,8 m²",11)+room(850,1322,"ESCRITÓRIO","≈ 6,3 m²",13)
 sup_dep+=room(820,1450,"LAVABO","≈ 2,4 m²",12)+room(850,1600,"SALA DE ESTAR + SACADA","ambiente único · ≈ 7,0 × 5,2 m",14)
 sup_dep+=W(746,1402,150,12)+W(884,1402,12,93)+W(746,1489,150,12)+E(884,1425,12,57)
 # marcação do cliente (verde): saem as paredes da esquerda e da frente da sala; sala + sacada viram um ambiente só, com todo o contorno em vidro
 sup_dep+=R(731,1492,17,206,"url(#pu)")+R(746,1670,312,34,"url(#pu)")+R(565,1402,510,368,'#aaa',.16)
 sup_dep+=f'<line x1="570" y1="1402" x2="570" y2="1768" stroke="#2f8fd0" stroke-width="6" stroke-dasharray="5 3"/><line x1="570" y1="1768" x2="1075" y2="1768" stroke="#2f8fd0" stroke-width="6" stroke-dasharray="5 3"/><line x1="1075" y1="1694" x2="1075" y2="1768" stroke="#2f8fd0" stroke-width="6" stroke-dasharray="5 3"/>'
-sup_dep+=T(820,1758,"vidro (contorno todo)",11,True,"#2f8fd0")+T(556,1600,"vidro",11,True,"#2f8fd0",-90)
+GL="#2f8fd0"
+sup_dep+=f'<line x1="565" y1="640" x2="565" y2="1768" stroke="#7c3fd6" stroke-width="2.5" stroke-dasharray="10 6"/>'
+sup_dep+=f'<rect x="590" y="1012" width="150" height="34" rx="8" fill="#fff" stroke="#7c3fd6" stroke-width="1.6"/>'+T(665,1027,"alinhado: a ampliação da suíte",10,True,"#7c3fd6")+T(665,1040,"= avanço da sacada da frente",10,True,"#7c3fd6")
+def pill(x,y,t,w): return f'<rect x="{x-w/2}" y="{y-9}" width="{w}" height="18" rx="9" fill="#fff" stroke="{GL}" stroke-width="1.6"/>'+T(x,y+4,t,11,True,GL)
+sup_dep+=pill(640,1450,"VIDRO piso a teto",120)+pill(640,1580,"VIDRO piso a teto",120)+pill(820,1768,"VIDRO piso a teto · fachada da frente",230)
+sup_dep+=f'<line x1="602" y1="1450" x2="572" y2="1450" stroke="{GL}" stroke-width="2"/><polygon points="572,1450 581,1445 581,1455" fill="{GL}"/><line x1="602" y1="1580" x2="572" y2="1580" stroke="{GL}" stroke-width="2"/><polygon points="572,1580 581,1575 581,1585" fill="{GL}"/>'
+# legenda
+sup_dep+=f'<rect x="478" y="478" width="250" height="52" rx="6" fill="#fff" stroke="#999"/><line x1="490" y1="496" x2="530" y2="496" stroke="{GL}" stroke-width="6" stroke-dasharray="5 3"/>'+T(540,500,"vidro de piso a teto",11,True,BLK,anc="start")+f'<rect x="490" y="510" width="40" height="10" fill="#35E07A" fill-opacity=".4"/>'+T(540,519,"ambiente novo ou ampliado",11,True,BLK,anc="start")
 # banheiros novos dos quartos (1,20 m para fora, lado direito)
 for (y0,h,n) in ((565,267,"QUARTO 02"),(832,284,"QUARTO 01")):
     sup_dep+=R(1320,y0,85,h,"#35E07A",.35)+W(1320,y0,85,10)+W(1320,y0+h-10,85,10)+W(1395,y0,10,h)
@@ -113,7 +120,7 @@ for (yc,tg) in ((640,"J12"),(1010,"J13")):
     sup_dep+=f'<rect x="1355" y="{yc-7}" width="30" height="14" rx="7" fill="#fff" stroke="#1d5fa8" stroke-width="1.4"/>'+T(1370,yc+3,tg,9,True,"#1d5fa8")+T(1370,yc+20,"1,00 × 0,60 / 1,50",8,False,"#1d5fa8")
 sup_dep+=dimh(1135,1320,1405,"1,20")
 sup_dep+=T(1362,1155,"recuo lateral cai para ≈ 0,55 m",10,True,RED)
-sup_dep+=rd(561,638,955,876,"5,56","3,36",hy=652,vx=575)+dimh(905,548,746,"2,6 (ampliação)")
+sup_dep+=rd(578,638,955,876,"5,32","3,36",hy=652,vx=591)+dimh(905,565,746,"2,56 (ampliação)")
 sup_dep+=rd(746,888,953,1105,"2,92","3,07",hy=902)+rd(746,1127,953,1224,"2,92","1,51",hy=1140)+rd(746,1237,953,1392,"2,92","2,19",hy=1250)
 sup_dep+=rd(746,1402,884,1489,"1,95","1,23",hy=1412,vx=757)+rd(570,1500,1063,1768,"7,03","5,17",hy=1512,vx=585)
 sup_dep+=rd(1075,572,1305,832,"3,25","3,59",hy=584,vx=1088)+rd(1075,838,1305,1100,"3,25","3,70",hy=850,vx=1088)
