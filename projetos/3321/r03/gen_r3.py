@@ -15,6 +15,14 @@ def dimv(x,y1,y2,l):  # cota vertical
     return f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" stroke="{RED}" stroke-width="1.5"/><line x1="{x-5}" y1="{y1}" x2="{x+5}" y2="{y1}" stroke="{RED}" stroke-width="1.5"/><line x1="{x-5}" y1="{y2}" x2="{x+5}" y2="{y2}" stroke="{RED}" stroke-width="1.5"/>'+T(x-5,(y1+y2)/2,l,12,True,RED,-90)
 def dimh(y,x1,x2,l):
     return f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="{RED}" stroke-width="1.5"/><line x1="{x1}" y1="{y-5}" x2="{x1}" y2="{y+5}" stroke="{RED}" stroke-width="1.5"/><line x1="{x2}" y1="{y-5}" x2="{x2}" y2="{y+5}" stroke="{RED}" stroke-width="1.5"/>'+T((x1+x2)/2,y-5,l,12,True,RED)
+def rd(x1,y1,x2,y2,w,l,hy=None,vx=None):
+    """cotas internas: largura em cima (w) e comprimento à esquerda (l)"""
+    hy=y1+14 if hy is None else hy; vx=x1+14 if vx is None else vx
+    s=f'<line x1="{x1+3}" y1="{hy}" x2="{x2-3}" y2="{hy}" stroke="{RED}" stroke-width="1.3"/><line x1="{x1+3}" y1="{hy-4}" x2="{x1+3}" y2="{hy+4}" stroke="{RED}" stroke-width="1.3"/><line x1="{x2-3}" y1="{hy-4}" x2="{x2-3}" y2="{hy+4}" stroke="{RED}" stroke-width="1.3"/>'
+    s+=f'<rect x="{(x1+x2)/2-17}" y="{hy-8}" width="34" height="13" fill="#fff" fill-opacity=".9"/>'+T((x1+x2)/2,hy+3,w,11,True,RED)
+    s+=f'<line x1="{vx}" y1="{y1+3}" x2="{vx}" y2="{y2-3}" stroke="{RED}" stroke-width="1.3"/><line x1="{vx-4}" y1="{y1+3}" x2="{vx+4}" y2="{y1+3}" stroke="{RED}" stroke-width="1.3"/><line x1="{vx-4}" y1="{y2-3}" x2="{vx+4}" y2="{y2-3}" stroke="{RED}" stroke-width="1.3"/>'
+    s+=f'<rect x="{vx-8}" y="{(y1+y2)/2-17}" width="13" height="34" fill="#fff" fill-opacity=".9"/>'+T(vx+3,(y1+y2)/2,l,11,True,RED,-90)
+    return s
 def door(x,y,w,h,vert=True): # abertura (apaga parede) + folha
     s=E(x,y,w,h)
     if vert: s+=f'<line x1="{x}" y1="{y}" x2="{x+h*1.0}" y2="{y}" stroke="{BLK}" stroke-width="0"/>'
@@ -34,7 +42,7 @@ ter_ant+=D(748,1163,224,16)+D(740,1388,236,18)+T(860,1530,"fundos do dormitório
 # DEPOIS
 ter_dep=tb+lotcut
 # apagar o que sai (inclui rótulos antigos)
-ter_dep+=E(748,822,404,22)+E(748,1163,224,18)+E(740,1386,240,22)
+ter_dep+=E(760,770,120,24)+E(748,822,404,22)+E(748,1163,224,18)+E(740,1386,240,22)
 ter_dep+=E(800,915,110,40)+E(880,675,160,40)+E(800,1110,160,40)+E(790,1330,170,50)+E(760,1262,160,40)+E(800,1190,130,50)
 # novas paredes
 ter_dep+=W(735,755,13,90)+W(748,755,404,12)                              # nova parede da cozinha (1,00 m para os fundos), com porta P05
@@ -48,7 +56,10 @@ ter_dep+=E(960,1290,12,57)                                                # port
 ter_dep+=N(750,767,210,282)+N(750,1163,210,74)+N(750,1248,210,177)+N(750,1061,210,92)
 ter_dep+=room(850,900,"COZINHA","4,00 m de compr.",15)+room(855,1108,"BANHEIRO","1,30 m",12)+room(855,1204,"DESPENSA","1,05 m",12)+room(855,1340,"DORMITÓRIO","2,50 m",13)
 ter_dep+=room(945,690,"VARANDA","≈ 1,80 m de prof.",13)
-ter_dep+=dimv(716,767,1049,"4,00")+dimv(716,1061,1153,"1,30")+dimv(716,1163,1237,"1,05")+dimv(716,1248,1425,"2,50")
+ter_dep+=rd(750,767,960,1049,"2,97","4,00")+rd(750,1061,960,1153,"2,97","1,30",hy=1075)+rd(750,1163,960,1237,"2,97","1,05",hy=1176)+rd(750,1248,960,1425,"2,97","2,50")
+ter_dep+=rd(748,630,1150,755,"5,68","1,82",hy=640)+rd(1160,630,1290,826,"1,86","2,56",hy=640)
+ter_dep+=rd(975,1235,1295,1688,"4,52","6,40",hy=1520,vx=990)
+ter_dep+=dimh(812,750,1295,"7,70 (cozinha + sala de jantar)")
 # laje existente (azul) – área gourmet
 ter_dep+=f'<rect x="1077" y="140" width="250" height="370" fill="none" stroke="#1f5fc0" stroke-width="5" stroke-dasharray="14 8"/>'
 ter_dep+=T(1202,330,"ÁREA GOURMET",13,True,"#1f5fc0")+T(1202,346,"(laje existente · ver nota)",11,False,"#1f5fc0")
@@ -72,10 +83,10 @@ sup_dep+=W(955,626,12,262)+E(955,660,12,57)                                  # p
 sup_dep+=T(905,598,"SACADA (como está)",13,True,"#7c3fd6")
 # ambientes novos
 sup_dep+=N(561,638,394,238)+N(746,888,205,214)+N(746,1127,205,97)+N(746,1237,205,155)
-sup_dep+=R(746,1402,150,93,"#FF9F43",.30)+R(746,1402,317,278,"#aaa",.18)
+sup_dep+=R(746,1402,150,100,"#FF9F43",.30)+R(746,1402,317,278,"#aaa",.18)
 sup_dep+=room(745,745,"SUÍTE","≈ 19 m²",16)+room(850,985,"CLOSET","≈ 9 m²",14)+room(850,1165,"BANHEIRO DA SUÍTE","≈ 4,8 m²",11)+room(850,1322,"ESCRITÓRIO","≈ 6,3 m²",13)
-sup_dep+=room(820,1445,"LAVABO","≈ 3 m²",12)+room(985,1565,"SALA DE ESTAR","em vidro",14)
-sup_dep+=W(746,1402,150,12)+W(884,1402,12,93)+W(746,1483,150,12)+E(884,1425,12,57)
+sup_dep+=room(820,1450,"LAVABO","≈ 2,4 m²",12)+room(985,1565,"SALA DE ESTAR","em vidro",14)
+sup_dep+=W(746,1402,150,12)+W(884,1402,12,93)+W(746,1489,150,12)+E(884,1425,12,57)
 sup_dep+=f'<line x1="740" y1="1405" x2="740" y2="1685" stroke="#2f8fd0" stroke-width="5" stroke-dasharray="4 3"/><line x1="746" y1="1688" x2="1060" y2="1688" stroke="#2f8fd0" stroke-width="5" stroke-dasharray="4 3"/>'
 # banheiros novos dos quartos (1,20 m para fora, lado direito)
 for (y0,h,n) in ((565,267,"QUARTO 02"),(832,284,"QUARTO 01")):
@@ -83,7 +94,11 @@ for (y0,h,n) in ((565,267,"QUARTO 02"),(832,284,"QUARTO 01")):
     sup_dep+=T(1362,y0+h/2-8,"BANHEIRO",11)+T(1362,y0+h/2+6,"1,20 m",10,False,"#333")+T(1362,y0+h/2+19,"(todo o comprimento do quarto)",8,False,"#333")
 sup_dep+=dimh(1135,1320,1405,"1,20")
 sup_dep+=T(1362,1155,"recuo lateral cai para ≈ 0,55 m",10,True,RED)
-sup_dep+=dimh(790,561,955,"5,56")+dimv(530,638,876,"3,36")+dimh(905,548,746,"2,6 (ampliação)")
+sup_dep+=rd(561,638,955,876,"5,56","3,36",hy=652,vx=575)+dimh(905,548,746,"2,6 (ampliação)")
+sup_dep+=rd(746,888,953,1105,"2,92","3,07",hy=902)+rd(746,1127,953,1224,"2,92","1,51",hy=1140)+rd(746,1237,953,1392,"2,92","2,19",hy=1250)
+sup_dep+=rd(746,1402,884,1489,"1,95","1,23",hy=1412,vx=757)+rd(746,1500,1063,1680,"4,48","2,60 + lavabo",hy=1512)
+sup_dep+=rd(1075,572,1305,832,"3,25","3,59",hy=584,vx=1088)+rd(1075,838,1305,1100,"3,25","3,70",hy=850,vx=1088)
+sup_dep+=rd(967,638,1063,876,"1,36","",hy=652)
 OUT=f'''<!doctype html><meta charset=utf-8><body style="margin:0;background:#fff;font-family:Arial">
 <div style="display:grid;grid-template-columns:640px 640px;gap:14px;padding:14px;width:1300px">
 <div><h3 style="margin:4px">TÉRREO · ANTES (projeto 123, R03) · em vermelho o que sai</h3>{svg(VBT,ter_ant)}</div>
