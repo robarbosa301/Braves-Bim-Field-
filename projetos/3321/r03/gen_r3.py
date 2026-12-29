@@ -85,12 +85,12 @@ sup_dep+=T(905,598,"SACADA (como está)",13,True,"#7c3fd6")
 sup_dep+=N(561,638,394,238)+N(746,888,205,214)+N(746,1127,205,97)+N(746,1237,205,155)
 sup_dep+=R(746,1402,150,100,"#FF9F43",.30)+R(746,1402,317,278,"#aaa",.18)
 sup_dep+=room(745,745,"SUÍTE","≈ 19 m²",16)+room(850,985,"CLOSET","≈ 9 m²",14)+room(850,1165,"BANHEIRO DA SUÍTE","≈ 4,8 m²",11)+room(850,1322,"ESCRITÓRIO","≈ 6,3 m²",13)
-sup_dep+=room(820,1450,"LAVABO","≈ 2,4 m²",12)+room(985,1565,"SALA DE ESTAR","ambiente único, em vidro",13)
+sup_dep+=room(820,1450,"LAVABO","≈ 2,4 m²",12)+room(985,1565,"SALA DE ESTAR","em vidro (esquerda e frente)",12)
 sup_dep+=W(746,1402,150,12)+W(884,1402,12,93)+W(746,1489,150,12)+E(884,1425,12,57)
-# sala de estar vira um ambiente só: sai a parede entre a sala, a circulação e o vazio do pé-direito duplo
-sup_dep+=E(956,1388,121,16)+E(1060,1404,18,288)+E(960,1405,100,95)+R(896,1404,172,284,'#aaa',.18)
-sup_dep+=f'<line x1="1067" y1="1404" x2="1067" y2="1688" stroke="#2f8fd0" stroke-width="5" stroke-dasharray="4 3"/>'
-sup_dep+=f'<line x1="740" y1="1405" x2="740" y2="1685" stroke="#2f8fd0" stroke-width="5" stroke-dasharray="4 3"/><line x1="746" y1="1688" x2="1060" y2="1688" stroke="#2f8fd0" stroke-width="5" stroke-dasharray="4 3"/>'
+# marcação do cliente (verde): saem as paredes da esquerda e da frente da sala; no lugar, vidro de piso a teto
+sup_dep+=E(731,1492,17,206)+E(746,1676,335,22)
+sup_dep+=f'<line x1="740" y1="1492" x2="740" y2="1692" stroke="#2f8fd0" stroke-width="6" stroke-dasharray="5 3"/><line x1="740" y1="1688" x2="1070" y2="1688" stroke="#2f8fd0" stroke-width="6" stroke-dasharray="5 3"/>'
+sup_dep+=T(905,1650,"vidro",11,True,"#2f8fd0")+T(722,1600,"vidro",11,True,"#2f8fd0",-90)
 # banheiros novos dos quartos (1,20 m para fora, lado direito)
 for (y0,h,n) in ((565,267,"QUARTO 02"),(832,284,"QUARTO 01")):
     sup_dep+=R(1320,y0,85,h,"#35E07A",.35)+W(1320,y0,85,10)+W(1320,y0+h-10,85,10)+W(1395,y0,10,h)
