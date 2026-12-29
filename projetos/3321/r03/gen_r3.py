@@ -92,10 +92,16 @@ sup_dep+=f'<line x1="740" y1="1405" x2="740" y2="1685" stroke="#2f8fd0" stroke-w
 for (y0,h,n) in ((565,267,"QUARTO 02"),(832,284,"QUARTO 01")):
     sup_dep+=R(1320,y0,85,h,"#35E07A",.35)+W(1320,y0,85,10)+W(1320,y0+h-10,85,10)+W(1395,y0,10,h)
     sup_dep+=T(1362,y0+h/2-8,"BANHEIRO",11)+T(1362,y0+h/2+6,"1,20 m",10,False,"#333")+T(1362,y0+h/2+19,"(todo o comprimento do quarto)",8,False,"#333")
-# portas dos quartos para os banheiros (0,80 m, abrindo para dentro do quarto)
-for (y1,tag_) in ((690,"P10"),(1010,"P11")):
-    sup_dep+=E(1303,y1,17,57)+f'<line x1="1308" y1="{y1}" x2="1251" y2="{y1}" stroke="{BLK}" stroke-width="2.5"/><path d="M1251 {y1} A57 57 0 0 0 1308 {y1+57}" fill="none" stroke="{BLK}" stroke-width="1.2"/>'
-    sup_dep+=f'<rect x="1262" y="{y1+22}" width="30" height="14" rx="7" fill="#fff" stroke="#1d5fa8" stroke-width="1.4"/>'+T(1277,y1+32,tag_,9,True,"#1d5fa8")+T(1215,y1+30,"0,80 × 2,10",9,False,"#1d5fa8")
+# portas dos quartos para os banheiros (0,80 m, perto da parede do centro, abrindo para dentro do banheiro) e janelas dos banheiros
+def pbanh(y1,y2,hy,sweep,tag_):
+    o=E(1303,y1,17,57)+f'<line x1="1318" y1="{hy}" x2="1375" y2="{hy}" stroke="{BLK}" stroke-width="2.5"/><path d="M1375 {hy} A57 57 0 0 {sweep} 1318 {y2 if hy==y1 else y1}" fill="none" stroke="{BLK}" stroke-width="1.2"/>'
+    return o
+sup_dep+=pbanh(760,817,817,0,"P10")+pbanh(847,904,847,1,"P11")
+sup_dep+=f'<rect x="1337" y="{775}" width="30" height="14" rx="7" fill="#fff" stroke="#1d5fa8" stroke-width="1.4"/>'+T(1352,785,"P10",9,True,"#1d5fa8")+f'<rect x="1337" y="{865}" width="30" height="14" rx="7" fill="#fff" stroke="#1d5fa8" stroke-width="1.4"/>'+T(1352,875,"P11",9,True,"#1d5fa8")
+sup_dep+=T(1290,790,"0,80 × 2,10",9,False,"#1d5fa8",anc="end")
+for (yc,tg) in ((640,"J12"),(1010,"J13")):
+    sup_dep+=E(1393,yc-35,14,70)+f'<rect x="1393" y="{yc-35}" width="12" height="70" fill="none" stroke="{BLK}" stroke-width="1.6"/><line x1="1399" y1="{yc-35}" x2="1399" y2="{yc+35}" stroke="#4aa0d8" stroke-width="3"/>'
+    sup_dep+=f'<rect x="1355" y="{yc-7}" width="30" height="14" rx="7" fill="#fff" stroke="#1d5fa8" stroke-width="1.4"/>'+T(1370,yc+3,tg,9,True,"#1d5fa8")+T(1370,yc+20,"1,00 × 0,60 / 1,50",8,False,"#1d5fa8")
 sup_dep+=dimh(1135,1320,1405,"1,20")
 sup_dep+=T(1362,1155,"recuo lateral cai para ≈ 0,55 m",10,True,RED)
 sup_dep+=rd(561,638,955,876,"5,56","3,36",hy=652,vx=575)+dimh(905,548,746,"2,6 (ampliação)")
