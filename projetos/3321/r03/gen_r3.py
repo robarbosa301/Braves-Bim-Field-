@@ -78,11 +78,11 @@ sup_dep+=room(820,1445,"LAVABO","≈ 3 m²",12)+room(985,1565,"SALA DE ESTAR","e
 sup_dep+=W(746,1402,150,12)+W(884,1402,12,93)+W(746,1483,150,12)+E(884,1425,12,57)
 sup_dep+=f'<line x1="740" y1="1405" x2="740" y2="1685" stroke="#2f8fd0" stroke-width="5" stroke-dasharray="4 3"/><line x1="746" y1="1688" x2="1060" y2="1688" stroke="#2f8fd0" stroke-width="5" stroke-dasharray="4 3"/>'
 # banheiros novos dos quartos (1,20 m para fora, lado direito)
-for (y0,n) in ((640,"BANHEIRO\nQUARTO 02"),(905,"BANHEIRO\nQUARTO 01")):
-    sup_dep+=R(1320,y0,85,127,"#35E07A",.35)+W(1320,y0,85,10)+W(1320,y0+117,85,10)+W(1395,y0,10,127)
-    sup_dep+=T(1362,y0+60,"BANHEIRO",11)+T(1362,y0+74,"1,20 m",10,False,"#333")
-sup_dep+=dimh(1180,1320,1405,"1,20")
-sup_dep+=T(1362,1200,"recuo lateral cai para ≈ 0,55 m",10,True,RED)
+for (y0,h,n) in ((565,267,"QUARTO 02"),(832,284,"QUARTO 01")):
+    sup_dep+=R(1320,y0,85,h,"#35E07A",.35)+W(1320,y0,85,10)+W(1320,y0+h-10,85,10)+W(1395,y0,10,h)
+    sup_dep+=T(1362,y0+h/2-8,"BANHEIRO",11)+T(1362,y0+h/2+6,"1,20 m",10,False,"#333")+T(1362,y0+h/2+19,"(todo o comprimento do quarto)",8,False,"#333")
+sup_dep+=dimh(1135,1320,1405,"1,20")
+sup_dep+=T(1362,1155,"recuo lateral cai para ≈ 0,55 m",10,True,RED)
 sup_dep+=dimh(790,561,955,"5,56")+dimv(530,638,876,"3,36")+dimh(905,548,746,"2,6 (ampliação)")
 OUT=f'''<!doctype html><meta charset=utf-8><body style="margin:0;background:#fff;font-family:Arial">
 <div style="display:grid;grid-template-columns:640px 640px;gap:14px;padding:14px;width:1300px">
