@@ -78,7 +78,10 @@ sup_dep+=E(800,876,57,12)+E(790,1112,57,14)   # portas: suíte→closet, closet�
 # ampliação da suíte à esquerda
 sup_dep+=W(548,626,13,262)+W(548,626,198,12)+W(548,876,200,12)               # novas paredes da suíte
 sup_dep+=E(733,640,15,230)                                                  # abre a parede esquerda antiga
-sup_dep+=W(955,626,12,262)+E(955,660,12,57)                                  # parede suíte|corredor (+ porta)
+sup_dep+=W(955,626,12,262)+E(955,795,12,57)
+# porta da suíte para o corredor: mais para baixo (livra o acesso do corredor à sacada), abrindo para dentro da suíte
+sup_dep+=f'<line x1="958" y1="852" x2="901" y2="852" stroke="{BLK}" stroke-width="2.5"/><path d="M901 852 A57 57 0 0 1 958 795" fill="none" stroke="{BLK}" stroke-width="1.2"/>'
+sup_dep+=f'<rect x="915" y="817" width="30" height="14" rx="7" fill="#fff" stroke="#1d5fa8" stroke-width="1.4"/>'+T(930,827,"P12",9,True,"#1d5fa8")+T(990,830,"0,80 × 2,10",9,False,"#1d5fa8")                                  # parede suíte|corredor (+ porta)
 # sacada nos fundos
 sup_dep+=T(905,598,"SACADA (como está)",13,True,"#7c3fd6")
 # ambientes novos
