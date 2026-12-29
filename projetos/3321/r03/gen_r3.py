@@ -70,7 +70,7 @@ sup_ant=sb
 sup_ant+=D(955,625,12,262)+D(561,625,185,262)
 sup_ant+=D(746,986,225,12)+T(860,992,"",1)
 sup_ant+=T(860,760,"sala íntima vira SUÍTE",13,True,RED)+T(860,1055,"banheiro social + escritório viram CLOSET",12,True,RED)
-sup_dep=sb
+sup_dep=sb+'<defs><pattern id="pu" width="35.4" height="35.4" patternUnits="userSpaceOnUse" x="575" y="1402"><rect width="35.4" height="35.4" fill="#f4f3ee"/><path d="M35.4 0H0V35.4" fill="none" stroke="#d3d0c6" stroke-width="1"/></pattern></defs>'
 sup_dep+=E(752,640,198,230)+E(752,892,198,215)+E(752,1118,198,106)+E(752,1240,198,152)+E(752,1410,198,260)  # rótulos antigos
 sup_dep+=E(752,975,198,30)                                                  # tira a parede entre banheiro social e escritório
 sup_dep+=W(953,888,12,504)+E(953,1305,12,57)   # parede direita da coluna esquerda; porta do escritório para o corredor
@@ -83,12 +83,15 @@ sup_dep+=W(955,626,12,262)+E(955,660,12,57)                                  # p
 sup_dep+=T(905,598,"SACADA (como está)",13,True,"#7c3fd6")
 # ambientes novos
 sup_dep+=N(561,638,394,238)+N(746,888,205,214)+N(746,1127,205,97)+N(746,1237,205,155)
-sup_dep+=R(746,1402,150,100,"#FF9F43",.30)+R(746,1402,317,278,"#aaa",.18)
+# piso uniforme da sala + sacada (mesma textura em toda a área)
+for (fx,fy,fw,fh) in ((575,1402,171,360),(746,1502,312,260),(896,1402,162,100)):
+    sup_dep+=R(fx,fy,fw,fh,"url(#pu)")
+sup_dep+=R(746,1402,150,100,"#FF9F43",.30)
 sup_dep+=room(745,745,"SUÍTE","≈ 19 m²",16)+room(850,985,"CLOSET","≈ 9 m²",14)+room(850,1165,"BANHEIRO DA SUÍTE","≈ 4,8 m²",11)+room(850,1322,"ESCRITÓRIO","≈ 6,3 m²",13)
 sup_dep+=room(820,1450,"LAVABO","≈ 2,4 m²",12)+room(850,1600,"SALA DE ESTAR + SACADA","ambiente único · ≈ 7,0 × 5,2 m",14)
 sup_dep+=W(746,1402,150,12)+W(884,1402,12,93)+W(746,1489,150,12)+E(884,1425,12,57)
 # marcação do cliente (verde): saem as paredes da esquerda e da frente da sala; sala + sacada viram um ambiente só, com todo o contorno em vidro
-sup_dep+=E(731,1492,17,206)+E(746,1670,335,34)+E(610,1570,125,40)+R(565,1402,510,368,'#aaa',.16)
+sup_dep+=R(731,1492,17,206,"url(#pu)")+R(746,1670,312,34,"url(#pu)")+R(565,1402,510,368,'#aaa',.16)
 sup_dep+=f'<line x1="570" y1="1402" x2="570" y2="1768" stroke="#2f8fd0" stroke-width="6" stroke-dasharray="5 3"/><line x1="570" y1="1768" x2="1075" y2="1768" stroke="#2f8fd0" stroke-width="6" stroke-dasharray="5 3"/><line x1="1075" y1="1694" x2="1075" y2="1768" stroke="#2f8fd0" stroke-width="6" stroke-dasharray="5 3"/>'
 sup_dep+=T(820,1758,"vidro (contorno todo)",11,True,"#2f8fd0")+T(556,1600,"vidro",11,True,"#2f8fd0",-90)
 # banheiros novos dos quartos (1,20 m para fora, lado direito)
