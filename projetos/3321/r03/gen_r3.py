@@ -64,7 +64,7 @@ ter_dep+=dimh(812,750,1295,"7,70 (cozinha + sala de jantar)")
 ter_dep+=f'<rect x="1077" y="140" width="250" height="370" fill="none" stroke="#1f5fc0" stroke-width="5" stroke-dasharray="14 8"/>'
 ter_dep+=T(1202,330,"ÁREA GOURMET",13,True,"#1f5fc0")+T(1202,346,"(laje existente · ver nota)",11,False,"#1f5fc0")
 # ================= 1º PAVIMENTO =================
-VBS=(470,470,1010,1290)
+VBS=(470,470,1010,1345)
 sb=base("sup.png",1500,2270)
 sup_ant=sb
 sup_ant+=D(955,625,12,262)+D(561,625,185,262)
@@ -85,12 +85,12 @@ sup_dep+=T(905,598,"SACADA (como está)",13,True,"#7c3fd6")
 sup_dep+=N(561,638,394,238)+N(746,888,205,214)+N(746,1127,205,97)+N(746,1237,205,155)
 sup_dep+=R(746,1402,150,100,"#FF9F43",.30)+R(746,1402,317,278,"#aaa",.18)
 sup_dep+=room(745,745,"SUÍTE","≈ 19 m²",16)+room(850,985,"CLOSET","≈ 9 m²",14)+room(850,1165,"BANHEIRO DA SUÍTE","≈ 4,8 m²",11)+room(850,1322,"ESCRITÓRIO","≈ 6,3 m²",13)
-sup_dep+=room(820,1450,"LAVABO","≈ 2,4 m²",12)+room(985,1565,"SALA DE ESTAR","em vidro (esquerda e frente)",12)
+sup_dep+=room(820,1450,"LAVABO","≈ 2,4 m²",12)+room(850,1600,"SALA DE ESTAR + SACADA","ambiente único · ≈ 7,0 × 5,2 m",14)
 sup_dep+=W(746,1402,150,12)+W(884,1402,12,93)+W(746,1489,150,12)+E(884,1425,12,57)
-# marcação do cliente (verde): saem as paredes da esquerda e da frente da sala; no lugar, vidro de piso a teto
-sup_dep+=E(731,1492,17,206)+E(746,1676,335,22)
-sup_dep+=f'<line x1="740" y1="1492" x2="740" y2="1692" stroke="#2f8fd0" stroke-width="6" stroke-dasharray="5 3"/><line x1="740" y1="1688" x2="1070" y2="1688" stroke="#2f8fd0" stroke-width="6" stroke-dasharray="5 3"/>'
-sup_dep+=T(905,1650,"vidro",11,True,"#2f8fd0")+T(722,1600,"vidro",11,True,"#2f8fd0",-90)
+# marcação do cliente (verde): saem as paredes da esquerda e da frente da sala; sala + sacada viram um ambiente só, com todo o contorno em vidro
+sup_dep+=E(731,1492,17,206)+E(746,1670,335,34)+E(610,1570,125,40)+R(565,1402,510,368,'#aaa',.16)
+sup_dep+=f'<line x1="570" y1="1402" x2="570" y2="1768" stroke="#2f8fd0" stroke-width="6" stroke-dasharray="5 3"/><line x1="570" y1="1768" x2="1075" y2="1768" stroke="#2f8fd0" stroke-width="6" stroke-dasharray="5 3"/><line x1="1075" y1="1694" x2="1075" y2="1768" stroke="#2f8fd0" stroke-width="6" stroke-dasharray="5 3"/>'
+sup_dep+=T(820,1758,"vidro (contorno todo)",11,True,"#2f8fd0")+T(556,1600,"vidro",11,True,"#2f8fd0",-90)
 # banheiros novos dos quartos (1,20 m para fora, lado direito)
 for (y0,h,n) in ((565,267,"QUARTO 02"),(832,284,"QUARTO 01")):
     sup_dep+=R(1320,y0,85,h,"#35E07A",.35)+W(1320,y0,85,10)+W(1320,y0+h-10,85,10)+W(1395,y0,10,h)
@@ -109,7 +109,7 @@ sup_dep+=dimh(1135,1320,1405,"1,20")
 sup_dep+=T(1362,1155,"recuo lateral cai para ≈ 0,55 m",10,True,RED)
 sup_dep+=rd(561,638,955,876,"5,56","3,36",hy=652,vx=575)+dimh(905,548,746,"2,6 (ampliação)")
 sup_dep+=rd(746,888,953,1105,"2,92","3,07",hy=902)+rd(746,1127,953,1224,"2,92","1,51",hy=1140)+rd(746,1237,953,1392,"2,92","2,19",hy=1250)
-sup_dep+=rd(746,1402,884,1489,"1,95","1,23",hy=1412,vx=757)+rd(746,1500,1063,1680,"4,48","2,60 + lavabo",hy=1512)
+sup_dep+=rd(746,1402,884,1489,"1,95","1,23",hy=1412,vx=757)+rd(570,1500,1063,1768,"7,03","5,17",hy=1512,vx=585)
 sup_dep+=rd(1075,572,1305,832,"3,25","3,59",hy=584,vx=1088)+rd(1075,838,1305,1100,"3,25","3,70",hy=850,vx=1088)
 sup_dep+=rd(967,638,1063,876,"1,36","",hy=652)
 OUT=f'''<!doctype html><meta charset=utf-8><body style="margin:0;background:#fff;font-family:Arial">
