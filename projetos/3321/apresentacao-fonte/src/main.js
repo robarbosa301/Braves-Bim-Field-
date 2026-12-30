@@ -60,6 +60,7 @@ an(t=>fade(G.furn_k,track(0,[[63,65.5,1]])(t)));
 an(t=>{rise(G.T_new,track(0,[[64,67,1]])(t),.4);const v=track(0,[[66,68,1],[112,115,0]])(t);fade(G.t_despensa,v);});
 an(t=>{drop(G.garN,track(0,[[67.5,70,1]])(t),5,.4);fade(G.t_garagem,track(0,[[69,71,1],[112,115,0]])(t));});
 an(t=>{rise(G.G_floor,track(0,[[71,72.5,1]])(t),0);rise(G.G_walls,track(0,[[72,75,1]])(t),.5);rise(G.G_muros,track(0,[[73,75.5,1]])(t),.3);});
+an(t=>{fade(G.pool,track(0,[[77,80,1]])(t));});
 an(t=>{fade(G.G_furn,track(0,[[75,78,1]])(t));const v=track(0,[[77,79,1],[112,115,0]])(t);['t_gourmet','t_banheiroG','t_depositoG','t_escada'].forEach(n=>fade(G[n],v));});
 an(t=>{const v=track(0,[[78,80.5,1]])(t);fade(G.G_stair,v);const vs=v*track(1,[[84,86,0]])(t);fade(G.G_gym,track(0,[[80,83,1],[84,86,0]])(t));subBox.visible=vs>.01;subBox.material.opacity=.14*vs;subBox.children[0].material.opacity=.9*vs;});
 // 1º pavimento: o que muda
@@ -86,7 +87,7 @@ lab(9.5,19,7,0,.2,'','14,00 m de frente','#DEC28D','dim');lab(10.5,19,14,20,.2,'
 lab(12.5,19,11,5.2,0,'','recuo frontal 5 m','#85DFA3','sm');
 // térreo
 lp(61.5,70,855,920,1.2,'1','Cozinha de 4,00 m','#E8B923');lp(65,71.5,855,1200,1.2,'2','Despensa nova','#B77CFF');lp(67.5,74,855,1337,1.4,'3','Dormitório · +0,50 m à frente','#E8B923');lp(65,71.5,855,1107,1.2,'','Banheiro 1,30 m','#fff','sm');
-lab(73,80,9,38,1.6,'4','Nova área gourmet · 14 × 4 m','#E8B923');lab(75,80,3.3,38,3.0,'5','Banheiro e depósito','#B77CFF');lab(79,86,.9,38,.3,'6','Escada do subsolo · academia','#B77CFF');
+lab(73,80,9,38,1.6,'4','Nova área gourmet · 14 × 4 m','#E8B923');lab(75,80,3.3,38,3.0,'5','Banheiro e depósito','#B77CFF');lab(79,86,.9,38,.3,'6','Escada do subsolo · academia','#B77CFF');lab(77.5,86,12,30.7,.3,'7','Piscina · 4,50 × 3,00 m','#4DA3FF');
 // 1º pavimento
 lp(90,98,665,760,Z(),'1','Suíte nova · ampliação','#1FB5A5');lp(100,106,905,598,Z(),'2','Sacada (como está)','#B77CFF');lp(99,106,1010,880,Z(),'3','Corredor','#4DA3FF');
 lp(90,98,850,990,Z(),'4','Closet e banheiro da suíte','#FF9F43');lp(91,99,850,1320,Z(),'5','Escritório','#3ED67A');lp(91,99,650,1585,Z(),'6','Sala + sacada · vidro','#9a9a9a');lp(102,106,1355,700,Z(),'7','Banheiros dos quartos','#35E07A');
@@ -104,7 +105,8 @@ const CAP=[
  [61,64.5,'Cozinha de 4,00 m','A parede dos fundos da cozinha vai 1,00 m para trás','A varanda diminui e a cozinha ganha comprimento.'],
  [64.5,67,'Despensa nova','Entre o banheiro e o dormitório','Despensa de 1,05 m, com porta pela circulação.'],
  [67,71,'Dormitório e banheiro','O dormitório cresce 0,50 m para a frente','Dormitório com 2,50 m e banheiro com 1,30 m de comprimento.'],
- [71,78.5,'Nova área gourmet','Sobre a laje que já existe','Largura toda do lote: mesa para 12 lugares, TV, churrasqueira, banheiro e depósito.'],
+ [71,75.5,'Nova área gourmet','Sobre a laje que já existe','Largura toda do lote: mesa para 12 lugares, TV, churrasqueira, banheiro e depósito.'],
+ [75.5,78.5,'Piscina','4,50 × 3,00 m, junto ao muro direito','A 3,00 m da área gourmet e a 6,50 m dos fundos da casa.'],
  [78.5,86,'Subsolo','Escada para uma possível academia','Estudo inicial. A profundidade e a estrutura ainda serão definidas.'],
  [86,89,'1º pavimento · o que muda','Agora subimos para o 1º pavimento','Os dois quartos e a sacada dos fundos ficam como estão.'],
  [89,93,'Da suíte à sala','Closet, banheiro da suíte, escritório, lavabo e sala','Os ambientes da coluna da esquerda se reorganizam, da suíte até a sala da frente.'],
@@ -168,7 +170,7 @@ requestAnimationFrame(frame);
 
 /* ---------- plantas (antes / depois) ---------- */
 (()=>{const IMG=window.__PL||{};let pav='ter',pm='ab',was=true,prevMode='anim';const pv=$('#plv'),body=$('#pbody');
- function draw(){const ks=pm==='ab'?['antes','depois']:[pm==='a'?'antes':'depois'];body.innerHTML=ks.map(k=>'<figure><figcaption>'+(k==='antes'?'Antes · projeto original':'Depois · com as modificações')+'</figcaption><img alt="" src="data:image/jpeg;base64,'+IMG[pav+'_'+k]+'"></figure>').join('');
+ function draw(){const ks=pav==='imp'?['depois']:pm==='ab'?['antes','depois']:[pm==='a'?'antes':'depois'];body.innerHTML=ks.map(k=>'<figure><figcaption>'+(pav==='imp'?'Terreno de 14 × 40 m · casa, área gourmet e piscina (cotas reais)':k==='antes'?'Antes · projeto original':'Depois · com as modificações')+'</figcaption><img alt="" src="data:image/jpeg;base64,'+IMG[pav+'_'+k]+'"></figure>').join('');
   document.querySelectorAll('#ptab button').forEach(b=>b.classList.toggle('on',b.dataset.p===pav));document.querySelectorAll('#pmod button').forEach(b=>b.classList.toggle('on',b.dataset.m===pm));}
  const open=()=>{was=playing;playing=false;pv.classList.add('on');draw();};
  const close=()=>{pv.classList.remove('on');if(was&&mode==='anim')playing=true;};

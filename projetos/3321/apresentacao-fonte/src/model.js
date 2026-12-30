@@ -104,6 +104,9 @@ const gf=[B(5.5,37.5,9.7,38.6,.0,.78,woodF,{edge:edge.dark}),B(4.34,37.2,4.42,38
 for(let i=0;i<6;i++){const x=5.55+i*.7;gf.push(B(x,36.95,x+.45,37.4,0,.5,chair,{edge:null}),B(x,38.7,x+.45,39.15,0,.5,chair,{edge:null}));}
 gf.push(B(13.1,36.4,14,40,0,.92,bbq,{edge:edge.gold}),B(10.9,39.3,14,40,0,.92,bbq,{edge:edge.gold}),B(13.3,39.2,14,40,.92,3.0,bbq,{edge:edge.gold}),B(10.9,39.7,13.2,40,1.5,2.2,bbq,{edge:edge.gold}));
 add('G_furn',gf);
+// piscina 4,50 x 3,00 m (6,50 m da casa, 3,00 m da área gourmet, 0,50 m do muro direito)
+const dk=fadeMat(0xb9b2a3,1),cp=fadeMat(0xf0ede6,1),wt=fadeMat(0x3fa9d8,.92,{emissive:0x0b3a52,roughness:.15});
+add('pool',[B(10,28,14,33.5,0,.04,dk,{edge:null,cast:false}),B(10.4,28.4,13.6,28.5,0,.1,cp,{edge:null}),B(10.4,33.0,13.6,33.1,0,.1,cp,{edge:null}),B(10.4,28.5,10.5,33.0,0,.1,cp,{edge:null}),B(13.5,28.5,13.6,33.0,0,.1,cp,{edge:null}),B(10.5,28.5,13.5,33.0,.01,.07,wt,{edge:null,cast:false})]);
 // escada do subsolo + raio-x do subsolo
 const sub=new THREE.MeshBasicMaterial({color:0xDEC28D,transparent:true,opacity:.14,depthWrite:false,depthTest:false});sub.userData.max=.14;
 export const subBox=(()=>{const [ax,az]=W(0,31),[bx,bz]=W(7.7,40);const m=new THREE.Mesh(new THREE.BoxGeometry(7.7,3.2,9),sub);m.position.set((ax+bx)/2,-1.6,(az+bz)/2);m.renderOrder=20;

@@ -3,7 +3,7 @@ import subprocess,base64,sys
 D="/tmp/claude-0/s/195186018990/scratchpad/ap/"
 r=subprocess.run(["npx","esbuild","src/main.js","--bundle","--minify","--format=iife","--outfile=out.js"],cwd=D,capture_output=True,text=True);print(r.stderr[-600:])
 js=open(D+"out.js",encoding="utf-8").read().replace("</script","<\\/script")
-PL={k:base64.b64encode(open('/tmp/claude-0/s/195186018990/scratchpad/ap/plantas/%s.jpg'%k,'rb').read()).decode() for k in ('ter_antes','ter_depois','sup_antes','sup_depois')}
+PL={k:base64.b64encode(open('/tmp/claude-0/s/195186018990/scratchpad/ap/plantas/%s.jpg'%k,'rb').read()).decode() for k in ('ter_antes','ter_depois','sup_antes','sup_depois','imp_depois')}
 logo=base64.b64encode(open("/home/user/Braves-Bim-Field-/marca/logo.png","rb").read()).decode()
 html='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projeto 3321 | Da planta à casa | Braves Engenharia</title>
@@ -61,7 +61,7 @@ body.noui #ctl,body.noui #cap,body.noui #proj,body.noui #note{display:none}
 <div id="outro"><span>Braves Engenharia</span><b>BIM · Compatibilização · Quantitativos</b></div>
 <div id="cap"><div><span id="chn"></span><span id="chp"></span></div><div id="cht"></div><div id="chs"></div></div>
 <div id="lgd"><i style="background:#FF5A5A"></i>Demolir<i style="background:#35E07A"></i>Construir<i style="background:#c9d1d9"></i>Existente</div>
-<div id="plv"><div class="ph"><b>Plantas do projeto</b><div class="tabs" id="ptab"><button data-p="ter" class="on">Térreo</button><button data-p="sup">1º Pavimento</button></div><div class="tabs" id="pmod"><button data-m="ab">Antes · Depois</button><button data-m="a">Antes</button><button data-m="d">Depois</button></div><button id="pclose" title="Fechar (Esc)">✕</button></div><div class="pb" id="pbody"></div><div class="pn">Esquema ilustrativo · medidas aproximadas · sujeito a projeto executivo</div></div>
+<div id="plv"><div class="ph"><b>Plantas do projeto</b><div class="tabs" id="ptab"><button data-p="ter" class="on">Térreo</button><button data-p="sup">1º Pavimento</button><button data-p="imp">Terreno todo</button></div><div class="tabs" id="pmod"><button data-m="ab">Antes · Depois</button><button data-m="a">Antes</button><button data-m="d">Depois</button></div><button id="pclose" title="Fechar (Esc)">✕</button></div><div class="pb" id="pbody"></div><div class="pn">Esquema ilustrativo · medidas aproximadas · sujeito a projeto executivo</div></div>
 <div id="note">Ilustração esquemática · medidas aproximadas · sujeito a projeto executivo</div>
 <div id="modes"><button data-mode="anim" class="on"><i>▶</i>Animação</button><button data-mode="3d"><i>⟲</i>Explorar em 3D</button><button data-mode="plan"><i>▦</i>Plantas</button></div>
 <div id="ctl"><button id="play">❚❚  Pausar</button><div id="chips"></div><div id="v3"><button data-v="orig">Projeto original</button><button data-v="novo" class="on">Com modificações</button><span>Arraste para girar · role para aproximar</span></div></div>
